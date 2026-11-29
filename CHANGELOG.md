@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Settings page**: Moved the **Right-click menus** card to the top of the right column on wide viewports. Left column order is unchanged (brand header, then server selection). On narrow viewports the page still stacks left column then right column.
+
 ## [0.7.0] - 2026-11-28
 
 ### Added

@@ -214,6 +214,11 @@ test.describe("Context menu right-click push", () => {
 
       const stored = await options.evaluate(() => chrome.storage.local.get(["settings"]));
       expect(stored.settings.instantPushSelectedText).toBe(true);
+
+      await options.reload({waitUntil: "networkidle"});
+      const checkboxAfterReload = options.locator("#instantPushSelectedText");
+      await expect(checkboxAfterReload).toBeVisible();
+      await expect(checkboxAfterReload).toBeChecked();
       await options.close();
     } finally {
       await context.close();

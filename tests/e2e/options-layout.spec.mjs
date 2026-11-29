@@ -60,6 +60,9 @@ test.describe("Options page two-column layout", () => {
       const serverSection = Array.from(document.querySelectorAll("section")).find(s =>
         s.querySelector("h2")?.textContent.includes("Server selection")
       );
+      const contextMenuSection = Array.from(document.querySelectorAll("section")).find(s =>
+        s.querySelector("h2")?.textContent.includes("Right-click menus")
+      );
       const detectedSection = Array.from(document.querySelectorAll("section")).find(s => 
         s.querySelector("h2")?.textContent.includes("Detected instance")
       );
@@ -72,6 +75,7 @@ test.describe("Options page two-column layout", () => {
       
       const brandRect = brand.getBoundingClientRect();
       const serverRect = serverSection.getBoundingClientRect();
+      const contextMenuRect = contextMenuSection.getBoundingClientRect();
       const detectedRect = detectedSection.getBoundingClientRect();
       const aboutRect = aboutSection.getBoundingClientRect();
 
@@ -90,11 +94,14 @@ test.describe("Options page two-column layout", () => {
         },
         brand: { x: brandRect.x, y: brandRect.y, bottom: brandRect.bottom },
         server: { x: serverRect.x, y: serverRect.y, bottom: serverRect.bottom },
+        contextMenu: { x: contextMenuRect.x, y: contextMenuRect.y, bottom: contextMenuRect.bottom },
         detected: { x: detectedRect.x, y: detectedRect.y, bottom: detectedRect.bottom },
         about: { x: aboutRect.x, y: aboutRect.y, bottom: aboutRect.bottom },
         // Calculate gaps
         gapBrandToServer: serverRect.y - brandRect.bottom,
-        gapDetectedToAbout: aboutRect.y - detectedRect.bottom
+        gapContextMenuToDetected: detectedRect.y - contextMenuRect.bottom,
+        gapDetectedToAbout: aboutRect.y - detectedRect.bottom,
+        contextMenuParent: contextMenuSection.closest(".column-left, .column-right")?.className || ""
       };
     });
 
@@ -110,13 +117,21 @@ test.describe("Options page two-column layout", () => {
     // Check columns are side by side
     expect(layoutMetrics.rightColumn.x).toBeGreaterThan(layoutMetrics.leftColumn.x);
 
+    // Right-click menus sits at the top of the right column
+    expect(layoutMetrics.contextMenuParent).toContain("column-right");
+    expect(layoutMetrics.contextMenu.x).toBeGreaterThan(layoutMetrics.server.x);
+    expect(layoutMetrics.contextMenu.y).toBeCloseTo(layoutMetrics.brand.y, 0);
+    expect(layoutMetrics.detected.y).toBeGreaterThan(layoutMetrics.contextMenu.bottom);
+
     // Check vertical gaps are consistent (24px gap from flex)
     expect(layoutMetrics.gapBrandToServer).toBeCloseTo(24, 0);
+    expect(layoutMetrics.gapContextMenuToDetected).toBeCloseTo(24, 0);
     expect(layoutMetrics.gapDetectedToAbout).toBeCloseTo(24, 0);
 
     console.log("Wide layout metrics:", layoutMetrics);
 
     await page.screenshot({path: path.join(ARTIFACTS_DIR, "options-wide-1280.png"), fullPage: true});
+    await page.screenshot({path: path.join(ARTIFACTS_DIR, "options_settings_after_wide_1280.png"), fullPage: true});
     await context.close();
   });
 
@@ -166,6 +181,9 @@ test.describe("Options page two-column layout", () => {
       const serverSection = Array.from(document.querySelectorAll("section")).find(s =>
         s.querySelector("h2")?.textContent.includes("Server selection")
       );
+      const contextMenuSection = Array.from(document.querySelectorAll("section")).find(s =>
+        s.querySelector("h2")?.textContent.includes("Right-click menus")
+      );
       const detectedSection = Array.from(document.querySelectorAll("section")).find(s => 
         s.querySelector("h2")?.textContent.includes("Detected instance")
       );
@@ -174,9 +192,11 @@ test.describe("Options page two-column layout", () => {
       );
 
       const leftColumnStyles = window.getComputedStyle(leftColumn);
+      const rightColumnStyles = window.getComputedStyle(rightColumn);
       
       const brandRect = brand.getBoundingClientRect();
       const serverRect = serverSection.getBoundingClientRect();
+      const contextMenuRect = contextMenuSection.getBoundingClientRect();
       const detectedRect = detectedSection.getBoundingClientRect();
       const aboutRect = aboutSection.getBoundingClientRect();
       const leftColumnRect = leftColumn.getBoundingClientRect();
@@ -190,29 +210,38 @@ test.describe("Options page two-column layout", () => {
           width: leftColumnRect.width
         },
         rightColumn: {
+          gap: rightColumnStyles.gap,
           x: rightColumnRect.x,
           y: rightColumnRect.y,
           width: rightColumnRect.width
         },
+        contextMenu: { x: contextMenuRect.x, y: contextMenuRect.y, bottom: contextMenuRect.bottom },
         gapBrandToServer: serverRect.y - brandRect.bottom,
+        gapContextMenuToDetected: detectedRect.y - contextMenuRect.bottom,
         gapDetectedToAbout: aboutRect.y - detectedRect.bottom,
         // Check vertical stacking: right column should be below left column
         leftColumnBottom: leftColumnRect.bottom,
-        rightColumnTop: rightColumnRect.y
+        rightColumnTop: rightColumnRect.y,
+        contextMenuParent: contextMenuSection.closest(".column-left, .column-right")?.className || ""
       };
     });
 
     // Gaps should still be 24px within each column
     expect(layoutMetrics.leftColumn.gap).toBe("24px");
+    expect(layoutMetrics.rightColumn.gap).toBe("24px");
     expect(layoutMetrics.gapBrandToServer).toBeCloseTo(24, 0);
+    expect(layoutMetrics.gapContextMenuToDetected).toBeCloseTo(24, 0);
     expect(layoutMetrics.gapDetectedToAbout).toBeCloseTo(24, 0);
 
     // Right column should be below left column (stacked)
     expect(layoutMetrics.rightColumnTop).toBeGreaterThanOrEqual(layoutMetrics.leftColumnBottom);
+    expect(layoutMetrics.contextMenuParent).toContain("column-right");
+    expect(layoutMetrics.contextMenu.y).toBeGreaterThanOrEqual(layoutMetrics.leftColumnBottom);
 
     console.log("Narrow layout metrics:", layoutMetrics);
 
     await page.screenshot({path: path.join(ARTIFACTS_DIR, "options-narrow-600.png"), fullPage: true});
+    await page.screenshot({path: path.join(ARTIFACTS_DIR, "options_settings_after_narrow_600.png"), fullPage: true});
     await context.close();
   });
 
