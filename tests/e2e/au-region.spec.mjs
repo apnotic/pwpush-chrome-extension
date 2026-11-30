@@ -133,6 +133,9 @@ test.describe("AU hosted region", () => {
     await expect(optionsPage.getByText("au.pwpush.com (Pro)")).toBeVisible();
     await expect(optionsPage.getByText("us.pwpush.com (Pro)")).toBeVisible();
     await expect(optionsPage.getByText("eu.pwpush.com (Pro)")).toBeVisible();
+    await expect(optionsPage.getByText("Hosted in the United States with Password Pusher Pro features.")).toBeVisible();
+    await expect(optionsPage.getByText("Hosted in the European Union with Password Pusher Pro features.")).toBeVisible();
+    await expect(optionsPage.getByText("Hosted in Australia (Sydney) with Password Pusher Pro features.")).toBeVisible();
 
     await optionsPage.screenshot({
       path: path.join(ARTIFACTS_DIR, "options-region-selector-showing-au.png"),

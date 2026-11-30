@@ -43,7 +43,7 @@ The Password Pusher Chrome Extension connects your browser to Password Pusher AP
 
 **Works with:**
 - Official open source service: https://oss.pwpush.com
-- Hosted Pro regions: https://us.pwpush.com, https://eu.pwpush.com, and https://au.pwpush.com
+- Hosted Pro regions: United States (https://us.pwpush.com), European Union (https://eu.pwpush.com), and Australia (https://au.pwpush.com)
 - Any private/self-hosted Password Pusher instance running APIv2
 
 **Key features:**
@@ -195,7 +195,8 @@ All icon files exist and are correctly sized.
 
 ### Unreleased
 - Settings page: **Right-click menus** card is now at the top of the right column on wide screens (left-column order unchanged; stacked on narrow widths)
-- Hosted Pro region **Australia** (`au.pwpush.com`) added next to US and EU. Existing users keep their current region.
+- Hosted Pro region **Australia** (`au.pwpush.com`) added next to the United States and European Union. Existing users keep their current region.
+- Hosted region descriptions name the United States, European Union, and Australia (Sydney) instead of US/EU/AU codes.
 
 ### v0.7.0 (Current)
 - **Right-click push**: "Push selected text…" and "Push this link…" context menus
