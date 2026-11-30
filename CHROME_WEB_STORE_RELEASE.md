@@ -64,6 +64,7 @@ This checklist is for publishing this extension as the official Apnotic listing.
   - `oss.pwpush.com`
   - `eu.pwpush.com`
   - `us.pwpush.com`
+  - `au.pwpush.com`
   - at least one self-hosted instance
 - Monitor dashboard/email for policy feedback or takedown notices.
 - Keep a rollback SOP:

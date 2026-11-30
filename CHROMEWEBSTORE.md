@@ -1,6 +1,6 @@
 # Chrome Web Store Listing Information
 
-**Last Updated**: November 29, 2026
+**Last Updated**: November 30, 2026
 
 This document tracks all information needed for Chrome Web Store submission and review. It serves as the single source of truth for store listing metadata, permission justifications, and compliance documentation.
 
@@ -39,11 +39,11 @@ The Password Pusher Chrome Extension connects your browser to Password Pusher AP
 - **Add optional name and note** to pushes for organization (requires API token)
 - **Email notifications** for requests (Pro instances with paid subscription)
 - **Generate and download QR codes** for created pushes
-- **Connect to official hosted services** (oss.pwpush.com, us.pwpush.com, eu.pwpush.com) or any self-hosted Password Pusher instance
+- **Connect to official hosted services** (oss.pwpush.com, us.pwpush.com, eu.pwpush.com, au.pwpush.com) or any self-hosted Password Pusher instance
 
 **Works with:**
 - Official open source service: https://oss.pwpush.com
-- Hosted Pro regions: https://us.pwpush.com and https://eu.pwpush.com
+- Hosted Pro regions: https://us.pwpush.com, https://eu.pwpush.com, and https://au.pwpush.com
 - Any private/self-hosted Password Pusher instance running APIv2
 
 **Key features:**
@@ -90,7 +90,7 @@ The extension does not persist a history of past pushes or push payloads. Settin
 
 ### Host Permissions
 
-#### `https://oss.pwpush.com/*`, `https://eu.pwpush.com/*`, `https://us.pwpush.com/*`
+#### `https://oss.pwpush.com/*`, `https://eu.pwpush.com/*`, `https://us.pwpush.com/*`, `https://au.pwpush.com/*`
 **Why needed**: Make API requests to the official Password Pusher hosted services when the user selects one of these servers in settings. These are the preset server options that do not require additional runtime permission prompts.
 
 API calls include:
@@ -195,6 +195,7 @@ All icon files exist and are correctly sized.
 
 ### Unreleased
 - Settings page: **Right-click menus** card is now at the top of the right column on wide screens (left-column order unchanged; stacked on narrow widths)
+- Hosted Pro region **Australia** (`au.pwpush.com`) added next to US and EU. Existing users keep their current region.
 
 ### v0.7.0 (Current)
 - **Right-click push**: "Push selected text…" and "Push this link…" context menus

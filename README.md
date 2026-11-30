@@ -20,6 +20,7 @@ Use it with:
 - `https://oss.pwpush.com` (OSS public service)
 - `https://eu.pwpush.com` (Pro hosted EU)
 - `https://us.pwpush.com` (Pro hosted US)
+- `https://au.pwpush.com` (Pro hosted AU)
 - any private/self-hosted `https://` Password Pusher instance
 
 ---
