@@ -14,7 +14,14 @@ import {
   saveSettings
 } from "../lib/storage.js";
 import {applyDocumentI18n, t} from "../lib/i18n.js";
-import {buildPreviewUrl, buildPreviewUrlFromToken, extractFirstSvg, toConfiguredShareUrl} from "./qr-utils.js";
+import {
+  buildPreviewUrl,
+  buildPreviewUrlFromToken,
+  extractFirstSvg,
+  resolveDisplayedShareUrl,
+  sanitizeShareUrl,
+  toConfiguredShareUrl
+} from "./qr-utils.js";
 import {
   getNotifyEmailsCopy,
   getPushNoTokenNotice,
@@ -168,7 +175,7 @@ elements.copyLinkButton.addEventListener("click", async () => {
   const baseUrl = ((state.settings || {}).baseUrl || "").trim();
   let trustedShareUrl = "";
   try {
-    trustedShareUrl = toConfiguredShareUrl(shareUrl, baseUrl);
+    trustedShareUrl = sanitizeShareUrl(shareUrl, baseUrl);
   } catch (_error) {
     setStatus(t("popupErrorUntrustedShareUrl"), "error");
     return;
@@ -189,7 +196,7 @@ elements.openLinkButton.addEventListener("click", async () => {
   const baseUrl = ((state.settings || {}).baseUrl || "").trim();
   let trustedShareUrl = "";
   try {
-    trustedShareUrl = toConfiguredShareUrl(shareUrl, baseUrl);
+    trustedShareUrl = sanitizeShareUrl(shareUrl, baseUrl);
   } catch (_error) {
     setStatus(t("popupErrorUntrustedShareUrl"), "error");
     return;
@@ -1167,27 +1174,6 @@ function svgToPngDataUrl(svgMarkup, width, height) {
 
     image.src = blobUrl;
   });
-}
-
-function resolveDisplayedShareUrl(shareUrl, urlToken, baseUrl) {
-  try {
-    if (shareUrl) {
-      return toConfiguredShareUrl(shareUrl, baseUrl);
-    }
-  } catch (_error) {
-    // The server URL was not a push link on this host. Fall back to the token.
-  }
-
-  const token = String(urlToken || "").trim();
-  if (!token || !baseUrl) {
-    return "";
-  }
-
-  const trusted = new URL(baseUrl);
-  trusted.pathname = `/p/${encodeURIComponent(token)}`;
-  trusted.search = "";
-  trusted.hash = "";
-  return trusted.toString();
 }
 
 function setQrVisible(visible) {

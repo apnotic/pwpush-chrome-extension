@@ -1,5 +1,12 @@
 import {describe, expect, it} from "vitest";
-import {buildPreviewUrl, buildPreviewUrlFromToken, extractFirstSvg, toConfiguredShareUrl} from "../../src/popup/qr-utils.js";
+import {
+  buildPreviewUrl,
+  buildPreviewUrlFromToken,
+  extractFirstSvg,
+  resolveDisplayedShareUrl,
+  sanitizeShareUrl,
+  toConfiguredShareUrl
+} from "../../src/popup/qr-utils.js";
 
 describe("buildPreviewUrl", () => {
   it("appends /preview for absolute share URLs", () => {
@@ -26,6 +33,48 @@ describe("buildPreviewUrl", () => {
   it("rejects preview URLs that are not push links", () => {
     expect(() => buildPreviewUrl("https://evil.example/account/steal", "https://pwpush.example"))
       .toThrow("Push URL is not a Password Pusher link on the configured server.");
+  });
+});
+
+describe("sanitizeShareUrl", () => {
+  it("keeps a custom-domain html_url including the retrieval-step /r suffix", () => {
+    expect(sanitizeShareUrl("https://custom.example.com/p/abc123/r", "https://eu.example.com"))
+      .toBe("https://custom.example.com/p/abc123/r");
+  });
+
+  it("strips query, hash, and trailing slash while keeping the original host", () => {
+    expect(sanitizeShareUrl("https://custom.example.com/p/abc123/r/?next=https://phish.example.com#x", "https://eu.example.com"))
+      .toBe("https://custom.example.com/p/abc123/r");
+  });
+
+  it("rejects javascript URLs", () => {
+    expect(() => sanitizeShareUrl("javascript:alert(1)", "https://eu.example.com"))
+      .toThrow("Push URL is not a Password Pusher link.");
+  });
+
+  it("rejects credentialed URLs", () => {
+    expect(() => sanitizeShareUrl("https://user:pass@custom.example.com/p/abc123", "https://eu.example.com"))
+      .toThrow("Push URL is not a Password Pusher link.");
+  });
+});
+
+describe("resolveDisplayedShareUrl", () => {
+  it("prefers html_url on a different domain than the configured instance", () => {
+    expect(resolveDisplayedShareUrl(
+      "https://custom.example.com/p/abc123/r",
+      "abc123",
+      "https://eu.example.com"
+    )).toBe("https://custom.example.com/p/abc123/r");
+  });
+
+  it("falls back to the configured host plus token when html_url is missing", () => {
+    expect(resolveDisplayedShareUrl("", "abc123", "https://eu.example.com"))
+      .toBe("https://eu.example.com/p/abc123");
+  });
+
+  it("falls back to the configured host when html_url is not a push link", () => {
+    expect(resolveDisplayedShareUrl("https://custom.example.com/account/steal", "abc123", "https://eu.example.com"))
+      .toBe("https://eu.example.com/p/abc123");
   });
 });
 

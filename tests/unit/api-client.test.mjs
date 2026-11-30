@@ -211,6 +211,27 @@ describe("createPush", () => {
     expect(global.fetch).toHaveBeenCalledTimes(1);
   });
 
+  it("uses html_url from a custom domain even when the configured host differs", async () => {
+    global.fetch.mockResolvedValue({
+      ok: true,
+      status: 201,
+      json: async () => ({
+        url_token: "abc123",
+        html_url: "https://custom.example.com/p/abc123/r",
+        json_url: "https://custom.example.com/p/abc123/r.json"
+      })
+    });
+
+    const result = await createPush("secret", {
+      baseUrl: "https://eu.example.com",
+      instanceType: "oss"
+    });
+
+    expect(result.ok).toBe(true);
+    expect(result.data.shareUrl).toBe("https://custom.example.com/p/abc123/r");
+    expect(global.fetch).toHaveBeenCalledTimes(1);
+  });
+
   it("falls back to preview lookup when html_url is missing", async () => {
     global.fetch
       .mockResolvedValueOnce({
@@ -238,7 +259,7 @@ describe("createPush", () => {
     expect(global.fetch).toHaveBeenCalledTimes(2);
   });
 
-  it("returns invalid_response if no share URL can be resolved", async () => {
+  it("falls back to the configured host plus token when html_url and preview are missing", async () => {
     global.fetch
       .mockResolvedValueOnce({
         ok: true,
@@ -252,6 +273,23 @@ describe("createPush", () => {
         status: 404,
         json: async () => ({})
       });
+
+    const result = await createPush("secret", {
+      baseUrl: "https://eu.example.com",
+      instanceType: "oss"
+    });
+
+    expect(result.ok).toBe(true);
+    expect(result.data.shareUrl).toBe("https://eu.example.com/p/abc123");
+    expect(global.fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it("returns invalid_response if no share URL can be resolved", async () => {
+    global.fetch.mockResolvedValueOnce({
+      ok: true,
+      status: 201,
+      json: async () => ({})
+    });
 
     const result = await createPush("secret", {
       baseUrl: "https://example.com",

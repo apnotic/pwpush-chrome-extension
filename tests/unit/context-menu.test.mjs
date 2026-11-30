@@ -291,6 +291,72 @@ describe("context menus", () => {
     expect(setup.openPopup).toHaveBeenCalledTimes(1);
   });
 
+  it("copies a custom-domain html_url instead of rewriting it onto the configured host", async () => {
+    const setup = await setupContextMenuTest({
+      settings: {
+        baseUrl: "https://eu.example.com",
+        apiToken: "dummy-token",
+        instantPushSelectedText: true,
+        lastPushOptions: {expireAfterDays: 7, expireAfterViews: 5, retrievalStep: true}
+      },
+      copyResult: true,
+      createPushImpl: vi.fn(async () => ({
+        ok: true,
+        status: 201,
+        data: {
+          urlToken: "abc123",
+          shareUrl: "https://custom.example.com/p/abc123/r"
+        }
+      }))
+    });
+
+    await setup.module.handleContextMenuClick({
+      menuItemId: setup.module.MENU_PUSH_SELECTED_TEXT,
+      selectionText: "dummy-instant-secret"
+    }, {id: 12});
+
+    expect(setup.storage.sessionMemory.contextMenuStash).toMatchObject({
+      kind: "result",
+      shareUrl: "https://custom.example.com/p/abc123/r",
+      copied: true
+    });
+    expect(setup.sendMessage).toHaveBeenCalledWith(expect.objectContaining({
+      type: "copyToClipboard",
+      target: "offscreen",
+      text: "https://custom.example.com/p/abc123/r"
+    }));
+  });
+
+  it("falls back to the configured host plus token when instant push has no share URL", async () => {
+    const setup = await setupContextMenuTest({
+      settings: {
+        baseUrl: "https://eu.example.com",
+        apiToken: "dummy-token",
+        instantPushSelectedText: true,
+        lastPushOptions: {expireAfterDays: 7, expireAfterViews: 5, retrievalStep: true}
+      },
+      copyResult: true,
+      createPushImpl: vi.fn(async () => ({
+        ok: true,
+        status: 201,
+        data: {
+          urlToken: "abc123",
+          shareUrl: ""
+        }
+      }))
+    });
+
+    await setup.module.handleContextMenuClick({
+      menuItemId: setup.module.MENU_PUSH_SELECTED_TEXT,
+      selectionText: "dummy-instant-secret"
+    }, {id: 13});
+
+    expect(setup.storage.sessionMemory.contextMenuStash.shareUrl).toBe("https://eu.example.com/p/abc123");
+    expect(setup.sendMessage).toHaveBeenCalledWith(expect.objectContaining({
+      text: "https://eu.example.com/p/abc123"
+    }));
+  });
+
   it("sets a copied badge when instant push clipboard injection succeeds", async () => {
     const setup = await setupContextMenuTest({
       settings: {

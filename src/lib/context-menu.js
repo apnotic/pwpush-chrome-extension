@@ -6,7 +6,7 @@ import {
   getSettings,
   setContextMenuStash
 } from "./storage.js";
-import {toConfiguredShareUrl} from "../popup/qr-utils.js";
+import {resolveDisplayedShareUrl} from "../popup/qr-utils.js";
 
 export const MENU_PUSH_SELECTED_TEXT = "pwpush-push-selected-text";
 export const MENU_PUSH_THIS_LINK = "pwpush-push-this-link";
@@ -288,27 +288,3 @@ function normalizeHttpUrl(rawValue) {
   return parsed.toString();
 }
 
-function resolveDisplayedShareUrl(shareUrl, urlToken, baseUrl) {
-  try {
-    if (shareUrl) {
-      return toConfiguredShareUrl(shareUrl, baseUrl);
-    }
-  } catch {
-    // Fall through to the token on the configured host.
-  }
-
-  const token = String(urlToken || "").trim();
-  if (!token || !baseUrl) {
-    return "";
-  }
-
-  try {
-    const trusted = new URL(baseUrl);
-    trusted.pathname = `/p/${encodeURIComponent(token)}`;
-    trusted.search = "";
-    trusted.hash = "";
-    return trusted.toString();
-  } catch {
-    return "";
-  }
-}
