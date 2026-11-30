@@ -21,6 +21,50 @@ export function extractFirstSvg(html) {
 
 const TRUSTED_PUSH_PATH = /^\/(?:p|q|f|r|c)\/[^/]+(?:\/r)?(?:\/preview)?$/;
 
+export function sanitizeShareUrl(shareUrl, baseUrl = "") {
+  const parsed = parseShareUrl(shareUrl, baseUrl ? configuredHttpsOrigin(baseUrl) : null);
+  const pathname = normalizePushPath(parsed.pathname);
+
+  if (parsed.protocol !== "https:" || parsed.username || parsed.password) {
+    throw new Error("Push URL is not a Password Pusher link.");
+  }
+
+  if (!TRUSTED_PUSH_PATH.test(pathname)) {
+    throw new Error("Push URL is not a Password Pusher link.");
+  }
+
+  const trusted = new URL(parsed.origin);
+  trusted.pathname = pathname;
+  trusted.search = "";
+  trusted.hash = "";
+  return trusted.toString();
+}
+
+export function resolveDisplayedShareUrl(shareUrl, urlToken, baseUrl) {
+  try {
+    if (shareUrl) {
+      return sanitizeShareUrl(shareUrl, baseUrl);
+    }
+  } catch (_error) {
+    // The server URL was not a push link. Fall back to the token.
+  }
+
+  const token = String(urlToken || "").trim();
+  if (!token || !baseUrl) {
+    return "";
+  }
+
+  try {
+    const trusted = configuredHttpsOrigin(baseUrl);
+    trusted.pathname = `/p/${encodeURIComponent(token)}`;
+    trusted.search = "";
+    trusted.hash = "";
+    return trusted.toString();
+  } catch (_error) {
+    return "";
+  }
+}
+
 export function toConfiguredShareUrl(shareUrl, baseUrl) {
   const base = configuredHttpsOrigin(baseUrl);
   const parsed = parseShareUrl(shareUrl, base);
@@ -89,6 +133,9 @@ function parseShareUrl(shareUrl, base) {
   try {
     return new URL(rawValue);
   } catch (_error) {
+    if (!base?.origin) {
+      throw new Error("Push URL is invalid for QR generation.");
+    }
     return new URL(rawValue, `${base.origin}/`);
   }
 }

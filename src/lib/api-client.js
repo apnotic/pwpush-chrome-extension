@@ -309,12 +309,12 @@ export async function createPush(payload, options = {}) {
 
   const createData = createResult.data || {};
   const urlToken = createData.url_token || "";
-  const shareUrl = createData.html_url || await resolvePreviewUrl({
+  const shareUrl = readHtmlUrl(createData) || await resolvePreviewUrl({
     baseUrl,
     token,
     workspaceId,
     urlToken
-  });
+  }) || buildShareUrlFromToken(baseUrl, urlToken);
 
   if (!shareUrl) {
     return {
@@ -439,12 +439,12 @@ export async function createRequest(payload, options = {}) {
 
   const createData = createResult.data || {};
   const urlToken = createData.url_token || "";
-  const shareUrl = createData.html_url || await resolveRequestPreviewUrl({
+  const shareUrl = readHtmlUrl(createData) || await resolveRequestPreviewUrl({
     baseUrl,
     token,
     workspaceId,
     urlToken
-  });
+  }) || buildShareUrlFromToken(baseUrl, urlToken);
 
   if (!shareUrl) {
     return {
@@ -631,6 +631,31 @@ function buildRequestPayload(payload, options = {}) {
   }
 
   return request;
+}
+
+function readHtmlUrl(createData) {
+  if (!createData || typeof createData.html_url !== "string") {
+    return "";
+  }
+
+  return createData.html_url.trim();
+}
+
+function buildShareUrlFromToken(baseUrl, urlToken) {
+  const token = String(urlToken || "").trim();
+  if (!token) {
+    return "";
+  }
+
+  try {
+    const trusted = new URL(`${normalizeBaseUrl(baseUrl)}/`);
+    trusted.pathname = `/p/${encodeURIComponent(token)}`;
+    trusted.search = "";
+    trusted.hash = "";
+    return trusted.toString();
+  } catch (_error) {
+    return "";
+  }
 }
 
 async function resolvePreviewUrl({baseUrl, token, workspaceId, urlToken}) {
