@@ -464,6 +464,12 @@ describe("instance-copy", () => {
       expect(resolveBillingUrl("http://eu.pwpush.com")).toBe("");
       expect(resolveBillingUrl("")).toBe("");
     });
+
+    it("builds https billing links for US, EU, and AU hosted regions", () => {
+      expect(resolveBillingUrl("https://us.pwpush.com")).toBe("https://us.pwpush.com/billing");
+      expect(resolveBillingUrl("https://eu.pwpush.com")).toBe("https://eu.pwpush.com/billing");
+      expect(resolveBillingUrl("https://au.pwpush.com")).toBe("https://au.pwpush.com/billing");
+    });
   });
 
   describe("notify emails copy", () => {

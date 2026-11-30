@@ -7,8 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Australia hosted region**: Settings now includes `au.pwpush.com` next to the existing United States and European Union hosted Pro regions. Existing saved region selections are unchanged.
+
 ### Changed
 
+- **Hosted region descriptions**: Settings help text now names the United States, European Union, and Australia (Sydney) instead of US/EU/AU codes.
 - **Settings page**: Moved the **Right-click menus** card to the top of the right column on wide viewports. Left column order is unchanged (brand header, then server selection). On narrow viewports the page still stacks left column then right column.
 
 ## [0.7.0] - 2026-11-28

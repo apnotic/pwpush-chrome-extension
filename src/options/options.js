@@ -12,9 +12,10 @@ import {applyDocumentI18n, t} from "../lib/i18n.js";
 const PRESET_URLS = {
   oss: "https://oss.pwpush.com",
   eu: "https://eu.pwpush.com",
-  us: "https://us.pwpush.com"
+  us: "https://us.pwpush.com",
+  au: "https://au.pwpush.com"
 };
-const HOSTED_PRO_PRESETS = ["us", "eu"];
+const HOSTED_PRO_PRESETS = ["us", "eu", "au"];
 
 const elements = {
   selfHostedTabButton: document.querySelector("#selfHostedTabButton"),
@@ -183,6 +184,7 @@ function switchServerTab(tabName, syncSelection) {
     if (!selectedChoice || selectedChoice.value === "custom") {
       const preferredHostedChoice = document.querySelector('input[name="serverChoice"][value="us"]')
         || document.querySelector('input[name="serverChoice"][value="eu"]')
+        || document.querySelector('input[name="serverChoice"][value="au"]')
         || document.querySelector('input[name="serverChoice"][value="oss"]');
       if (preferredHostedChoice) {
         preferredHostedChoice.checked = true;

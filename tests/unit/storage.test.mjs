@@ -129,6 +129,28 @@ describe("storage defaults and merges", () => {
     expect(settings.rememberApiToken).toBe(false);
   });
 
+  it("keeps an existing hosted region preset unchanged", async () => {
+    storage.localMemory.settings = {
+      baseUrl: "https://eu.pwpush.com",
+      presetKey: "eu"
+    };
+
+    const settings = await getSettings();
+    expect(settings.presetKey).toBe("eu");
+    expect(settings.baseUrl).toBe("https://eu.pwpush.com");
+  });
+
+  it("persists the AU hosted region without changing other presets", async () => {
+    await saveSettings({
+      baseUrl: "https://au.pwpush.com",
+      presetKey: "au"
+    });
+
+    const settings = await getSettings();
+    expect(settings.presetKey).toBe("au");
+    expect(settings.baseUrl).toBe("https://au.pwpush.com");
+  });
+
   it("migrates stored account selection to workspace fields", async () => {
     storage.localMemory.settings = {
       baseUrl: "https://us.pwpush.com",
