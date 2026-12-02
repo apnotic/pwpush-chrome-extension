@@ -9,11 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **Custom-domain share links**: Authenticated accounts with a custom domain now show and copy the `html_url` returned by the API (including a retrieval-step `/r` suffix) instead of rewriting the link onto the configured regional host. Older servers that omit `html_url` still fall back to preview lookup, then `https://<configured-host>/p/<token>`.
+- **Custom-domain share links**: Authenticated accounts with a custom domain now show and copy the `html_url` returned by the API (including a retrieval-step `/r` suffix) instead of rewriting the link onto the configured regional host, when the URL token matches the created push. Older servers that omit `html_url`, or return a URL whose token does not match, still fall back to preview lookup, then `https://<configured-host>/p/<token>`.
+- **Right-click selected text**: Multi-line selections (for example SSH keys and certificates) keep their line breaks. The page selection is read after the right-click; `info.selectionText` is used only if that read fails or is empty.
+- **Authenticated requests**: API calls that send the bearer token do not follow HTTP redirects.
+- **Right-click stash wording**: The stash is cleared when the popup reads it, or once it has expired (expiry is checked when it is read).
 
 ### Added
 
-- **Australia hosted region**: Settings now includes `au.pwpush.com` next to the existing United States and European Union hosted Pro regions. Existing saved region selections are unchanged.
+- **Australia hosted region**: Settings now includes `au.pwpush.com` next to the existing United States and European Union hosted Pro regions. Existing saved region selections are unchanged. Choosing Australia requests host permission at runtime through the optional `https://*/*` permission; US, EU, and OSS stay as required hosts.
 
 ### Changed
 

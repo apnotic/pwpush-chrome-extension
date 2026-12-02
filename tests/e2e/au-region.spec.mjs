@@ -129,6 +129,14 @@ test.describe("AU hosted region", () => {
       (inputs) => inputs.map((input) => input.value)
     );
     expect(hostedValues).toEqual(["us", "eu", "au", "oss"]);
+    const manifest = await optionsPage.evaluate(() => chrome.runtime.getManifest());
+    expect(manifest.host_permissions).toEqual([
+      "https://oss.pwpush.com/*",
+      "https://eu.pwpush.com/*",
+      "https://us.pwpush.com/*"
+    ]);
+    expect(manifest.host_permissions).not.toContain("https://au.pwpush.com/*");
+    expect(manifest.optional_host_permissions).toContain("https://*/*");
     await expect(optionsPage.locator('input[name="serverChoice"][value="au"]')).toBeVisible();
     await expect(optionsPage.getByText("au.pwpush.com (Pro)")).toBeVisible();
     await expect(optionsPage.getByText("us.pwpush.com (Pro)")).toBeVisible();
@@ -143,10 +151,36 @@ test.describe("AU hosted region", () => {
     });
 
     await optionsPage.check('input[name="serverChoice"][value="au"]');
+    await optionsPage.screenshot({
+      path: path.join(ARTIFACTS_DIR, "options-au-selected-before-save.png"),
+      fullPage: true
+    });
+    // Headless Chrome leaves chrome.permissions.request pending on the optional-host
+    // prompt, so the test grants AU the same way a completed prompt would.
+    await optionsPage.evaluate(() => {
+      const originPattern = "https://au.pwpush.com/*";
+      const originalContains = chrome.permissions.contains.bind(chrome.permissions);
+      const originalRequest = chrome.permissions.request.bind(chrome.permissions);
+      chrome.permissions.contains = async (perms) => {
+        if (Array.isArray(perms?.origins) && perms.origins.includes(originPattern)) {
+          return true;
+        }
+        return originalContains(perms);
+      };
+      chrome.permissions.request = async (perms) => {
+        if (Array.isArray(perms?.origins) && perms.origins.includes(originPattern)) {
+          return true;
+        }
+        return originalRequest(perms);
+      };
+    });
     await optionsPage.click("#saveButton");
     await expect(optionsPage.locator("#statusMessage")).toContainText(/saved|succeed/i, {timeout: 8000});
     await expect(optionsPage.locator("#detectedServer")).toHaveText("https://au.pwpush.com");
     await expect(optionsPage.locator('input[name="serverChoice"][value="au"]')).toBeChecked();
+    expect(await optionsPage.evaluate(async () => {
+      return chrome.permissions.contains({origins: ["https://au.pwpush.com/*"]});
+    })).toBe(true);
 
     const savedAu = await readSavedSettings(optionsPage);
     expect(savedAu.presetKey).toBe("au");

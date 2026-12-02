@@ -162,6 +162,7 @@
   "apiErrorInvalidJson": {"message": "Die Serverantwort war kein gueltiges JSON."},
   "apiErrorTimeout": {"message": "Zeitueberschreitung bei der Anfrage. Bitte erneut versuchen."},
   "apiErrorNetwork": {"message": "Server nicht erreichbar. URL, Netzwerk oder CORS pruefen."},
+  "apiErrorRedirect": {"message": "Der Server hat diese Anfrage umgeleitet. Es wurde nichts gesendet."},
   "apiErrorPushNoShareUrl": {"message": "Push erstellt, aber keine Share-URL erhalten."},
   "apiErrorMissingPushToken": {"message": "Push-Token fuer Vorschau fehlt."},
   "apiErrorAuthRequired": {"message": "Authentifizierung ist fuer diese Anfrage erforderlich."},

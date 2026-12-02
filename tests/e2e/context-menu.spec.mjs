@@ -135,6 +135,8 @@ test.describe("Context menu right-click push", () => {
         instantPushSelectedText: false
       }, OSS_STATUS);
 
+      expect(await serviceWorker.evaluate(() => typeof globalThis.pwpushHandleContextMenuClick)).toBe("function");
+
       const result = await invokeContextMenu(serviceWorker, {
         menuItemId: "pwpush-push-selected-text",
         selectionText: "dummy-selected-secret"
@@ -151,6 +153,67 @@ test.describe("Context menu right-click push", () => {
         fullPage: true
       });
       await popup.close();
+    } finally {
+      await context.close();
+    }
+  });
+
+  test("popup prefills a multi-line selection with newlines preserved", async ({}, testInfo) => {
+    const multiline = "-----BEGIN OPENSSH PRIVATE KEY-----\nalpha\nbravo\n-----END OPENSSH PRIVATE KEY-----";
+    const {context, serviceWorker, extensionId} = await launchExtension(testInfo, "user-data-prefill-multiline");
+    try {
+      await seedLocalStorage(context, extensionId, {
+        baseUrl: "https://oss.pwpush.com",
+        apiToken: "",
+        instantPushSelectedText: false
+      }, OSS_STATUS);
+
+      await context.route("https://oss.pwpush.com/**", async (route) => {
+        if (route.request().resourceType() === "document") {
+          await route.fulfill({
+            status: 200,
+            contentType: "text/html",
+            body: `<!doctype html><html><head><title>pwpush-multiline-fixture</title></head>
+              <body><pre id="secret">${multiline}</pre></body></html>`
+          });
+          return;
+        }
+        await route.continue();
+      });
+
+      const page = await context.newPage();
+      await page.goto("https://oss.pwpush.com/multiline-fixture");
+      await page.locator("#secret").evaluate((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      });
+
+      const tab = await serviceWorker.evaluate(async () => {
+        const tabs = await chrome.tabs.query({url: "https://oss.pwpush.com/*"});
+        const match = tabs.find((candidate) => String(candidate.url || "").includes("multiline-fixture"));
+        return match ? {id: match.id, windowId: match.windowId} : null;
+      });
+      expect(tab).toBeTruthy();
+
+      const result = await invokeContextMenu(serviceWorker, {
+        menuItemId: "pwpush-push-selected-text",
+        selectionText: multiline.replaceAll("\n", " "),
+        frameId: 0
+      }, tab);
+
+      expect(result.stash.payload).toBe(multiline);
+
+      const popup = await openPopup(context, extensionId);
+      await expect(popup.locator("#payload")).toHaveValue(multiline);
+      await popup.screenshot({
+        path: path.join(ARTIFACTS_DIR, "context-menu-popup-prefill-multiline.png"),
+        fullPage: true
+      });
+      await popup.close();
+      await page.close();
     } finally {
       await context.close();
     }

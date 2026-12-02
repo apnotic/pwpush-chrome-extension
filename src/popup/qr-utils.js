@@ -21,7 +21,7 @@ export function extractFirstSvg(html) {
 
 const TRUSTED_PUSH_PATH = /^\/(?:p|q|f|r|c)\/[^/]+(?:\/r)?(?:\/preview)?$/;
 
-export function sanitizeShareUrl(shareUrl, baseUrl = "") {
+export function sanitizeShareUrl(shareUrl, baseUrl = "", urlToken = "") {
   const parsed = parseShareUrl(shareUrl, baseUrl ? configuredHttpsOrigin(baseUrl) : null);
   const pathname = normalizePushPath(parsed.pathname);
 
@@ -30,6 +30,11 @@ export function sanitizeShareUrl(shareUrl, baseUrl = "") {
   }
 
   if (!TRUSTED_PUSH_PATH.test(pathname)) {
+    throw new Error("Push URL is not a Password Pusher link.");
+  }
+
+  const expectedToken = String(urlToken || "").trim();
+  if (expectedToken && tokenFromPushPath(pathname) !== expectedToken) {
     throw new Error("Push URL is not a Password Pusher link.");
   }
 
@@ -43,7 +48,7 @@ export function sanitizeShareUrl(shareUrl, baseUrl = "") {
 export function resolveDisplayedShareUrl(shareUrl, urlToken, baseUrl) {
   try {
     if (shareUrl) {
-      return sanitizeShareUrl(shareUrl, baseUrl);
+      return sanitizeShareUrl(shareUrl, baseUrl, urlToken);
     }
   } catch (_error) {
     // The server URL was not a push link. Fall back to the token.
@@ -143,6 +148,23 @@ function parseShareUrl(shareUrl, base) {
 function normalizePushPath(pathname) {
   const trimmed = String(pathname || "").replace(/\/+$/, "");
   return trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+}
+
+function tokenFromPushPath(pathname) {
+  const parts = normalizePushPath(pathname).split("/").filter(Boolean);
+  while (parts.length > 2 && (parts[parts.length - 1] === "r" || parts[parts.length - 1] === "preview")) {
+    parts.pop();
+  }
+
+  if (parts.length < 2) {
+    return "";
+  }
+
+  try {
+    return decodeURIComponent(parts[parts.length - 1]);
+  } catch (_error) {
+    return parts[parts.length - 1];
+  }
 }
 
 function assertSafePushUrl(shareUrl) {

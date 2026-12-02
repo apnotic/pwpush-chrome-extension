@@ -76,6 +76,8 @@ describe("requestJson", () => {
     expect(String(requestUrl)).toContain("workspace_id=acct_42");
     expect(String(requestUrl)).not.toContain("account_id=");
     expect(requestOptions.headers.Authorization).toBe("Bearer token-123");
+    expect(versionOptions.redirect).toBe("error");
+    expect(requestOptions.redirect).toBe("error");
     expect(JSON.parse(requestOptions.body)).toEqual({
       push: {payload: "secret"},
       workspace_id: "acct_42"
@@ -177,6 +179,21 @@ describe("requestJson", () => {
     expect(result.errorType).toBe("http_error");
     expect(result.errorMessage).toContain("endpoint was not found");
   });
+
+  it("returns a clean error when fetch refuses a redirect", async () => {
+    global.fetch.mockRejectedValue(new TypeError("Failed to fetch: Redirect is not allowed for this request"));
+
+    const result = await requestJson("/api/v2/pushes", {
+      baseUrl: "https://example.com",
+      token: "",
+      method: "POST",
+      body: {push: {payload: "secret"}}
+    });
+
+    expect(result.ok).toBe(false);
+    expect(result.errorType).toBe("redirect_error");
+    expect(result.errorMessage).toContain("redirected");
+  });
 });
 
 describe("createPush", () => {
@@ -230,6 +247,32 @@ describe("createPush", () => {
     expect(result.ok).toBe(true);
     expect(result.data.shareUrl).toBe("https://custom.example.com/p/abc123/r");
     expect(global.fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("falls back to the configured host when html_url token does not match url_token", async () => {
+    global.fetch
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 201,
+        json: async () => ({
+          url_token: "abc123",
+          html_url: "https://custom.example.com/p/other-token"
+        })
+      })
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 404,
+        json: async () => ({})
+      });
+
+    const result = await createPush("secret", {
+      baseUrl: "https://eu.example.com",
+      instanceType: "oss"
+    });
+
+    expect(result.ok).toBe(true);
+    expect(result.data.shareUrl).toBe("https://eu.example.com/p/abc123");
+    expect(global.fetch).toHaveBeenCalledTimes(2);
   });
 
   it("falls back to preview lookup when html_url is missing", async () => {
@@ -428,6 +471,20 @@ describe("getVersionWithAuth", () => {
     expect(String(url)).toContain("/api/v2/version");
     expect(String(url)).toContain("workspace_id=456");
     expect(options.headers.Authorization).toBe("Bearer dummy-token");
+    expect(options.redirect).toBe("error");
+  });
+
+  it("returns a clean error when an authenticated version request is redirected", async () => {
+    global.fetch.mockRejectedValue(new TypeError("Failed to fetch: Redirect is not allowed"));
+
+    const result = await getVersionWithAuth({
+      baseUrl: "https://eu.pwpush.com",
+      token: "dummy-token"
+    });
+
+    expect(result.ok).toBe(false);
+    expect(result.errorType).toBe("redirect_error");
+    expect(result.needsRetryWithoutWorkspace).toBe(false);
   });
 
   it("marks a 401 that included workspace_id for one retry", async () => {

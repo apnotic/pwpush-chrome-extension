@@ -56,6 +56,22 @@ describe("sanitizeShareUrl", () => {
     expect(() => sanitizeShareUrl("https://user:pass@custom.example.com/p/abc123", "https://eu.example.com"))
       .toThrow("Push URL is not a Password Pusher link.");
   });
+
+  it("rejects html_url when the path token does not match url_token", () => {
+    expect(() => sanitizeShareUrl(
+      "https://custom.example.com/p/other-token/r",
+      "https://eu.example.com",
+      "abc123"
+    )).toThrow("Push URL is not a Password Pusher link.");
+  });
+
+  it("keeps a custom-domain html_url when the token matches", () => {
+    expect(sanitizeShareUrl(
+      "https://custom.example.com/p/abc123/r",
+      "https://eu.example.com",
+      "abc123"
+    )).toBe("https://custom.example.com/p/abc123/r");
+  });
 });
 
 describe("resolveDisplayedShareUrl", () => {
@@ -75,6 +91,14 @@ describe("resolveDisplayedShareUrl", () => {
   it("falls back to the configured host when html_url is not a push link", () => {
     expect(resolveDisplayedShareUrl("https://custom.example.com/account/steal", "abc123", "https://eu.example.com"))
       .toBe("https://eu.example.com/p/abc123");
+  });
+
+  it("falls back to the configured host when html_url token does not match", () => {
+    expect(resolveDisplayedShareUrl(
+      "https://custom.example.com/p/other-token/r",
+      "abc123",
+      "https://eu.example.com"
+    )).toBe("https://eu.example.com/p/abc123");
   });
 });
 

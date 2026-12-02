@@ -1,4 +1,5 @@
 import {t} from "./i18n.js";
+import {sanitizeShareUrl} from "../popup/qr-utils.js";
 
 const VERSION_PATH = "/api/v2/version";
 const versionConfirmations = new Map();
@@ -86,7 +87,8 @@ export async function requestJson(pathname, options = {}) {
       method,
       headers,
       body: body ? JSON.stringify(appendWorkspaceIdToBody(body, normalizedWorkspaceId)) : undefined,
-      signal: controller.signal
+      signal: controller.signal,
+      redirect: "error"
     });
 
     let data = null;
@@ -123,23 +125,7 @@ export async function requestJson(pathname, options = {}) {
       data
     };
   } catch (error) {
-    if (error.name === "AbortError") {
-      return {
-        ok: false,
-        status: 0,
-        data: null,
-        errorType: "timeout",
-        errorMessage: t("apiErrorTimeout", [], "Request timed out. Please try again.")
-      };
-    }
-
-    return {
-      ok: false,
-      status: 0,
-      data: null,
-      errorType: "network_error",
-      errorMessage: t("apiErrorNetwork", [], "Unable to reach this server. Check URL, network, or CORS settings.")
-    };
+    return failedRequestFromFetch(error);
   } finally {
     clearTimeout(timeoutHandle);
   }
@@ -190,7 +176,8 @@ export async function requestMultipart(pathname, options = {}) {
       method: "POST",
       headers,
       body: formData,
-      signal: controller.signal
+      signal: controller.signal,
+      redirect: "error"
     });
 
     let data = null;
@@ -227,23 +214,7 @@ export async function requestMultipart(pathname, options = {}) {
       data
     };
   } catch (error) {
-    if (error.name === "AbortError") {
-      return {
-        ok: false,
-        status: 0,
-        data: null,
-        errorType: "timeout",
-        errorMessage: t("apiErrorTimeout", [], "Request timed out. Please try again.")
-      };
-    }
-
-    return {
-      ok: false,
-      status: 0,
-      data: null,
-      errorType: "network_error",
-      errorMessage: t("apiErrorNetwork", [], "Unable to reach this server. Check URL, network, or CORS settings.")
-    };
+    return failedRequestFromFetch(error);
   } finally {
     clearTimeout(timeoutHandle);
   }
@@ -638,7 +609,17 @@ function readHtmlUrl(createData) {
     return "";
   }
 
-  return createData.html_url.trim();
+  const htmlUrl = createData.html_url.trim();
+  const urlToken = String(createData.url_token || "").trim();
+  if (!htmlUrl || !urlToken) {
+    return "";
+  }
+
+  try {
+    return sanitizeShareUrl(htmlUrl, "", urlToken);
+  } catch (_error) {
+    return "";
+  }
 }
 
 function buildShareUrlFromToken(baseUrl, urlToken) {
@@ -755,7 +736,8 @@ export async function getVersionWithAuth(options = {}) {
     const response = await fetch(requestUrl, {
       method: "GET",
       headers,
-      signal: AbortSignal.timeout(8000)
+      signal: AbortSignal.timeout(8000),
+      redirect: "error"
     });
 
     let data = null;
@@ -781,13 +763,50 @@ export async function getVersionWithAuth(options = {}) {
       needsRetryWithoutWorkspace: false
     };
   } catch (error) {
+    const failed = failedRequestFromFetch(error);
+    return {
+      ...failed,
+      needsRetryWithoutWorkspace: false
+    };
+  }
+}
+
+function failedRequestFromFetch(error) {
+  if (error?.name === "AbortError") {
     return {
       ok: false,
       status: 0,
       data: null,
-      needsRetryWithoutWorkspace: false
+      errorType: "timeout",
+      errorMessage: t("apiErrorTimeout", [], "Request timed out. Please try again.")
     };
   }
+
+  if (isRedirectBlockedError(error)) {
+    return {
+      ok: false,
+      status: 0,
+      data: null,
+      errorType: "redirect_error",
+      errorMessage: t(
+        "apiErrorRedirect",
+        [],
+        "The server redirected this request. Nothing was sent."
+      )
+    };
+  }
+
+  return {
+    ok: false,
+    status: 0,
+    data: null,
+    errorType: "network_error",
+    errorMessage: t("apiErrorNetwork", [], "Unable to reach this server. Check URL, network, or CORS settings.")
+  };
+}
+
+function isRedirectBlockedError(error) {
+  return /redirect/i.test(String(error?.message || ""));
 }
 
 function normalizeWorkspaceId(workspaceId) {
