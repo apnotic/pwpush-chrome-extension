@@ -1,6 +1,6 @@
 # Password Pusher Chrome Extension Privacy Policy
 
-Last updated: 2026-11-28
+Last updated: 2026-12-02
 
 Apnotic LLC provides the Password Pusher Chrome extension.
 
@@ -14,8 +14,9 @@ Apnotic LLC provides the Password Pusher Chrome extension.
 - Right-click preference for whether selected text is pushed immediately (off by default).
 
 The extension does **not** persist a history/trail of past pushes across popup sessions.
+Typed text, selected text, links, and files you push are sent to the configured Password Pusher server (Apnotic's servers for the hosted regions).
 Pushed payload content and selected text are used only to create a push request and are not stored as retained history in extension local storage.
-Right-clicked selected text and link URLs may be held briefly in Chrome session storage so the popup can prefill them. That stash is cleared as soon as the popup reads it, after a short unused timeout, or when the browser session ends. It is never written to local storage and is not logged.
+Right-clicked selected text and link URLs may be held briefly in Chrome session storage so the popup can prefill them. That stash is cleared when the popup reads it, or once it has expired (expiry is checked when the stash is read). It is also cleared when the browser session ends. It is never written to local storage and is not logged.
 Created share URLs may be written to the system clipboard after a successful push so the user can paste them. Clipboard contents are not stored by the extension and are not sent to Password Pusher or any other server.
 Passphrases entered in advanced options are not stored as persistent settings.
 

@@ -162,6 +162,7 @@
   "apiErrorInvalidJson": {"message": "Serverantwoord was geen geldige JSON."},
   "apiErrorTimeout": {"message": "Time-out bij verzoek. Probeer opnieuw."},
   "apiErrorNetwork": {"message": "Kan deze server niet bereiken. Controleer URL, netwerk of CORS."},
+  "apiErrorRedirect": {"message": "De server heeft dit verzoek omgeleid. Er is niets verzonden."},
   "apiErrorPushNoShareUrl": {"message": "Push gemaakt, maar geen deel-URL ontvangen."},
   "apiErrorMissingPushToken": {"message": "Push-token ontbreekt voor preview."},
   "apiErrorAuthRequired": {"message": "Authenticatie is vereist voor dit verzoek."},

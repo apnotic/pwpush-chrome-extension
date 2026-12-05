@@ -162,6 +162,7 @@
   "apiErrorInvalidJson": {"message": "La reponse du serveur n'etait pas un JSON valide."},
   "apiErrorTimeout": {"message": "Delai de la requete depasse. Reessayez."},
   "apiErrorNetwork": {"message": "Impossible d'atteindre ce serveur. Verifiez l'URL, le reseau ou CORS."},
+  "apiErrorRedirect": {"message": "Le serveur a redirige cette requete. Rien n'a ete envoye."},
   "apiErrorPushNoShareUrl": {"message": "Push cree mais aucune URL de partage retournee."},
   "apiErrorMissingPushToken": {"message": "Jeton push manquant pour l'aperçu."},
   "apiErrorAuthRequired": {"message": "Authentification requise pour cette requete."},

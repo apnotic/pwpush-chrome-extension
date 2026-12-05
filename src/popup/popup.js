@@ -167,7 +167,8 @@ elements.pushUrlButton.addEventListener("click", async () => {
 });
 
 elements.copyLinkButton.addEventListener("click", async () => {
-  const shareUrl = (state.lastPushResult || {}).shareUrl;
+  const lastPushResult = state.lastPushResult || {};
+  const shareUrl = lastPushResult.shareUrl;
   if (!shareUrl) {
     return;
   }
@@ -175,7 +176,7 @@ elements.copyLinkButton.addEventListener("click", async () => {
   const baseUrl = ((state.settings || {}).baseUrl || "").trim();
   let trustedShareUrl = "";
   try {
-    trustedShareUrl = sanitizeShareUrl(shareUrl, baseUrl);
+    trustedShareUrl = sanitizeShareUrl(shareUrl, baseUrl, lastPushResult.urlToken);
   } catch (_error) {
     setStatus(t("popupErrorUntrustedShareUrl"), "error");
     return;
@@ -188,7 +189,8 @@ elements.copyLinkButton.addEventListener("click", async () => {
 });
 
 elements.openLinkButton.addEventListener("click", async () => {
-  const shareUrl = (state.lastPushResult || {}).shareUrl;
+  const lastPushResult = state.lastPushResult || {};
+  const shareUrl = lastPushResult.shareUrl;
   if (!shareUrl) {
     return;
   }
@@ -196,7 +198,7 @@ elements.openLinkButton.addEventListener("click", async () => {
   const baseUrl = ((state.settings || {}).baseUrl || "").trim();
   let trustedShareUrl = "";
   try {
-    trustedShareUrl = sanitizeShareUrl(shareUrl, baseUrl);
+    trustedShareUrl = sanitizeShareUrl(shareUrl, baseUrl, lastPushResult.urlToken);
   } catch (_error) {
     setStatus(t("popupErrorUntrustedShareUrl"), "error");
     return;

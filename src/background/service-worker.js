@@ -27,10 +27,20 @@ if (chrome.contextMenus?.onClicked) {
   });
 }
 
-// Playwright simulates native right-clicks by calling this from the service worker.
-globalThis.pwpushHandleContextMenuClick = handleContextMenuClick;
+try {
+  // Unpacked installs only (Chrome Web Store builds include update_url).
+  if (!("update_url" in chrome.runtime.getManifest())) {
+    globalThis.pwpushHandleContextMenuClick = handleContextMenuClick;
+  }
+} catch {
+  // Ignore missing manifest in unit tests.
+}
 
-chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (sender?.id !== chrome.runtime.id) {
+    return false;
+  }
+
   if (!message || message.type !== "recheckInstance") {
     return false;
   }

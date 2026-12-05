@@ -1,5 +1,7 @@
 import {describe, expect, it, vi} from "vitest";
 
+const EXTENSION_ID = "abcdefghijklmnopqrstuvwxyzabcdef";
+
 async function setupServiceWorkerTest({
   settings = {baseUrl: "https://example.com", apiToken: "token-123"},
   detectStatus = {
@@ -27,6 +29,10 @@ async function setupServiceWorkerTest({
 
   global.chrome = {
     runtime: {
+      id: EXTENSION_ID,
+      getManifest: vi.fn(() => ({
+        update_url: "https://clients2.google.com/service/update2/crx"
+      })),
       openOptionsPage,
       onInstalled: {
         addListener: vi.fn((callback) => {
@@ -104,7 +110,7 @@ describe("background/service-worker", () => {
     const setup = await setupServiceWorkerTest();
     const sendResponse = vi.fn();
 
-    const keepChannelOpen = setup.onMessageListener({type: "unknown"}, {}, sendResponse);
+    const keepChannelOpen = setup.onMessageListener({type: "unknown"}, {id: EXTENSION_ID}, sendResponse);
     expect(keepChannelOpen).toBe(false);
     expect(sendResponse).not.toHaveBeenCalled();
   });
@@ -116,7 +122,7 @@ describe("background/service-worker", () => {
     });
     const sendResponse = vi.fn();
 
-    const keepChannelOpen = setup.onMessageListener({type: "recheckInstance"}, {}, sendResponse);
+    const keepChannelOpen = setup.onMessageListener({type: "recheckInstance"}, {id: EXTENSION_ID}, sendResponse);
     expect(keepChannelOpen).toBe(true);
 
     await flushAsyncCallbacks();
@@ -143,7 +149,7 @@ describe("background/service-worker", () => {
       error: "No server has been configured yet."
     });
 
-    setup.onMessageListener({type: "recheckInstance"}, {}, sendResponse);
+    setup.onMessageListener({type: "recheckInstance"}, {id: EXTENSION_ID}, sendResponse);
     await flushAsyncCallbacks();
 
     expect(setup.detectInstance).not.toHaveBeenCalled();
@@ -167,12 +173,63 @@ describe("background/service-worker", () => {
     });
     const sendResponse = vi.fn();
 
-    setup.onMessageListener({type: "recheckInstance"}, {}, sendResponse);
+    setup.onMessageListener({type: "recheckInstance"}, {id: EXTENSION_ID}, sendResponse);
     await flushAsyncCallbacks();
 
     expect(sendResponse).toHaveBeenCalledWith({
       ok: false,
       error: "Boom"
     });
+  });
+
+  it("ignores messages from other extensions", async () => {
+    const setup = await setupServiceWorkerTest();
+    const sendResponse = vi.fn();
+
+    const keepChannelOpen = setup.onMessageListener(
+      {type: "recheckInstance"},
+      {id: "other-extension-id"},
+      sendResponse
+    );
+
+    expect(keepChannelOpen).toBe(false);
+    expect(sendResponse).not.toHaveBeenCalled();
+    expect(setup.detectInstance).not.toHaveBeenCalled();
+  });
+
+  it("does not expose a context-menu test hook on store builds", async () => {
+    delete globalThis.pwpushHandleContextMenuClick;
+    await setupServiceWorkerTest();
+    expect(globalThis.pwpushHandleContextMenuClick).toBeUndefined();
+  });
+
+  it("exposes the context-menu handler for unpacked installs", async () => {
+    delete globalThis.pwpushHandleContextMenuClick;
+    vi.resetModules();
+    const registerContextMenus = vi.fn(async () => {});
+    const handleContextMenuClick = vi.fn(async () => {});
+    global.chrome = {
+      runtime: {
+        id: EXTENSION_ID,
+        getManifest: vi.fn(() => ({manifest_version: 3})),
+        openOptionsPage: vi.fn(async () => {}),
+        onInstalled: {addListener: vi.fn()},
+        onMessage: {addListener: vi.fn()}
+      },
+      contextMenus: {onClicked: {addListener: vi.fn()}}
+    };
+    vi.doMock("../../src/lib/storage.js", () => ({
+      getSettings: vi.fn(async () => ({})),
+      saveInstanceStatus: vi.fn(async (status) => status)
+    }));
+    vi.doMock("../../src/lib/instance-detection.js", () => ({
+      detectInstance: vi.fn(async () => ({}))
+    }));
+    vi.doMock("../../src/lib/context-menu.js", () => ({
+      registerContextMenus,
+      handleContextMenuClick
+    }));
+    await import("../../src/background/service-worker.js");
+    expect(globalThis.pwpushHandleContextMenuClick).toBe(handleContextMenuClick);
   });
 });

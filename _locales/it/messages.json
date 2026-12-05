@@ -162,6 +162,7 @@
   "apiErrorInvalidJson": {"message": "La risposta del server non era JSON valido."},
   "apiErrorTimeout": {"message": "Timeout richiesta. Riprova."},
   "apiErrorNetwork": {"message": "Impossibile raggiungere questo server. Controlla URL, rete o CORS."},
+  "apiErrorRedirect": {"message": "Il server ha reindirizzato questa richiesta. Non e stato inviato nulla."},
   "apiErrorPushNoShareUrl": {"message": "Push creato ma nessun URL di condivisione restituito."},
   "apiErrorMissingPushToken": {"message": "Token push mancante per anteprima."},
   "apiErrorAuthRequired": {"message": "Autenticazione richiesta per questa richiesta."},

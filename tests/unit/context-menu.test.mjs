@@ -55,7 +55,8 @@ async function setupContextMenuTest({
   instanceStatus = {instanceType: "oss"},
   createPushImpl = null,
   openPopupImpl = null,
-  copyResult = false
+  copyResult = false,
+  executeScriptImpl = null
 } = {}) {
   vi.resetModules();
   const storage = createStorageApi();
@@ -85,6 +86,7 @@ async function setupContextMenuTest({
   const hasDocument = vi.fn(async () => false);
   const contextMenusCreate = vi.fn(async () => {});
   const contextMenusRemoveAll = vi.fn(async () => {});
+  const executeScript = executeScriptImpl;
 
   global.chrome = {
     runtime: {
@@ -114,7 +116,8 @@ async function setupContextMenuTest({
       create: contextMenusCreate,
       removeAll: contextMenusRemoveAll,
       onClicked: {addListener: vi.fn()}
-    }
+    },
+    scripting: executeScript ? {executeScript} : undefined
   };
 
   vi.doMock("../../src/lib/api-client.js", () => ({
@@ -134,7 +137,8 @@ async function setupContextMenuTest({
     createDocument,
     closeDocument,
     contextMenusCreate,
-    contextMenusRemoveAll
+    contextMenusRemoveAll,
+    executeScript
   };
 }
 
@@ -408,6 +412,54 @@ describe("context menus", () => {
       message: "Unable to reach this server. Check URL, network, or CORS settings."
     });
     expect(setup.setBadgeText).toHaveBeenCalledWith({text: "!"});
+  });
+
+  it("preserves newlines from the page selection instead of collapsed selectionText", async () => {
+    const multiline = "-----BEGIN OPENSSH PRIVATE KEY-----\nalpha\nbravo\n-----END OPENSSH PRIVATE KEY-----";
+    const setup = await setupContextMenuTest({
+      executeScriptImpl: vi.fn(async () => [{result: multiline}])
+    });
+
+    await setup.module.handleContextMenuClick({
+      menuItemId: setup.module.MENU_PUSH_SELECTED_TEXT,
+      selectionText: "-----BEGIN OPENSSH PRIVATE KEY----- alpha bravo -----END OPENSSH PRIVATE KEY-----",
+      frameId: 0
+    }, {id: 42, windowId: 1});
+
+    expect(setup.executeScript).toHaveBeenCalledWith(expect.objectContaining({
+      target: {tabId: 42, frameIds: [0]}
+    }));
+    expect(setup.storage.sessionMemory.contextMenuStash.payload).toBe(multiline);
+  });
+
+  it("falls back to selectionText when executeScript fails", async () => {
+    const setup = await setupContextMenuTest({
+      executeScriptImpl: vi.fn(async () => {
+        throw new Error("Cannot access a chrome:// URL");
+      })
+    });
+
+    await setup.module.handleContextMenuClick({
+      menuItemId: setup.module.MENU_PUSH_SELECTED_TEXT,
+      selectionText: "collapsed-secret",
+      frameId: 0
+    }, {id: 7});
+
+    expect(setup.storage.sessionMemory.contextMenuStash.payload).toBe("collapsed-secret");
+  });
+
+  it("falls back to selectionText when executeScript returns empty", async () => {
+    const setup = await setupContextMenuTest({
+      executeScriptImpl: vi.fn(async () => [{result: ""}])
+    });
+
+    await setup.module.handleContextMenuClick({
+      menuItemId: setup.module.MENU_PUSH_SELECTED_TEXT,
+      selectionText: "fallback-secret",
+      frameId: 2
+    }, {id: 8});
+
+    expect(setup.storage.sessionMemory.contextMenuStash.payload).toBe("fallback-secret");
   });
 
   it("ignores empty selected text", async () => {

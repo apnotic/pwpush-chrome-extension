@@ -60,7 +60,7 @@ export async function clearActionAttention() {
 }
 
 async function handleSelectedText(info, tab) {
-  const payload = String(info?.selectionText || "").trim();
+  const payload = (await readSelectedText(info, tab)).trim();
   if (!payload) {
     return;
   }
@@ -271,6 +271,33 @@ async function setActionAttention({text, color, title}) {
   await chrome.action.setBadgeBackgroundColor({color});
   await chrome.action.setBadgeText({text});
   await chrome.action.setTitle({title});
+}
+
+async function readSelectedText(info, tab) {
+  const fallback = String(info?.selectionText || "");
+  if (!tab?.id || typeof chrome?.scripting?.executeScript !== "function") {
+    return fallback;
+  }
+
+  try {
+    const target = {tabId: tab.id};
+    if (Number.isInteger(info?.frameId)) {
+      target.frameIds = [info.frameId];
+    }
+
+    const results = await chrome.scripting.executeScript({
+      target,
+      func: () => getSelection().toString()
+    });
+    const fromPage = String(results?.[0]?.result || "");
+    if (fromPage) {
+      return fromPage;
+    }
+  } catch {
+    // Restricted pages and empty results fall back to info.selectionText.
+  }
+
+  return fallback;
 }
 
 function normalizeHttpUrl(rawValue) {

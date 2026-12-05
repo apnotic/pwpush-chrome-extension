@@ -1,6 +1,6 @@
 # Chrome Web Store Listing Information
 
-**Last Updated**: November 30, 2026
+**Last Updated**: December 2, 2026
 
 This document tracks all information needed for Chrome Web Store submission and review. It serves as the single source of truth for store listing metadata, permission justifications, and compliance documentation.
 
@@ -80,7 +80,7 @@ The extension does not persist a history of past pushes or push payloads. Settin
 **Why needed**: Read the active tab URL only when the user clicks "Push Current URL" in the popup, and open created push links when the user clicks "Open Link". After the user chooses a right-click menu item, Chrome grants temporary access to that tab so selected text can be read for the context-menu flow. The extension does not access tab content or URLs automatically in the background.
 
 #### `scripting`
-**Why needed**: Inject a small content script on-demand to detect whether the current page has user-selected text, and read that text only when the user explicitly clicks "Add selected text" in the popup. No persistent content scripts run on all pages. Text capture is user-triggered only.
+**Why needed**: Inject a small content script on-demand to detect whether the current page has user-selected text, and read that text only when the user explicitly clicks "Add selected text" in the popup, or when the user chooses **Push selected text…** from the right-click menu (so line breaks in the selection are preserved). No persistent content scripts run on all pages. Text capture is user-triggered only.
 
 #### `contextMenus`
 **Why needed**: Add two right-click actions on web pages: "Push selected text…" (when text is highlighted) and "Push this link…" (when the user right-clicks a hyperlink). These menus are the only way to start a push from selected page text or a link without opening the popup first. The extension does not add context menus on all contexts (no page, image, or editable menus).
@@ -90,8 +90,8 @@ The extension does not persist a history of past pushes or push payloads. Settin
 
 ### Host Permissions
 
-#### `https://oss.pwpush.com/*`, `https://eu.pwpush.com/*`, `https://us.pwpush.com/*`, `https://au.pwpush.com/*`
-**Why needed**: Make API requests to the official Password Pusher hosted services when the user selects one of these servers in settings. These are the preset server options that do not require additional runtime permission prompts.
+#### `https://oss.pwpush.com/*`, `https://eu.pwpush.com/*`, `https://us.pwpush.com/*`
+**Why needed**: Make API requests to the official Password Pusher hosted services when the user selects one of these servers in settings. These are the preset server options that do not require additional runtime permission prompts. The Australia hosted region (`https://au.pwpush.com`) is requested at runtime through optional host permissions, the same way a custom server URL is.
 
 API calls include:
 - `GET /api/v2/version` to detect server capabilities and edition (OSS vs Pro)
@@ -103,7 +103,7 @@ API calls include:
 ### Optional Host Permissions
 
 #### `https://*/*`
-**Why needed**: Allow users to connect to self-hosted Password Pusher instances on custom domains. The extension requests host permission at runtime through Chrome's optional permissions UI only when the user enters a custom server URL in settings and clicks "Test connection". Permission is scoped to the specific domain entered, not all domains.
+**Why needed**: Allow users to connect to self-hosted Password Pusher instances on custom domains, and to the Australia hosted region (`au.pwpush.com`) which is not included in required host permissions. The extension requests host permission at runtime through Chrome's optional permissions UI only when the user selects that region or enters a custom server URL in settings and clicks Save or Test connection. Permission is scoped to the specific domain, not all domains.
 
 ---
 
@@ -120,7 +120,7 @@ The extension collects and stores locally:
 
 ### Data NOT Collected or Stored
 - Push or request payload content (text, URLs, or files) is not persisted after creation
-- Selected text and right-clicked links are not stored in local storage. They may be held briefly in session storage until the popup consumes them, they expire (about two minutes), or the browser session ends. They are not logged.
+- Selected text and right-clicked links are not stored in local storage. They may be held briefly in session storage until the popup reads them, or until they are read after expiry (about two minutes). They are also cleared when the browser session ends. They are not logged.
 - Created share URLs may be written to the system clipboard after a successful push so the user can paste them. Clipboard contents are not stored by the extension and are not sent anywhere else.
 - Passphrases entered in advanced options are not stored
 - File contents are kept in memory only during upload and cleared immediately after
@@ -129,6 +129,7 @@ The extension collects and stores locally:
 
 ### Data Usage
 - Data is used only to connect the extension to the configured Password Pusher instance
+- Typed text, selected text, links, and files the user pushes are sent to the configured Password Pusher server (Apnotic's servers for the hosted regions)
 - Data is stored in Chrome extension storage on the user's browser profile
 - Data is not sold and is not used for advertising
 - API requests are sent directly from the user's browser to the configured Password Pusher server
@@ -141,7 +142,7 @@ The extension collects and stores locally:
 ### Data Retention
 - Stored extension configuration values remain until the user changes settings, removes extension data, or uninstalls the extension
 - Session-only token values (when "Remember token" is disabled) are cleared at browser session end
-- Right-click payload stashes are session-only and expire if unused
+- Right-click payload stashes are session-only. They are cleared when the popup reads them, or when they are read after expiry.
 - Push result metadata is not retained across popup sessions
 
 ### Security
@@ -195,9 +196,12 @@ All icon files exist and are correctly sized.
 
 ### Unreleased
 - Settings page: **Right-click menus** card is now at the top of the right column on wide screens (left-column order unchanged; stacked on narrow widths)
-- Hosted Pro region **Australia** (`au.pwpush.com`) added next to the United States and European Union. Existing users keep their current region.
+- Hosted Pro region **Australia** (`au.pwpush.com`) added next to the United States and European Union. Existing users keep their current region. Choosing Australia requests host permission at runtime; US, EU, and OSS remain required hosts.
 - Hosted region descriptions name the United States, European Union, and Australia (Sydney) instead of US/EU/AU codes.
-- Share links from authenticated accounts with a custom domain use the URL returned by the API instead of the regional host.
+- Share links from authenticated accounts with a custom domain use the URL returned by the API instead of the regional host, when the URL token matches the created push.
+- Right-click **Push selected text…** reads the page selection so multi-line secrets keep their line breaks.
+- Authenticated API requests do not follow redirects.
+- Privacy policy states that pushed text, links, and files are sent to the configured Password Pusher server, and describes when the right-click stash is cleared.
 
 ### v0.7.0 (Current)
 - **Right-click push**: "Push selected text…" and "Push this link…" context menus
