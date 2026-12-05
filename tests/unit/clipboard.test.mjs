@@ -5,7 +5,7 @@ import {beforeEach, describe, expect, it, vi} from "vitest";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const localesDir = join(__dirname, "../../_locales");
-const LOCALES = ["en", "de", "es", "fr", "it", "nl"];
+const LOCALES = ["en", "de", "es", "fr", "it", "ja", "nl"];
 
 async function loadClipboardModule({
   writeText = null,
