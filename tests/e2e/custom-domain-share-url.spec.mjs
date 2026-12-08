@@ -1,14 +1,11 @@
-import {promises as fs} from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {chromium, expect, test} from "@playwright/test";
+import {artifactsDir} from "./fixtures.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const extensionPath = path.resolve(__dirname, "../..");
-const ARTIFACTS_DIR = "/opt/cursor/artifacts";
-
-await fs.mkdir(ARTIFACTS_DIR, {recursive: true});
 
 const COMMERCIAL_VERSION = {
   edition: "commercial",
@@ -138,7 +135,7 @@ test.describe("Custom domain share URLs", () => {
       await expect(popupPage.locator("#resultLink")).not.toContainText("eu.pwpush.com");
 
       await popupPage.locator(".popup").screenshot({
-        path: path.join(ARTIFACTS_DIR, "popup-custom-domain-html-url.png")
+        path: path.join(artifactsDir(testInfo), "popup-custom-domain-html-url.png")
       });
       await popupPage.close();
     } finally {
@@ -179,7 +176,7 @@ test.describe("Custom domain share URLs", () => {
       );
 
       await popupPage.locator(".popup").screenshot({
-        path: path.join(ARTIFACTS_DIR, "popup-share-url-fallback.png")
+        path: path.join(artifactsDir(testInfo), "popup-share-url-fallback.png")
       });
       await popupPage.close();
     } finally {

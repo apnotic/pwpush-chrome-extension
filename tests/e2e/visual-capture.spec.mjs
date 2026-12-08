@@ -2,6 +2,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, test, expect } from "@playwright/test";
 import { mkdirSync } from "node:fs";
+import { openOptionsPage, readyExtension } from "./fixtures.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -32,12 +33,6 @@ const OSS_VERSION = {
   }
 };
 
-async function waitForExtension(context) {
-  let sw = context.serviceWorkers()[0];
-  if (!sw) sw = await context.waitForEvent("serviceworker", { timeout: 5000 });
-  return sw;
-}
-
 async function seedStorage(context, extensionId, settings, instanceStatus) {
   const bgPage = await context.newPage();
   await bgPage.goto(`chrome-extension://${extensionId}/manifest.json`);
@@ -60,8 +55,7 @@ test.describe("Visual States", () => {
       headless: true,
       args: [`--disable-extensions-except=${extensionPath}`, `--load-extension=${extensionPath}`],
     });
-    const sw = await waitForExtension(context);
-    extensionId = sw.url().match(/chrome-extension:\/\/([^\/]+)/)?.[1];
+    ({ extensionId } = await readyExtension(context));
   });
 
   test.afterEach(async () => { await context?.close(); });
@@ -317,7 +311,7 @@ test.describe("Visual States", () => {
   });
 
   test("Options page - wide", async () => {
-    const page = await context.newPage();
+    const page = await openOptionsPage(context, extensionId);
     
     for (const scheme of ["light", "dark"]) {
       await page.emulateMedia({ colorScheme: scheme });
@@ -336,7 +330,7 @@ test.describe("Visual States", () => {
   });
 
   test("Options page - narrow", async () => {
-    const page = await context.newPage();
+    const page = await openOptionsPage(context, extensionId);
     await page.setViewportSize({ width: 375, height: 812 });
     
     for (const scheme of ["light", "dark"]) {
