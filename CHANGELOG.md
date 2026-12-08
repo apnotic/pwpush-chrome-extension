@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Locale diacritics**: `de`, `es`, `fr`, `it`, and `nl` catalogs now use native characters (for example French *Hébergé* / *États-Unis*, German umlauts and *ß*, Spanish *ñ* / *¿¡*, Italian *è* / *à*, Dutch *ë*) instead of ASCII-stripped spellings. Japanese was already written in kana/kanji.
 - **Request tab notify emails label**: The Request tab overwrote the translated “Notify emails…” label and help text with hard-coded English. Those strings now come from `chrome.i18n` (reusing `popupRequestNotifyEmailsLabel` where it already fits, with new keys for Pro-only wording and a workspace-name placeholder). OSS copy still never mentions subscriptions or paid plans.
 - **Custom-domain share links**: Authenticated accounts with a custom domain now show and copy the `html_url` returned by the API (including a retrieval-step `/r` suffix) instead of rewriting the link onto the configured regional host, when the URL token matches the created push. Older servers that omit `html_url`, or return a URL whose token does not match, still fall back to preview lookup, then `https://<configured-host>/p/<token>`.
 - **Right-click selected text**: Multi-line selections (for example SSH keys and certificates) keep their line breaks. The page selection is read after the right-click; `info.selectionText` is used only if that read fails or is empty.
