@@ -195,6 +195,8 @@ All icon files exist and are correctly sized.
 ## Version History
 
 ### Unreleased
+- Japanese (`ja`) locale catalog
+- Request tab **Notify emails** label and help text now follow the browser language instead of staying in English
 - Settings page: **Hosted by Apnotic** is the left server-selection tab and **Self-Hosted** is the right tab.
 - Settings page: fresh installs and cleared settings open the **Hosted by Apnotic** tab. No hosted region is saved until the user selects one. Saved self-hosted URLs and hosted regions keep their previous tab.
 - Settings page: **Right-click menus** card is now at the top of the right column on wide screens (left-column order unchanged; stacked on narrow widths)
@@ -255,9 +257,9 @@ Review before submission:
 
 **Primary Language**: English (US)
 
-**Supported Locales**: English (en)
+**Supported Locales**: English (en), German (de), Spanish (es), French (fr), Italian (it), Japanese (ja), Dutch (nl)
 
-The extension includes i18n infrastructure (`_locales/en/messages.json`) and can support additional locales in future versions.
+Locale catalogs live under `_locales/<code>/messages.json`. Chrome falls back to English for keys a locale has not translated yet.
 
 ---
 

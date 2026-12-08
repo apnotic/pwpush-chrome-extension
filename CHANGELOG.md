@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Request tab notify emails label**: The Request tab overwrote the translated “Notify emails…” label and help text with hard-coded English. Those strings now come from `chrome.i18n` (reusing `popupRequestNotifyEmailsLabel` where it already fits, with new keys for Pro-only wording and a workspace-name placeholder). OSS copy still never mentions subscriptions or paid plans.
 - **Custom-domain share links**: Authenticated accounts with a custom domain now show and copy the `html_url` returned by the API (including a retrieval-step `/r` suffix) instead of rewriting the link onto the configured regional host, when the URL token matches the created push. Older servers that omit `html_url`, or return a URL whose token does not match, still fall back to preview lookup, then `https://<configured-host>/p/<token>`.
 - **Right-click selected text**: Multi-line selections (for example SSH keys and certificates) keep their line breaks. The page selection is read after the right-click; `info.selectionText` is used only if that read fails or is empty.
 - **Authenticated requests**: API calls that send the bearer token do not follow HTTP redirects.
@@ -16,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Japanese translation**: Japanese (`ja`) locale catalog from [#18](https://github.com/apnotic/pwpush-chrome-extension/pull/18).
 - **Australia hosted region**: Settings now includes `au.pwpush.com` next to the existing United States and European Union hosted Pro regions. Existing saved region selections are unchanged. Choosing Australia requests host permission at runtime through the optional `https://*/*` permission; US, EU, and OSS stay as required hosts.
 
 ### Changed
