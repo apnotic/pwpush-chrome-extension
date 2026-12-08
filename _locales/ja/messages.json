@@ -1,671 +1,238 @@
 {
-  "extName": {
-    "message": "Password Pusher"
-  },
-  "extDescription": {
-    "message": "ブラウザを、OSS版、Pro版、セルフホストのPassword PusherインスタンスにAPIv2で接続します。"
-  },
-  "actionTitle": {
-    "message": "Password Pusher"
-  },
-  "commonUnknown": {
-    "message": "不明"
-  },
-  "commonUnknownLower": {
-    "message": "不明"
-  },
-  "commonOpenSource": {
-    "message": "オープンソース"
-  },
-  "commonProCommercial": {
-    "message": "Pro / 商用"
-  },
-  "commonEnabled": {
-    "message": "有効"
-  },
-  "commonUnavailable": {
-    "message": "利用不可"
-  },
-  "commonAvailable": {
-    "message": "利用可能"
-  },
-  "commonActionFailed": {
-    "message": "操作に失敗しました。"
-  },
-  "popupTitle": {
-    "message": "Password Pusher"
-  },
-  "popupBrandAlt": {
-    "message": "Password Pusher"
-  },
-  "popupSettingsButton": {
-    "message": "設定"
-  },
-  "popupSubtitle": {
-    "message": "期限付きのリンクで秘密の情報を共有したり、安全に送ってもらうよう依頼したりできます。"
-  },
-  "popupPushCurrentUrlButton": {
-    "message": "現在のURLをプッシュ"
-  },
-  "popupPushCurrentUrlCooldown": {
-    "message": "現在のURLをプッシュ（$1秒）"
-  },
-  "popupPushButton": {
-    "message": "プッシュ"
-  },
-  "popupPayloadLabel": {
-    "message": "テキスト"
-  },
-  "popupPayloadPlaceholder": {
-    "message": "秘密の情報、メモ、リンクを貼り付け"
-  },
-  "popupAddSelectionButton": {
-    "message": "選択したテキストを追加"
-  },
-  "popupSelectionAdded": {
-    "message": "このページで選択したテキストを追加しました。"
-  },
-  "popupErrorNoSelection": {
-    "message": "このページではテキストが選択されていません。"
-  },
-  "popupErrorSelectionUnavailable": {
-    "message": "このページでは選択範囲を読み取れません。"
-  },
-  "popupErrorEmptyPayload": {
-    "message": "プッシュするテキストを入力してください。"
-  },
-  "popupExpireAfterDaysLabel": {
-    "message": "期限切れまでの日数"
-  },
-  "popupExpireAfterViewsLabel": {
-    "message": "期限切れまでの閲覧回数"
-  },
-  "popupRetrievalStepLabel": {
-    "message": "内容をすべて表示する前に、ワンクリックの取得ステップを求める"
-  },
-  "popupPassphraseLabel": {
-    "message": "パスフレーズ（任意）"
-  },
-  "popupPassphrasePlaceholder": {
-    "message": "任意のパスフレーズ"
-  },
-  "popupLatestPushHeading": {
-    "message": "最新のプッシュ"
-  },
-  "popupCopyLinkButton": {
-    "message": "リンクをコピー"
-  },
-  "popupOpenLinkButton": {
-    "message": "リンクを開く"
-  },
-  "popupShowQrButton": {
-    "message": "QRコードを表示"
-  },
-  "popupHideQrButton": {
-    "message": "QRコードを隠す"
-  },
-  "popupDownloadQrButton": {
-    "message": "QRコードのPNGをダウンロード"
-  },
-  "popupConnectionHeading": {
-    "message": "接続"
-  },
-  "popupRecheckButton": {
-    "message": "再確認"
-  },
-  "popupNoServerConfigured": {
-    "message": "サーバーが設定されていません"
-  },
-  "popupApiUnknown": {
-    "message": "API ?"
-  },
-  "popupApiVersionValue": {
-    "message": "API $1"
-  },
-  "popupChecking": {
-    "message": "確認中..."
-  },
-  "popupRecheckConnected": {
-    "message": "接続しました。"
-  },
-  "popupErrorRecheckServer": {
-    "message": "サーバーを再確認できません。"
-  },
-  "popupLinkCopied": {
-    "message": "リンクをコピーしました。"
-  },
-  "popupCopiedToClipboard": {
-    "message": "クリップボードにコピーしました"
-  },
-  "popupErrorLoadState": {
-    "message": "拡張機能の状態を読み込めません。"
-  },
-  "popupReadingCurrentUrl": {
-    "message": "現在のタブのURLを読み取っています..."
-  },
-  "popupErrorReadCurrentUrl": {
-    "message": "現在のタブのURLを読み取れません。"
-  },
-  "popupErrorOnlyHttpHttps": {
-    "message": "プッシュできるのはhttp/httpsのページだけです。"
-  },
-  "popupErrorCreateUrlPush": {
-    "message": "URLのプッシュを作成できません。"
-  },
-  "popupErrorUntrustedShareUrl": {
-    "message": "このリンクは、設定済みのPassword Pusherサーバーのものではありません。"
-  },
-  "popupCreatingPush": {
-    "message": "プッシュを作成しています..."
-  },
-  "popupErrorPushCreationFailed": {
-    "message": "プッシュの作成に失敗しました。"
-  },
-  "popupPushCreated": {
-    "message": "プッシュを作成しました。リンクをコピーするか、QRコードを開いてください。"
-  },
-  "popupErrorCreatePushBeforeQr": {
-    "message": "QRコードを生成するには、先にプッシュを作成してください。"
-  },
-  "popupLoadingQr": {
-    "message": "プレビューページからQRコードを読み込んでいます..."
-  },
-  "popupErrorRenderQr": {
-    "message": "このプッシュのQRコードを表示できません。"
-  },
-  "popupErrorConvertQrPng": {
-    "message": "QRコードをPNGに変換できません。"
-  },
-  "popupQrLoaded": {
-    "message": "QRコードを読み込みました。"
-  },
-  "popupErrorGenerateQrFirst": {
-    "message": "先にQRコードを生成してください。"
-  },
-  "popupQrDownloaded": {
-    "message": "QRコードのPNGをダウンロードしました。"
-  },
-  "popupQrImageAlt": {
-    "message": "最新のプッシュのQRコード"
-  },
-  "popupErrorConfigureServerFirst": {
-    "message": "先に「設定」でPassword Pusherサーバーを設定してください。"
-  },
-  "popupViewsLeft": {
-    "message": "残りの閲覧回数：$1"
-  },
-  "popupExpiresAt": {
-    "message": "有効期限：$1"
-  },
-  "popupExpiresIn": {
-    "message": "期限切れまで：$1秒"
-  },
-  "popupReadyToShare": {
-    "message": "共有の準備ができました。"
-  },
-  "optionsTitle": {
-    "message": "Password Pusherの設定"
-  },
-  "optionsConfigured": {
-    "message": "設定済み"
-  },
-  "optionsNotConfigured": {
-    "message": "未設定"
-  },
-  "optionsHeroHeading": {
-    "message": "ChromeとFirefoxの公式拡張機能"
-  },
-  "optionsHeroIntro": {
-    "message": "期限付きのリンクと完全な監査ログで、リンクやテキストを安全に共有できます。Password Pusherの開発チームが作りました。"
-  },
-  "optionsServerSelectionHeading": {
-    "message": "サーバーの選択"
-  },
-  "optionsServerSelectionIntro": {
-    "message": "利用するPassword Pusherのサービスを選択してください。"
-  },
-  "optionsServerSelectionDescription": {
-    "message": "セルフホストは、<a href=\"https://github.com/pglombardo/PasswordPusher\" target=\"_blank\" rel=\"noreferrer\">OSS版</a>と<a href=\"https://pwpush.com/self-hosted-pricing\" target=\"_blank\" rel=\"noreferrer\">Pro版</a>のどちらの環境にも対応しています。ホスティングのサービスは、Password Pusherの開発元である<a href=\"https://apnotic.com\" target=\"_blank\" rel=\"noreferrer\">Apnotic</a>が運営しています。"
-  },
-  "optionsServerTypeAriaLabel": {
-    "message": "サーバーの種類"
-  },
-  "optionsSelfHostedTab": {
-    "message": "セルフホスト"
-  },
-  "optionsHostedTab": {
-    "message": "Apnoticのホスティング"
-  },
-  "optionsSelfHostedLegend": {
-    "message": "セルフホスト（OSS版とPro版）"
-  },
-  "optionsUseSelfHostedLabel": {
-    "message": "セルフホストのインスタンスを使う"
-  },
-  "optionsUseSelfHostedHelp": {
-    "message": "ご自身のPassword Pusherのドメインと環境に接続します。"
-  },
-  "optionsCustomUrlLabel": {
-    "message": "カスタムURL"
-  },
-  "optionsCustomUrlPlaceholder": {
-    "message": "https://pwpush.your-company.com"
-  },
-  "optionsSelfHostedPolicyNote": {
-    "message": "セルフホストのPassword PusherインスタンスのURLを入力してください。"
-  },
-  "optionsHostedLegend": {
-    "message": "Apnotic, LLCのホスティング"
-  },
-  "optionsUsHostedHelp": {
-    "message": "米国でホストされ、Password Pusher Proの機能が使えます。"
-  },
-  "optionsEuHostedHelp": {
-    "message": "欧州連合（EU）でホストされ、Password Pusher Proの機能が使えます。"
-  },
-  "optionsAuHostedHelp": {
-    "message": "オーストラリア（シドニー）でホストされ、Password Pusher Proの機能が使えます。"
-  },
-  "optionsOssHostedHelp": {
-    "message": "Apnoticが運営する、公開のオープンソース版サービスです。"
-  },
-  "optionsSeeAlso": {
-    "message": "関連リンク："
-  },
-  "optionsPrivacyPolicy": {
-    "message": "プライバシーポリシー"
-  },
-  "optionsTermsOfService": {
-    "message": "利用規約"
-  },
-  "optionsDataRegions": {
-    "message": "データリージョン"
-  },
-  "optionsApiTokenLabel": {
-    "message": "APIベアラートークン（任意）"
-  },
-  "optionsApiTokenPlaceholder": {
-    "message": "必要な場合はAPIトークンを貼り付け"
-  },
-  "optionsApiTokenHelp": {
-    "message": "匿名での作成と読み取りを許可しているエンドポイントでは、トークンを空のままにできます。有効にすると、トークンはブラウザのローカルストレージ（ほかの拡張機能からはアクセスできません）に保存され、以降のリクエストで使われます。"
-  },
-  "optionsRememberTokenCheckbox": {
-    "message": "このブラウザにトークンを保存する"
-  },
-  "optionsRememberTokenHelp": {
-    "message": "無効にすると、トークンは現在のブラウザセッションの間だけ保持されます。"
-  },
-  "optionsWorkspaceSelectionHeading": {
-    "message": "ワークスペースの選択（Pro）"
-  },
-  "optionsWorkspaceSelectionHelpDefault": {
-    "message": "ワークスペースの選択は、Pro版のインスタンスで利用できます。"
-  },
-  "optionsWorkspaceLabel": {
-    "message": "ワークスペース"
-  },
-  "optionsNoWorkspaceSelected": {
-    "message": "ワークスペースが選択されていません"
-  },
-  "optionsClearConfigurationButton": {
-    "message": "設定を消去"
-  },
-  "optionsTestConnectionButton": {
-    "message": "接続をテスト"
-  },
-  "optionsSaveConfigurationButton": {
-    "message": "設定を保存"
-  },
-  "optionsDetectedInstanceHeading": {
-    "message": "検出されたインスタンス"
-  },
-  "optionsMetaServer": {
-    "message": "サーバー"
-  },
-  "optionsNotSet": {
-    "message": "未設定"
-  },
-  "optionsMetaInstanceType": {
-    "message": "インスタンスの種類"
-  },
-  "optionsMetaAppVersion": {
-    "message": "アプリのバージョン"
-  },
-  "optionsMetaApiVersion": {
-    "message": "APIのバージョン"
-  },
-  "optionsMetaPushApi": {
-    "message": "プッシュAPI"
-  },
-  "optionsMetaWorkspacesApi": {
-    "message": "ワークスペースAPI"
-  },
-  "optionsMetaRequestsApi": {
-    "message": "リクエストAPI"
-  },
-  "optionsMetaLastChecked": {
-    "message": "最終確認"
-  },
-  "optionsNever": {
-    "message": "未確認"
-  },
-  "optionsAboutHeading": {
-    "message": "Password Pusher、Apnotic、この拡張機能について"
-  },
-  "optionsAboutIntro1": {
-    "message": "この拡張機能を使うと、ブラウザから、安全で期限付きのプッシュをすばやく作成できます。"
-  },
-  "optionsAboutIntro2": {
-    "message": "<strong>Password Pusher</strong>は、機密性の高い内容を自動の有効期限付きで共有するための、オープンソースのツールです。詳しくは<a href=\"https://pwpush.com\" target=\"_blank\" rel=\"noreferrer\">pwpush.com</a>、ドキュメントは<a href=\"https://docs.pwpush.com\" target=\"_blank\" rel=\"noreferrer\">docs.pwpush.com</a>、<a href=\"https://docs.pwpush.com/docs/best-practices/\" target=\"_blank\" rel=\"noreferrer\">ベストプラクティス</a>もご覧ください。OSSプロジェクトは<a href=\"https://github.com/pglombardo/PasswordPusher\" target=\"_blank\" rel=\"noreferrer\">GitHub</a>で公開されています。"
-  },
-  "optionsAboutIntro3": {
-    "message": "<strong>Apnotic</strong>は、Password Pusherと、この拡張機能が使うマネージドのホスティングリージョンを運営している会社です。詳しくは<a href=\"https://apnotic.com\" target=\"_blank\" rel=\"noreferrer\">apnotic.com</a>をご覧ください。"
-  },
-  "optionsAboutIntro4": {
-    "message": "<strong>この拡張機能</strong>は、Password Pusherの公式のブラウザ拡張機能です。プロジェクトの更新情報とソースコードは<a href=\"https://github.com/apnotic/pwpush-chrome-extension\" target=\"_blank\" rel=\"noreferrer\">github.com/apnotic/pwpush-chrome-extension</a>にあります。"
-  },
-  "optionsAboutTip": {
-    "message": "<strong>ヒント：</strong>APIトークン（「User &rarr; API Tokens」で取得できます）を追加すると、監査ログ、自動メール通知（Auto-Dispatch）、ファイルのアップロードなどの追加機能が使えるようになります。"
-  },
-  "optionsErrorInitialize": {
-    "message": "設定ページを初期化できません。"
-  },
-  "optionsConfirmClearConfig": {
-    "message": "この設定を消去して、検出されたインスタンスのデータをリセットしますか？"
-  },
-  "optionsStatusConfigurationCleared": {
-    "message": "設定を消去しました。"
-  },
-  "optionsWorkspaceHelpSelectedFuture": {
-    "message": "選択したワークスペースは、今後のPro APIリクエストで使われます。"
-  },
-  "optionsStatusTestingConnection": {
-    "message": "接続をテストしています..."
-  },
-  "optionsErrorConnectionFailed": {
-    "message": "接続に失敗しました。"
-  },
-  "optionsErrorMinimumOssVersion": {
-    "message": "この拡張機能は、OSS版のPassword Pusher $1以降に対応しています。検出されたバージョン：$2。OSS版のインスタンスをアップグレードしてから、もう一度お試しください。"
-  },
-  "optionsStatusServerSaved": {
-    "message": "サーバーを保存しました。"
-  },
-  "optionsStatusConnectionSucceeded": {
-    "message": "接続に成功しました。"
-  },
-  "optionsErrorSelectServerFirst": {
-    "message": "先にサーバーを選択してください。"
-  },
-  "optionsErrorProvideServerUrl": {
-    "message": "サーバーのURLを入力してください。"
-  },
-  "optionsErrorHostPermissionDenied": {
-    "message": "ホストへのアクセス許可が拒否されました。この拡張機能は、そのサーバーに接続できません。"
-  },
-  "optionsWorkspaceHelpHostedProOnly": {
-    "message": "ワークスペースの選択は、APIトークンを使っている場合に、ホスティングのProリージョン（米国、欧州連合、オーストラリア）でのみ利用できます。"
-  },
-  "optionsWorkspaceInvalidNote": {
-    "message": "保存されていたワークスペースは利用できなくなりました。別のワークスペースを選ぶか、もう一度保存して既定のワークスペースを使ってください。"
-  },
-  "optionsWorkspaceHelpAddToken": {
-    "message": "利用できるワークスペースを読み込むには、APIトークンを追加してください。"
-  },
-  "optionsWorkspaceHelpNoneLoaded": {
-    "message": "ワークスペースはまだ読み込まれていません。「接続をテスト」をクリックして読み込んでください。"
-  },
-  "optionsWorkspaceHelpOne": {
-    "message": "このトークンのワークスペースは1つです。自動的に使用されます。"
-  },
-  "optionsWorkspaceHelpChoose": {
-    "message": "この拡張機能で使うワークスペースを選択してください。"
-  },
-  "optionsNoWorkspacesAvailable": {
-    "message": "利用できるワークスペースがありません"
-  },
-  "optionsErrorLoadWorkspaces": {
-    "message": "このトークンのワークスペースを読み込めません。"
-  },
-  "optionsStatusConnectionSucceededWorkspacesFailed": {
-    "message": "接続には成功しましたが、ワークスペースを読み込めませんでした。"
-  },
-  "optionsWorkspaceHelpNoAccess": {
-    "message": "このトークンには、どのワークスペースへのアクセス権もありません。"
-  },
-  "optionsWorkspaceHelpOneAvailable": {
-    "message": "このトークンで利用できるワークスペースは1つです。"
-  },
-  "optionsRequestsNotAvailableOss": {
-    "message": "リクエストはOSS版では利用できません"
-  },
-  "optionsAvailableWithApiToken": {
-    "message": "APIトークンがあれば利用可能"
-  },
-  "optionsWorkspacesNotAvailableOss": {
-    "message": "ワークスペースはOSS版では利用できません"
-  },
-  "backgroundErrorRecheckFailed": {
-    "message": "サーバーの再確認に失敗しました。"
-  },
-  "backgroundNoServerConfiguredYet": {
-    "message": "サーバーがまだ設定されていません。"
-  },
-  "apiErrorServerUrlRequired": {
-    "message": "サーバーのURLが必要です。"
-  },
-  "apiErrorEnterValidUrl": {
-    "message": "https://を含む有効なURLを入力してください。"
-  },
-  "apiErrorOnlyHttps": {
-    "message": "対応しているのはhttps://のURLだけです。"
-  },
-  "apiErrorNotPasswordPusher": {
-    "message": "このサーバーがPassword Pusherであることを確認できませんでした。APIトークンは送信していません。"
-  },
-  "apiErrorInvalidJson": {
-    "message": "サーバーの応答が有効なJSONではありませんでした。"
-  },
-  "apiErrorTimeout": {
-    "message": "リクエストがタイムアウトしました。もう一度お試しください。"
-  },
-  "apiErrorNetwork": {
-    "message": "このサーバーに接続できません。URL、ネットワーク、CORSの設定を確認してください。"
-  },
-  "apiErrorRedirect": {
-    "message": "サーバーがこのリクエストをリダイレクトしました。何も送信していません。"
-  },
-  "apiErrorPushNoShareUrl": {
-    "message": "プッシュは作成されましたが、共有URLが返されませんでした。"
-  },
-  "apiErrorMissingPushToken": {
-    "message": "プレビューの取得に必要な、プッシュのトークンがありません。"
-  },
-  "apiErrorAuthRequired": {
-    "message": "このリクエストには認証が必要です。"
-  },
-  "apiErrorAccessForbidden": {
-    "message": "このリクエストへのアクセスは許可されていません。"
-  },
-  "apiErrorEndpointNotFound": {
-    "message": "選択したサーバーに、このエンドポイントが見つかりませんでした。インスタンスを最新バージョンにアップグレードする必要があるかもしれません。"
-  },
-  "apiErrorRequestFailedStatus": {
-    "message": "リクエストがステータス$1で失敗しました。"
-  },
-  "apiErrorRequestNoShareUrl": {
-    "message": "リクエストは作成されましたが、共有URLが返されませんでした。"
-  },
-  "apiErrorMissingRequestToken": {
-    "message": "プレビューの取得に必要な、リクエストのトークンがありません。"
-  },
-  "popupPushTabLabel": {
-    "message": "プッシュ"
-  },
-  "popupRequestTabLabel": {
-    "message": "リクエスト"
-  },
-  "popupRequestsNotSupported": {
-    "message": "このPassword Pusherインスタンスは、リクエストに対応していません。「プッシュ」タブで期限付きのプッシュを作成するか、リクエストに対応したPro版のインスタンスを設定してください。"
-  },
-  "popupWhatAreRequestsLink": {
-    "message": "リクエストとは？"
-  },
-  "popupRequestsNeedTokenHeading": {
-    "message": "リクエストにはAPIトークンが必要です。"
-  },
-  "popupRequestsNeedTokenDetails": {
-    "message": "リクエストにはAPIトークンが必要です。"
-  },
-  "popupAddApiTokenButton": {
-    "message": "「設定」でAPIトークンを追加"
-  },
-  "popupPushAuthSummaryNotice": {
-    "message": "「設定」でAPIトークンを追加すると、追加機能が使えるようになります。"
-  },
-  "popupPushNameLabel": {
-    "message": "名前（任意）"
-  },
-  "popupPushNamePlaceholder": {
-    "message": "例：本番環境のAPIキー"
-  },
-  "popupPushNoteLabel": {
-    "message": "メモ（任意）"
-  },
-  "popupPushNotePlaceholder": {
-    "message": "補足情報や指示"
-  },
-  "popupRequestNameLabel": {
-    "message": "リクエストの名前"
-  },
-  "popupRequestNamePlaceholder": {
-    "message": "例：ステージング環境のAPIキー"
-  },
-  "popupRequestMessageLabel": {
-    "message": "リクエストのメッセージ"
-  },
-  "popupRequestMessagePlaceholder": {
-    "message": "相手に何を送ってもらいたいですか？"
-  },
-  "popupRequestNoteLabel": {
-    "message": "メモ（任意）"
-  },
-  "popupRequestNotePlaceholder": {
-    "message": "補足"
-  },
-  "popupRequestExpireDaysLabel": {
-    "message": "期限切れまでの日数"
-  },
-  "popupRequestRetrievalStepLabel": {
-    "message": "ワンクリックの取得ステップを求める"
-  },
-  "popupRequestResponseFilesLabel": {
-    "message": "回答へのファイル添付を許可する"
-  },
-  "popupRequestPassphraseLabel": {
-    "message": "パスフレーズ（任意）"
-  },
-  "popupRequestPassphrasePlaceholder": {
-    "message": "任意のパスフレーズ"
-  },
-  "popupRequestNotifyEmailsLabel": {
-    "message": "通知先のメールアドレス（任意）"
-  },
-  "popupRequestNotifyEmailsPlaceholder": {
-    "message": "email@example.com, another@example.com"
-  },
-  "popupRequestNotifyEmailsHint": {
-    "message": ""
-  },
-  "popupCreateRequestButton": {
-    "message": "リクエストを作成"
-  },
-  "popupCreatingRequest": {
-    "message": "リクエストを作成しています..."
-  },
-  "popupRequestCreated": {
-    "message": "リクエストを作成しました！"
-  },
-  "popupErrorRequestsNotSupported": {
-    "message": "このインスタンスは、リクエストに対応していません。"
-  },
-  "popupErrorEmptyRequestMessage": {
-    "message": "リクエストのメッセージは空にできません。"
-  },
-  "popupErrorRequestCreationFailed": {
-    "message": "リクエストの作成に失敗しました。"
-  },
-  "popupFileAttachmentsLabel": {
-    "message": "添付ファイル（任意）"
-  },
-  "popupRequestFileAttachmentsLabel": {
-    "message": "リクエストに添付するファイル（任意）"
-  },
-  "popupChooseFilesButton": {
-    "message": "ファイルを選択"
-  },
-  "popupFileHint": {
-    "message": "添付するファイルを選択してください（最大10個、各50MBまで）"
-  },
-  "popupFilesRequireAuth": {
-    "message": "ファイルの添付は利用できません。"
-  },
-  "popupRequestFilesRequireAuth": {
-    "message": "ファイルの添付は利用できません。"
-  },
-  "popupRemoveFileButton": {
-    "message": "削除"
-  },
-  "popupErrorTooManyFiles": {
-    "message": "添付できるファイルは$1個までです。"
-  },
-  "popupErrorFileTooLarge": {
-    "message": "$1は大きすぎます。最大サイズは$2です。"
-  },
-  "contextMenuPushSelectedText": {
-    "message": "選択したテキストをプッシュ…"
-  },
-  "contextMenuPushThisLink": {
-    "message": "このリンクをプッシュ…"
-  },
-  "contextMenuBadgeReviewTitle": {
-    "message": "Password Pusher：ツールバーのアイコンをクリックして、プッシュする前に確認してください"
-  },
-  "contextMenuBadgeCopyTitle": {
-    "message": "Password Pusher：ツールバーのアイコンをクリックして、共有リンクをコピーしてください"
-  },
-  "contextMenuBadgeCopiedTitle": {
-    "message": "Password Pusher：共有リンクをコピーしました"
-  },
-  "contextMenuBadgeErrorTitle": {
-    "message": "Password Pusher：詳しくはツールバーのアイコンをクリックしてください"
-  },
-  "contextMenuBadgeNoServerTitle": {
-    "message": "Password Pusher：「設定」でサーバーを設定してください"
-  },
-  "popupPrefillFromSelection": {
-    "message": "右クリックしたテキストを追加しました。"
-  },
-  "popupPrefillFromLink": {
-    "message": "右クリックしたリンクを追加しました。"
-  },
-  "popupInstantPushCopied": {
-    "message": "プッシュを作成し、リンクをコピーしました。"
-  },
-  "optionsContextMenuHeading": {
-    "message": "右クリックメニュー"
-  },
-  "optionsContextMenuIntro": {
-    "message": "ページ上で選択したテキストやリンクを右クリックすると、Password Pusherに送れます。"
-  },
-  "optionsInstantPushCheckbox": {
-    "message": "選択したテキストをすぐにプッシュする"
-  },
-  "optionsInstantPushHelp": {
-    "message": "有効にすると、選択したテキストを右クリックしたときに、保存済みの有効期限の既定値を使って、すぐにプッシュを作成します。パスフレーズは付きません。その後、拡張機能が共有リンクのコピーを試みます。そのリンクを知っている人は誰でも、期限が切れるまで秘密の情報を見ることができます。オフ（既定）のままにすると、先にポップアップでテキストとオプションを確認できます。リンクを右クリックした場合は、必ずポップアップが開くので、プッシュを作成する前に確認できます。"
-  },
-  "optionsStatusInstantPushSaved": {
-    "message": "右クリックの設定を保存しました。"
-  }
+  "extName": {"message": "Password Pusher"},
+  "extDescription": {"message": "ブラウザを、OSS版、Pro版、セルフホストのPassword PusherインスタンスにAPIv2で接続します。"},
+  "actionTitle": {"message": "Password Pusher"},
+
+  "commonUnknown": {"message": "不明"},
+  "commonUnknownLower": {"message": "不明"},
+  "commonOpenSource": {"message": "オープンソース"},
+  "commonProCommercial": {"message": "Pro / 商用"},
+  "commonEnabled": {"message": "有効"},
+  "commonUnavailable": {"message": "利用不可"},
+  "commonAvailable": {"message": "利用可能"},
+  "commonActionFailed": {"message": "操作に失敗しました。"},
+
+  "popupTitle": {"message": "Password Pusher"},
+  "popupBrandAlt": {"message": "Password Pusher"},
+  "popupSettingsButton": {"message": "設定"},
+  "popupSubtitle": {"message": "期限付きのリンクで秘密の情報を共有したり、安全に送ってもらうよう依頼したりできます。"},
+  "popupPushCurrentUrlButton": {"message": "現在のURLをプッシュ"},
+  "popupPushCurrentUrlCooldown": {"message": "現在のURLをプッシュ（$1秒）"},
+  "popupPushButton": {"message": "プッシュ"},
+  "popupPayloadLabel": {"message": "テキスト"},
+  "popupPayloadPlaceholder": {"message": "秘密の情報、メモ、リンクを貼り付け"},
+  "popupAddSelectionButton": {"message": "選択したテキストを追加"},
+  "popupSelectionAdded": {"message": "このページで選択したテキストを追加しました。"},
+  "popupErrorNoSelection": {"message": "このページではテキストが選択されていません。"},
+  "popupErrorSelectionUnavailable": {"message": "このページでは選択範囲を読み取れません。"},
+  "popupErrorEmptyPayload": {"message": "プッシュするテキストを入力してください。"},
+  "popupExpireAfterDaysLabel": {"message": "期限切れまでの日数"},
+  "popupExpireAfterViewsLabel": {"message": "期限切れまでの閲覧回数"},
+  "popupRetrievalStepLabel": {"message": "内容をすべて表示する前に、ワンクリックの取得ステップを求める"},
+  "popupPassphraseLabel": {"message": "パスフレーズ（任意）"},
+  "popupPassphrasePlaceholder": {"message": "任意のパスフレーズ"},
+  "popupLatestPushHeading": {"message": "最新のプッシュ"},
+  "popupCopyLinkButton": {"message": "リンクをコピー"},
+  "popupOpenLinkButton": {"message": "リンクを開く"},
+  "popupShowQrButton": {"message": "QRコードを表示"},
+  "popupHideQrButton": {"message": "QRコードを隠す"},
+  "popupDownloadQrButton": {"message": "QRコードのPNGをダウンロード"},
+  "popupConnectionHeading": {"message": "接続"},
+  "popupRecheckButton": {"message": "再確認"},
+  "popupNoServerConfigured": {"message": "サーバーが設定されていません"},
+  "popupApiUnknown": {"message": "API ?"},
+  "popupApiVersionValue": {"message": "API $1"},
+  "popupChecking": {"message": "確認中..."},
+  "popupRecheckConnected": {"message": "接続しました。"},
+  "popupErrorRecheckServer": {"message": "サーバーを再確認できません。"},
+  "popupLinkCopied": {"message": "リンクをコピーしました。"},
+  "popupCopiedToClipboard": {"message": "クリップボードにコピーしました"},
+  "popupErrorLoadState": {"message": "拡張機能の状態を読み込めません。"},
+  "popupReadingCurrentUrl": {"message": "現在のタブのURLを読み取っています..."},
+  "popupErrorReadCurrentUrl": {"message": "現在のタブのURLを読み取れません。"},
+  "popupErrorOnlyHttpHttps": {"message": "プッシュできるのはhttp/httpsのページだけです。"},
+  "popupErrorCreateUrlPush": {"message": "URLのプッシュを作成できません。"},
+  "popupErrorUntrustedShareUrl": {"message": "このリンクは、設定済みのPassword Pusherサーバーのものではありません。"},
+  "popupCreatingPush": {"message": "プッシュを作成しています..."},
+  "popupErrorPushCreationFailed": {"message": "プッシュの作成に失敗しました。"},
+  "popupPushCreated": {"message": "プッシュを作成しました。リンクをコピーするか、QRコードを開いてください。"},
+  "popupErrorCreatePushBeforeQr": {"message": "QRコードを生成するには、先にプッシュを作成してください。"},
+  "popupLoadingQr": {"message": "プレビューページからQRコードを読み込んでいます..."},
+  "popupErrorRenderQr": {"message": "このプッシュのQRコードを表示できません。"},
+  "popupErrorConvertQrPng": {"message": "QRコードをPNGに変換できません。"},
+  "popupQrLoaded": {"message": "QRコードを読み込みました。"},
+  "popupErrorGenerateQrFirst": {"message": "先にQRコードを生成してください。"},
+  "popupQrDownloaded": {"message": "QRコードのPNGをダウンロードしました。"},
+  "popupQrImageAlt": {"message": "最新のプッシュのQRコード"},
+  "popupErrorConfigureServerFirst": {"message": "先に「設定」でPassword Pusherサーバーを設定してください。"},
+  "popupViewsLeft": {"message": "残りの閲覧回数：$1"},
+  "popupExpiresAt": {"message": "有効期限：$1"},
+  "popupExpiresIn": {"message": "期限切れまで：$1秒"},
+  "popupReadyToShare": {"message": "共有の準備ができました。"},
+
+  "optionsTitle": {"message": "Password Pusherの設定"},
+  "optionsConfigured": {"message": "設定済み"},
+  "optionsNotConfigured": {"message": "未設定"},
+  "optionsHeroHeading": {"message": "ChromeとFirefoxの公式拡張機能"},
+  "optionsHeroIntro": {"message": "期限付きのリンクと完全な監査ログで、リンクやテキストを安全に共有できます。Password Pusherの開発チームが作りました。"},
+  "optionsServerSelectionHeading": {"message": "サーバーの選択"},
+  "optionsServerSelectionIntro": {"message": "利用するPassword Pusherのサービスを選択してください。"},
+  "optionsServerSelectionDescription": {"message": "セルフホストは、<a href=\"https://github.com/pglombardo/PasswordPusher\" target=\"_blank\" rel=\"noreferrer\">OSS版</a>と<a href=\"https://pwpush.com/self-hosted-pricing\" target=\"_blank\" rel=\"noreferrer\">Pro版</a>のどちらの環境にも対応しています。ホスティングのサービスは、Password Pusherの開発元である<a href=\"https://apnotic.com\" target=\"_blank\" rel=\"noreferrer\">Apnotic</a>が運営しています。"},
+  "optionsServerTypeAriaLabel": {"message": "サーバーの種類"},
+  "optionsSelfHostedTab": {"message": "セルフホスト"},
+  "optionsHostedTab": {"message": "Apnoticのホスティング"},
+  "optionsSelfHostedLegend": {"message": "セルフホスト（OSS版とPro版）"},
+  "optionsUseSelfHostedLabel": {"message": "セルフホストのインスタンスを使う"},
+  "optionsUseSelfHostedHelp": {"message": "ご自身のPassword Pusherのドメインと環境に接続します。"},
+  "optionsCustomUrlLabel": {"message": "カスタムURL"},
+  "optionsCustomUrlPlaceholder": {"message": "https://pwpush.your-company.com"},
+  "optionsSelfHostedPolicyNote": {"message": "セルフホストのPassword PusherインスタンスのURLを入力してください。"},
+  "optionsHostedLegend": {"message": "Apnotic, LLCのホスティング"},
+  "optionsUsHostedDescription": {"message": "米国。匿名でもアカウントでも無料で利用できます。Proの機能も利用できます。"},
+  "optionsEuHostedDescription": {"message": "欧州連合（EU）。匿名でもアカウントでも無料で利用できます。Proの機能も利用できます。"},
+  "optionsAuHostedDescription": {"message": "オーストラリア（シドニー）。匿名でもアカウントでも無料で利用できます。Proの機能も利用できます。"},
+  "optionsOssHostedDescription": {"message": "Apnoticが運営するオープンソース版です。無料です。"},
+  "optionsSeeAlso": {"message": "関連リンク："},
+  "optionsPrivacyPolicy": {"message": "プライバシーポリシー"},
+  "optionsTermsOfService": {"message": "利用規約"},
+  "optionsDataRegions": {"message": "データリージョン"},
+  "optionsApiTokenLabel": {"message": "APIベアラートークン（任意）"},
+  "optionsApiTokenPlaceholder": {"message": "必要な場合はAPIトークンを貼り付け"},
+  "optionsApiTokenHelp": {"message": "匿名での作成と読み取りを許可しているエンドポイントでは、トークンを空のままにできます。有効にすると、トークンはブラウザのローカルストレージ（ほかの拡張機能からはアクセスできません）に保存され、以降のリクエストで使われます。"},
+  "optionsRememberTokenCheckbox": {"message": "このブラウザにトークンを保存する"},
+  "optionsRememberTokenHelp": {"message": "無効にすると、トークンは現在のブラウザセッションの間だけ保持されます。"},
+  "optionsWorkspaceSelectionHeading": {"message": "ワークスペースの選択（Pro）"},
+  "optionsWorkspaceSelectionHelpDefault": {"message": "ワークスペースの選択は、Pro版のインスタンスで利用できます。"},
+  "optionsWorkspaceLabel": {"message": "ワークスペース"},
+  "optionsNoWorkspaceSelected": {"message": "ワークスペースが選択されていません"},
+  "optionsClearConfigurationButton": {"message": "設定を消去"},
+  "optionsTestConnectionButton": {"message": "接続をテスト"},
+  "optionsSaveConfigurationButton": {"message": "設定を保存"},
+  "optionsDetectedInstanceHeading": {"message": "検出されたインスタンス"},
+  "optionsMetaServer": {"message": "サーバー"},
+  "optionsNotSet": {"message": "未設定"},
+  "optionsMetaInstanceType": {"message": "インスタンスの種類"},
+  "optionsMetaAppVersion": {"message": "アプリのバージョン"},
+  "optionsMetaApiVersion": {"message": "APIのバージョン"},
+  "optionsMetaPushApi": {"message": "プッシュAPI"},
+  "optionsMetaWorkspacesApi": {"message": "ワークスペースAPI"},
+  "optionsMetaRequestsApi": {"message": "リクエストAPI"},
+  "optionsMetaLastChecked": {"message": "最終確認"},
+  "optionsNever": {"message": "未確認"},
+  "optionsAboutHeading": {"message": "Password Pusher、Apnotic、この拡張機能について"},
+  "optionsAboutIntro1": {"message": "この拡張機能を使うと、ブラウザから、安全で期限付きのプッシュをすばやく作成できます。"},
+  "optionsAboutIntro2": {"message": "<strong>Password Pusher</strong>は、機密性の高い内容を自動の有効期限付きで共有するための、オープンソースのツールです。詳しくは<a href=\"https://pwpush.com\" target=\"_blank\" rel=\"noreferrer\">pwpush.com</a>、ドキュメントは<a href=\"https://docs.pwpush.com\" target=\"_blank\" rel=\"noreferrer\">docs.pwpush.com</a>、<a href=\"https://docs.pwpush.com/docs/best-practices/\" target=\"_blank\" rel=\"noreferrer\">ベストプラクティス</a>もご覧ください。OSSプロジェクトは<a href=\"https://github.com/pglombardo/PasswordPusher\" target=\"_blank\" rel=\"noreferrer\">GitHub</a>で公開されています。"},
+  "optionsAboutIntro3": {"message": "<strong>Apnotic</strong>は、Password Pusherと、この拡張機能が使うマネージドのホスティングリージョンを運営している会社です。詳しくは<a href=\"https://apnotic.com\" target=\"_blank\" rel=\"noreferrer\">apnotic.com</a>をご覧ください。"},
+  "optionsAboutIntro4": {"message": "<strong>この拡張機能</strong>は、Password Pusherの公式のブラウザ拡張機能です。プロジェクトの更新情報とソースコードは<a href=\"https://github.com/apnotic/pwpush-chrome-extension\" target=\"_blank\" rel=\"noreferrer\">github.com/apnotic/pwpush-chrome-extension</a>にあります。"},
+  "optionsAboutTip": {"message": "<strong>ヒント：</strong>APIトークン（「User &rarr; API Tokens」で取得できます）を追加すると、監査ログ、自動メール通知（Auto-Dispatch）、ファイルのアップロードなどの追加機能が使えるようになります。"},
+  "optionsApnoticLogoAlt": {"message": "Apnoticのロゴ"},
+  "optionsErrorInitialize": {"message": "設定ページを初期化できません。"},
+  "optionsConfirmClearConfig": {"message": "この設定を消去して、検出されたインスタンスのデータをリセットしますか？"},
+  "optionsStatusConfigurationCleared": {"message": "設定を消去しました。"},
+  "optionsWorkspaceHelpSelectedFuture": {"message": "選択したワークスペースは、今後のPro APIリクエストで使われます。"},
+  "optionsStatusTestingConnection": {"message": "接続をテストしています..."},
+  "optionsErrorConnectionFailed": {"message": "接続に失敗しました。"},
+  "optionsErrorMinimumOssVersion": {"message": "この拡張機能は、OSS版のPassword Pusher $1以降に対応しています。検出されたバージョン：$2。OSS版のインスタンスをアップグレードしてから、もう一度お試しください。"},
+  "optionsStatusServerSaved": {"message": "サーバーを保存しました。"},
+  "optionsStatusConnectionSucceeded": {"message": "接続に成功しました。"},
+  "optionsErrorSelectServerFirst": {"message": "先にサーバーを選択してください。"},
+  "optionsErrorProvideServerUrl": {"message": "サーバーのURLを入力してください。"},
+  "optionsErrorHostPermissionDenied": {"message": "ホストへのアクセス許可が拒否されました。この拡張機能は、そのサーバーに接続できません。"},
+  "optionsWorkspaceHelpHostedProOnly": {"message": "ワークスペースの選択は、APIトークンを使っている場合に、ホスティングのProリージョン（米国、欧州連合、オーストラリア）でのみ利用できます。"},
+  "optionsWorkspaceInvalidNote": {"message": "保存されていたワークスペースは利用できなくなりました。別のワークスペースを選ぶか、もう一度保存して既定のワークスペースを使ってください。"},
+  "optionsWorkspaceHelpAddToken": {"message": "利用できるワークスペースを読み込むには、APIトークンを追加してください。"},
+  "optionsWorkspaceHelpNoneLoaded": {"message": "ワークスペースはまだ読み込まれていません。「接続をテスト」をクリックして読み込んでください。"},
+  "optionsWorkspaceHelpOne": {"message": "このトークンのワークスペースは1つです。自動的に使用されます。"},
+  "optionsWorkspaceHelpChoose": {"message": "この拡張機能で使うワークスペースを選択してください。"},
+  "optionsNoWorkspacesAvailable": {"message": "利用できるワークスペースがありません"},
+  "optionsErrorLoadWorkspaces": {"message": "このトークンのワークスペースを読み込めません。"},
+  "optionsStatusConnectionSucceededWorkspacesFailed": {"message": "接続には成功しましたが、ワークスペースを読み込めませんでした。"},
+  "optionsWorkspaceHelpNoAccess": {"message": "このトークンには、どのワークスペースへのアクセス権もありません。"},
+  "optionsWorkspaceHelpOneAvailable": {"message": "このトークンで利用できるワークスペースは1つです。"},
+  "optionsRequestsNotAvailableOss": {"message": "リクエストはOSS版では利用できません"},
+  "optionsAvailableWithApiToken": {"message": "APIトークンがあれば利用可能"},
+  "optionsWorkspacesNotAvailableOss": {"message": "ワークスペースはOSS版では利用できません"},
+
+  "backgroundErrorRecheckFailed": {"message": "サーバーの再確認に失敗しました。"},
+  "backgroundNoServerConfiguredYet": {"message": "サーバーがまだ設定されていません。"},
+
+  "apiErrorServerUrlRequired": {"message": "サーバーのURLが必要です。"},
+  "apiErrorEnterValidUrl": {"message": "https://を含む有効なURLを入力してください。"},
+  "apiErrorOnlyHttps": {"message": "対応しているのはhttps://のURLだけです。"},
+  "apiErrorNotPasswordPusher": {"message": "このサーバーがPassword Pusherであることを確認できませんでした。APIトークンは送信していません。"},
+  "apiErrorInvalidJson": {"message": "サーバーの応答が有効なJSONではありませんでした。"},
+  "apiErrorTimeout": {"message": "リクエストがタイムアウトしました。もう一度お試しください。"},
+  "apiErrorNetwork": {"message": "このサーバーに接続できません。URL、ネットワーク、CORSの設定を確認してください。"},
+  "apiErrorRedirect": {"message": "サーバーがこのリクエストをリダイレクトしました。何も送信していません。"},
+  "apiErrorPushNoShareUrl": {"message": "プッシュは作成されましたが、共有URLが返されませんでした。"},
+  "apiErrorMissingPushToken": {"message": "プレビューの取得に必要な、プッシュのトークンがありません。"},
+  "apiErrorAuthRequired": {"message": "このリクエストには認証が必要です。"},
+  "apiErrorAccessForbidden": {"message": "このリクエストへのアクセスは許可されていません。"},
+  "apiErrorEndpointNotFound": {"message": "選択したサーバーに、このエンドポイントが見つかりませんでした。インスタンスを最新バージョンにアップグレードする必要があるかもしれません。"},
+  "apiErrorRequestFailedStatus": {"message": "リクエストがステータス$1で失敗しました。"},
+  "apiErrorRequestNoShareUrl": {"message": "リクエストは作成されましたが、共有URLが返されませんでした。"},
+  "apiErrorMissingRequestToken": {"message": "プレビューの取得に必要な、リクエストのトークンがありません。"},
+
+  "popupPushTabLabel": {"message": "プッシュ"},
+  "popupRequestTabLabel": {"message": "リクエスト"},
+  "popupRequestsNotSupported": {"message": "このPassword Pusherインスタンスは、リクエストに対応していません。「プッシュ」タブで期限付きのプッシュを作成するか、リクエストに対応したPro版のインスタンスを設定してください。"},
+  "popupWhatAreRequestsLink": {"message": "リクエストとは？"},
+  "popupRequestsNeedTokenHeading": {"message": "リクエストにはAPIトークンが必要です。"},
+  "popupRequestsNeedTokenDetails": {"message": "リクエストにはAPIトークンが必要です。"},
+  "popupAddApiTokenButton": {"message": "「設定」でAPIトークンを追加"},
+  "popupPushAuthSummaryNotice": {"message": "「設定」でAPIトークンを追加すると、追加機能が使えるようになります。"},
+  "popupPushNameLabel": {"message": "名前（任意）"},
+  "popupPushNamePlaceholder": {"message": "例：本番環境のAPIキー"},
+  "popupPushNoteLabel": {"message": "メモ（任意）"},
+  "popupPushNotePlaceholder": {"message": "補足情報や指示"},
+  "popupRequestNameLabel": {"message": "リクエストの名前"},
+  "popupRequestNamePlaceholder": {"message": "例：ステージング環境のAPIキー"},
+  "popupRequestMessageLabel": {"message": "リクエストのメッセージ"},
+  "popupRequestMessagePlaceholder": {"message": "相手に何を送ってもらいたいですか？"},
+  "popupRequestNoteLabel": {"message": "メモ（任意）"},
+  "popupRequestNotePlaceholder": {"message": "補足"},
+  "popupRequestExpireDaysLabel": {"message": "期限切れまでの日数"},
+  "popupRequestRetrievalStepLabel": {"message": "ワンクリックの取得ステップを求める"},
+  "popupRequestResponseFilesLabel": {"message": "回答へのファイル添付を許可する"},
+  "popupRequestPassphraseLabel": {"message": "パスフレーズ（任意）"},
+  "popupRequestPassphrasePlaceholder": {"message": "任意のパスフレーズ"},
+  "popupRequestNotifyEmailsLabel": {"message": "通知先のメールアドレス（任意）"},
+  "popupRequestNotifyEmailsLabelPaid": {"message": "通知先のメールアドレス（任意、有料のサブスクリプションが必要）"},
+  "popupRequestNotifyEmailsPlaceholder": {"message": "email@example.com, another@example.com"},
+  "popupRequestNotifyEmailsHint": {"message": ""},
+  "popupRequestNotifyEmailsHintPaid": {"message": "メール通知には有料のサブスクリプションが必要です。アカウントに権限がない場合、サーバーはこのリクエストを拒否します。"},
+  "popupRequestNotifyEmailsHintUnsubscribed": {"message": "ワークスペース「$1」でメール通知を使うには、有料プランが必要です。"},
+  "instanceCopyThisWorkspace": {"message": "このワークスペース"},
+  "popupCreateRequestButton": {"message": "リクエストを作成"},
+  "popupCreatingRequest": {"message": "リクエストを作成しています..."},
+  "popupRequestCreated": {"message": "リクエストを作成しました！"},
+  "popupErrorRequestsNotSupported": {"message": "このインスタンスは、リクエストに対応していません。"},
+  "popupErrorEmptyRequestMessage": {"message": "リクエストのメッセージは空にできません。"},
+  "popupErrorRequestCreationFailed": {"message": "リクエストの作成に失敗しました。"},
+
+  "popupFileAttachmentsLabel": {"message": "添付ファイル（任意）"},
+  "popupRequestFileAttachmentsLabel": {"message": "リクエストに添付するファイル（任意）"},
+  "popupChooseFilesButton": {"message": "ファイルを選択"},
+  "popupFileHint": {"message": "添付するファイルを選択してください（最大10個、各50MBまで）"},
+  "popupFilesRequireAuth": {"message": "ファイルの添付は利用できません。"},
+  "popupRequestFilesRequireAuth": {"message": "ファイルの添付は利用できません。"},
+  "popupRemoveFileButton": {"message": "削除"},
+  "popupErrorTooManyFiles": {"message": "添付できるファイルは$1個までです。"},
+  "popupErrorFileTooLarge": {"message": "$1は大きすぎます。最大サイズは$2です。"},
+
+  "contextMenuPushSelectedText": {"message": "選択したテキストをプッシュ…"},
+  "contextMenuPushThisLink": {"message": "このリンクをプッシュ…"},
+  "contextMenuBadgeReviewTitle": {"message": "Password Pusher：ツールバーのアイコンをクリックして、プッシュする前に確認してください"},
+  "contextMenuBadgeCopyTitle": {"message": "Password Pusher：ツールバーのアイコンをクリックして、共有リンクをコピーしてください"},
+  "contextMenuBadgeCopiedTitle": {"message": "Password Pusher：共有リンクをコピーしました"},
+  "contextMenuBadgeErrorTitle": {"message": "Password Pusher：詳しくはツールバーのアイコンをクリックしてください"},
+  "contextMenuBadgeNoServerTitle": {"message": "Password Pusher：「設定」でサーバーを設定してください"},
+  "popupPrefillFromSelection": {"message": "右クリックしたテキストを追加しました。"},
+  "popupPrefillFromLink": {"message": "右クリックしたリンクを追加しました。"},
+  "popupInstantPushCopied": {"message": "プッシュを作成し、リンクをコピーしました。"},
+  "optionsContextMenuHeading": {"message": "右クリックメニュー"},
+  "optionsContextMenuIntro": {"message": "ページ上で選択したテキストやリンクを右クリックすると、Password Pusherに送れます。"},
+  "optionsInstantPushCheckbox": {"message": "選択したテキストをすぐにプッシュする"},
+  "optionsInstantPushHelp": {"message": "有効にすると、選択したテキストを右クリックしたときに、保存済みの有効期限の既定値を使って、すぐにプッシュを作成します。パスフレーズは付きません。その後、拡張機能が共有リンクのコピーを試みます。そのリンクを知っている人は誰でも、期限が切れるまで秘密の情報を見ることができます。オフ（既定）のままにすると、先にポップアップでテキストとオプションを確認できます。リンクを右クリックした場合は、必ずポップアップが開くので、プッシュを作成する前に確認できます。"},
+  "optionsStatusInstantPushSaved": {"message": "右クリックの設定を保存しました。"}
 }

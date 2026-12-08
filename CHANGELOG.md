@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Locale diacritics**: `de`, `es`, `fr`, `it`, and `nl` catalogs now use native characters (for example French *Hébergé* / *États-Unis*, German umlauts and *ß*, Spanish *ñ* / *¿¡*, Italian *è* / *à*, Dutch *ë*) instead of ASCII-stripped spellings. Japanese was already written in kana/kanji.
 - **Custom URL on Settings tabs**: Switching from Self-Hosted to Hosted by Apnotic and back no longer clears the custom server URL. The last typed or saved value is restored so Save does not fail with “Provide a server URL.”
 - **Request tab notify emails label**: The Request tab overwrote the translated “Notify emails…” label and help text with hard-coded English. Those strings now come from `chrome.i18n` (reusing `popupRequestNotifyEmailsLabel` where it already fits, with new keys for Pro-only wording and a workspace-name placeholder). OSS copy still never mentions subscriptions or paid plans.
 - **Custom-domain share links**: Authenticated accounts with a custom domain now show and copy the `html_url` returned by the API (including a retrieval-step `/r` suffix) instead of rewriting the link onto the configured regional host, when the URL token matches the created push. Older servers that omit `html_url`, or return a URL whose token does not match, still fall back to preview lookup, then `https://<configured-host>/p/<token>`.
@@ -18,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Complete locale catalogs**: `de`, `es`, `fr`, `it`, `ja`, and `nl` now include every English message key (Request tab, file attachments, notify emails, hosted descriptions, logo alt text). Unused `options*HostedHelp` keys were removed, and About blurbs restore the same `<a href>` targets as English. Translations are machine-written; a native-speaker review is welcome.
 - **Apnotic logo on Settings**: The About section now shows the Apnotic company logo as a packaged image. It links to https://www.apnotic.com in a new tab.
 - **Japanese translation**: Japanese (`ja`) locale catalog from [#18](https://github.com/apnotic/pwpush-chrome-extension/pull/18).
 - **Australia hosted region**: Settings now includes `au.pwpush.com` next to the existing United States and European Union hosted Pro regions. Existing saved region selections are unchanged. Choosing Australia requests host permission at runtime through the optional `https://*/*` permission; US, EU, and OSS stay as required hosts.

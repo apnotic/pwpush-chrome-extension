@@ -198,6 +198,8 @@ All icon files exist and are correctly sized.
 ### Unreleased
 - Settings About section includes the Apnotic company logo, linking to https://www.apnotic.com
 - Japanese (`ja`) locale catalog
+- de/es/fr/it/ja/nl locale catalogs now match the English key set (Request tab, file attachments, notify emails, hosted descriptions, About links)
+- Locale catalogs use native diacritics (French é/è/à/ç, German ä/ö/ü/ß, Spanish á/é/í/ó/ú/ñ/¿/¡, Italian à/è/é, Dutch ë) rather than ASCII-stripped spellings
 - Request tab **Notify emails** label and help text now follow the browser language instead of staying in English
 - Settings page: **Hosted by Apnotic** is the left server-selection tab and **Self-Hosted** is the right tab.
 - Settings page: fresh installs and cleared settings open the **Hosted by Apnotic** tab. No hosted region is saved until the user selects one. Saved self-hosted URLs and hosted regions keep their previous tab.
@@ -261,7 +263,7 @@ Review before submission:
 
 **Supported Locales**: English (en), German (de), Spanish (es), French (fr), Italian (it), Japanese (ja), Dutch (nl)
 
-Locale catalogs live under `_locales/<code>/messages.json`. Chrome falls back to English for keys a locale has not translated yet.
+Locale catalogs live under `_locales/<code>/messages.json`. Each packaged locale has the same message keys as English.
 
 ---
 

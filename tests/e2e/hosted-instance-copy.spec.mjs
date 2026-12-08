@@ -125,7 +125,7 @@ test.describe("Hosted instance list copy", () => {
     await context.close();
   });
 
-  test("Japanese UI keeps English descriptions because the new keys are English-only", async ({}, testInfo) => {
+  test("Japanese UI uses translated hosted descriptions", async ({}, testInfo) => {
     const {context, extensionId} = await launchExtension(testInfo, {
       locale: "ja-JP",
       args: ["--lang=ja"]
@@ -135,15 +135,27 @@ test.describe("Hosted instance list copy", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", /ja/i);
     await expect(page.locator("#hostedTabButton")).toHaveText("Apnoticのホスティング");
     await expect(page.locator("#hostedPanel legend")).toHaveText("Apnotic, LLCのホスティング");
-    await expectHostedCopy(page);
+    await expect(hostedCard(page, "us").locator("strong")).toHaveText("us.pwpush.com");
+    await expect(hostedCard(page, "us").locator("small")).toHaveText(
+      "米国。匿名でもアカウントでも無料で利用できます。Proの機能も利用できます。"
+    );
+    await expect(hostedCard(page, "eu").locator("small")).toHaveText(
+      "欧州連合（EU）。匿名でもアカウントでも無料で利用できます。Proの機能も利用できます。"
+    );
+    await expect(hostedCard(page, "au").locator("small")).toHaveText(
+      "オーストラリア（シドニー）。匿名でもアカウントでも無料で利用できます。Proの機能も利用できます。"
+    );
+    await expect(hostedCard(page, "oss").locator("small")).toHaveText(
+      "Apnoticが運営するオープンソース版です。無料です。"
+    );
     await expectHostedFlags(page);
 
     await page.screenshot({
-      path: path.join(artifactsDir(testInfo), "settings-hosted-tab-ja-fallback.png"),
+      path: path.join(artifactsDir(testInfo), "settings-hosted-tab-ja.png"),
       fullPage: true
     });
     await page.locator("#hostedPanel").screenshot({
-      path: path.join(artifactsDir(testInfo), "settings-hosted-list-ja-fallback.png")
+      path: path.join(artifactsDir(testInfo), "settings-hosted-list-ja.png")
     });
 
     await context.close();
