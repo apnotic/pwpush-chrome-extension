@@ -58,7 +58,7 @@ Keep all documentation and code comments limited to public information. When inf
 ## Browser Support
 
 Target modern Chrome and Chromium-based browsers. This extension uses Manifest V3 and assumes:
-- Chrome/Edge 90+
+- Chrome/Edge 109+
 - Modern JavaScript (ES2020+)
 - No polyfills for Baseline Widely Available features
 
@@ -77,7 +77,7 @@ If you add features that require specific Chrome versions, document them in `CHR
 - Write unit tests for new utility functions in `/tests/unit/`
 - E2E tests use Playwright in `/tests/e2e/`
 - Test with unpacked extension in `chrome://extensions` (Developer mode)
-- Test all permission scenarios (preset hosts vs custom self-hosted)
+- Test all permission scenarios (required hosted hosts oss/us/eu/au vs custom self-hosted)
 
 ## Skills Update
 

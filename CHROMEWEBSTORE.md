@@ -12,6 +12,8 @@ This document tracks all information needed for Chrome Web Store submission and 
 
 **Version**: 0.7.0
 
+**Minimum Chrome version**: 109 (`minimum_chrome_version` in the manifest; required for the `offscreen` API used to copy share URLs)
+
 **Single Purpose Statement**: 
 Create secure, expiring Password Pusher links and requests directly from the browser without navigating away from the current page.
 
@@ -90,8 +92,8 @@ The extension does not persist a history of past pushes or push payloads. Settin
 
 ### Host Permissions
 
-#### `https://oss.pwpush.com/*`, `https://eu.pwpush.com/*`, `https://us.pwpush.com/*`
-**Why needed**: Make API requests to the official Password Pusher hosted services when the user selects one of these servers in settings. These are the preset server options that do not require additional runtime permission prompts. The Australia hosted region (`https://au.pwpush.com`) is requested at runtime through optional host permissions, the same way a custom server URL is.
+#### `https://oss.pwpush.com/*`, `https://eu.pwpush.com/*`, `https://us.pwpush.com/*`, `https://au.pwpush.com/*`
+**Why needed**: Make API requests to the official Password Pusher hosted services when the user selects one of these servers in settings. These are the preset server options declared in the manifest (OSS, EU, US, and Australia); they do not require additional runtime permission prompts.
 
 API calls include:
 - `GET /api/v2/version` to detect server capabilities and edition (OSS vs Pro)
@@ -103,7 +105,7 @@ API calls include:
 ### Optional Host Permissions
 
 #### `https://*/*`
-**Why needed**: Allow users to connect to self-hosted Password Pusher instances on custom domains, and to the Australia hosted region (`au.pwpush.com`) which is not included in required host permissions. The extension requests host permission at runtime through Chrome's optional permissions UI only when the user selects that region or enters a custom server URL in settings and clicks Save or Test connection. Permission is scoped to the specific domain, not all domains.
+**Why needed**: Allow users to connect to self-hosted Password Pusher instances on custom domains. The extension requests host permission at runtime through Chrome's optional permissions UI only when the user enters a custom server URL in settings and clicks **Test connection** or **Save configuration**. Permission is scoped to the specific domain, not all domains.
 
 ---
 
@@ -196,6 +198,7 @@ All icon files exist and are correctly sized.
 ## Version History
 
 ### Unreleased
+- Manifest declares `minimum_chrome_version` 109 (offscreen clipboard copy)
 - Settings About section includes the Apnotic company logo, linking to https://www.apnotic.com
 - Japanese (`ja`) locale catalog
 - de/es/fr/it/ja/nl locale catalogs now match the English key set (Request tab, file attachments, notify emails, hosted descriptions, About links)
@@ -204,7 +207,7 @@ All icon files exist and are correctly sized.
 - Settings page: **Hosted by Apnotic** is the left server-selection tab and **Self-Hosted** is the right tab.
 - Settings page: fresh installs and cleared settings open the **Hosted by Apnotic** tab. No hosted region is saved until the user selects one. Saved self-hosted URLs and hosted regions keep their previous tab.
 - Settings page: **Right-click menus** card is now at the top of the right column on wide screens (left-column order unchanged; stacked on narrow widths)
-- Hosted Pro region **Australia** (`au.pwpush.com`) added next to the United States and European Union. Existing users keep their current region. Choosing Australia requests host permission at runtime; US, EU, and OSS remain required hosts.
+- Hosted Pro region **Australia** (`au.pwpush.com`) added next to the United States and European Union. Existing users keep their current region. `au.pwpush.com` is a required host permission like US, EU, and OSS. Existing users may be asked by Chrome to approve the added host when the extension updates.
 - Hosted instance list uses hostnames only (no `(Pro)` / `(OSS)` suffix). Descriptions say US, EU, and Australia regions are free to use anonymously or with an account, with Pro features available; `oss.pwpush.com` is the open source edition run by Apnotic, and free. US, EU, and Australia entries show a small bundled flag; OSS does not.
 - Share links from authenticated accounts with a custom domain use the URL returned by the API instead of the regional host, when the URL token matches the created push.
 - Right-click **Push selected text…** reads the page selection so multi-line secrets keep their line breaks.
