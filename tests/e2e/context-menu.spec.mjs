@@ -1,14 +1,11 @@
-import {promises as fs} from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {chromium, expect, test} from "@playwright/test";
+import {artifactsDir, openOptionsPage, readyExtension} from "./fixtures.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const extensionPath = path.resolve(__dirname, "../..");
-const ARTIFACTS_DIR = "/opt/cursor/artifacts";
-
-await fs.mkdir(ARTIFACTS_DIR, {recursive: true});
 
 const OSS_STATUS = {
   connected: true,
@@ -26,14 +23,6 @@ const OSS_STATUS = {
   }
 };
 
-async function waitForExtension(context) {
-  let serviceWorker = context.serviceWorkers()[0];
-  if (!serviceWorker) {
-    serviceWorker = await context.waitForEvent("serviceworker", {timeout: 8000});
-  }
-  return serviceWorker;
-}
-
 async function launchExtension(testInfo, dirName) {
   const userDataDir = testInfo.outputPath(dirName);
   const context = await chromium.launchPersistentContext(userDataDir, {
@@ -45,9 +34,8 @@ async function launchExtension(testInfo, dirName) {
       "--headless=new"
     ]
   });
-  const serviceWorker = await waitForExtension(context);
-  const extensionId = serviceWorker.url().match(/chrome-extension:\/\/([^/]+)/)?.[1];
-  return {context, serviceWorker, extensionId};
+  const {serviceWorker, extensionId} = await readyExtension(context);
+  return {context, serviceWorker, extensionId, shots: artifactsDir(testInfo)};
 }
 
 async function seedLocalStorage(context, extensionId, settings, instanceStatus) {
@@ -118,16 +106,12 @@ async function openPopup(context, extensionId) {
 }
 
 async function openOptions(context, extensionId) {
-  const page = await context.newPage();
-  await page.goto(`chrome-extension://${extensionId}/src/options/options.html`);
-  await page.waitForLoadState("domcontentloaded");
-  await page.waitForTimeout(250);
-  return page;
+  return openOptionsPage(context, extensionId);
 }
 
 test.describe("Context menu right-click push", () => {
   test("popup prefills selected text after simulating the handler", async ({}, testInfo) => {
-    const {context, serviceWorker, extensionId} = await launchExtension(testInfo, "user-data-prefill-text");
+    const {context, serviceWorker, extensionId, shots} = await launchExtension(testInfo, "user-data-prefill-text");
     try {
       await seedLocalStorage(context, extensionId, {
         baseUrl: "https://oss.pwpush.com",
@@ -149,7 +133,7 @@ test.describe("Context menu right-click push", () => {
       await expect(popup.locator("#selectionHint")).toContainText("right-clicked");
       await expect(popup.locator("#pushButton")).toBeEnabled();
       await popup.screenshot({
-        path: path.join(ARTIFACTS_DIR, "context-menu-popup-prefill-selection.png"),
+        path: path.join(shots, "context-menu-popup-prefill-selection.png"),
         fullPage: true
       });
       await popup.close();
@@ -160,7 +144,7 @@ test.describe("Context menu right-click push", () => {
 
   test("popup prefills a multi-line selection with newlines preserved", async ({}, testInfo) => {
     const multiline = "-----BEGIN OPENSSH PRIVATE KEY-----\nalpha\nbravo\n-----END OPENSSH PRIVATE KEY-----";
-    const {context, serviceWorker, extensionId} = await launchExtension(testInfo, "user-data-prefill-multiline");
+    const {context, serviceWorker, extensionId, shots} = await launchExtension(testInfo, "user-data-prefill-multiline");
     try {
       await seedLocalStorage(context, extensionId, {
         baseUrl: "https://oss.pwpush.com",
@@ -209,7 +193,7 @@ test.describe("Context menu right-click push", () => {
       const popup = await openPopup(context, extensionId);
       await expect(popup.locator("#payload")).toHaveValue(multiline);
       await popup.screenshot({
-        path: path.join(ARTIFACTS_DIR, "context-menu-popup-prefill-multiline.png"),
+        path: path.join(shots, "context-menu-popup-prefill-multiline.png"),
         fullPage: true
       });
       await popup.close();
@@ -220,7 +204,7 @@ test.describe("Context menu right-click push", () => {
   });
 
   test("popup prefills a right-clicked link", async ({}, testInfo) => {
-    const {context, serviceWorker, extensionId} = await launchExtension(testInfo, "user-data-prefill-link");
+    const {context, serviceWorker, extensionId, shots} = await launchExtension(testInfo, "user-data-prefill-link");
     try {
       await seedLocalStorage(context, extensionId, {
         baseUrl: "https://oss.pwpush.com",
@@ -239,7 +223,7 @@ test.describe("Context menu right-click push", () => {
       await expect(popup.locator("#payload")).toHaveValue("https://example.com/docs");
       await expect(popup.locator("#selectionHint")).toContainText("link");
       await popup.screenshot({
-        path: path.join(ARTIFACTS_DIR, "context-menu-popup-prefill-link.png"),
+        path: path.join(shots, "context-menu-popup-prefill-link.png"),
         fullPage: true
       });
       await popup.close();
@@ -249,7 +233,7 @@ test.describe("Context menu right-click push", () => {
   });
 
   test("settings toggle is off by default and can be turned on", async ({}, testInfo) => {
-    const {context, extensionId} = await launchExtension(testInfo, "user-data-settings-toggle");
+    const {context, extensionId, shots} = await launchExtension(testInfo, "user-data-settings-toggle");
     try {
       await seedLocalStorage(context, extensionId, {
         baseUrl: "https://oss.pwpush.com",
@@ -263,7 +247,7 @@ test.describe("Context menu right-click push", () => {
       await expect(checkbox).not.toBeChecked();
       await expect(options.locator("#instantPushHelp")).toContainText("Anyone with that link");
       await options.screenshot({
-        path: path.join(ARTIFACTS_DIR, "context-menu-settings-toggle-off.png"),
+        path: path.join(shots, "context-menu-settings-toggle-off.png"),
         fullPage: true
       });
 
@@ -271,7 +255,7 @@ test.describe("Context menu right-click push", () => {
       await expect(checkbox).toBeChecked();
       await expect(options.locator("#contextMenuStatus")).toContainText("saved");
       await options.screenshot({
-        path: path.join(ARTIFACTS_DIR, "context-menu-settings-toggle-on.png"),
+        path: path.join(shots, "context-menu-settings-toggle-on.png"),
         fullPage: true
       });
 
@@ -289,7 +273,7 @@ test.describe("Context menu right-click push", () => {
   });
 
   test("confirm-first Push copies the share URL and shows Copied to clipboard", async ({}, testInfo) => {
-    const {context, serviceWorker, extensionId} = await launchExtension(testInfo, "user-data-popup-copied");
+    const {context, serviceWorker, extensionId, shots} = await launchExtension(testInfo, "user-data-popup-copied");
     try {
       await seedLocalStorage(context, extensionId, {
         baseUrl: "https://oss.pwpush.com",
@@ -346,7 +330,7 @@ test.describe("Context menu right-click push", () => {
       const copiedText = await popup.evaluate(() => globalThis.__pwpushCopiedText);
       expect(copiedText).toContain("/p/dummy-url-token");
       await popup.screenshot({
-        path: path.join(ARTIFACTS_DIR, "context-menu-popup-copied-to-clipboard.png"),
+        path: path.join(shots, "context-menu-popup-copied-to-clipboard.png"),
         fullPage: true
       });
       await popup.close();
@@ -356,7 +340,7 @@ test.describe("Context menu right-click push", () => {
   });
 
   test("instant push success shows the result in the popup", async ({}, testInfo) => {
-    const {context, serviceWorker, extensionId} = await launchExtension(testInfo, "user-data-instant-success");
+    const {context, serviceWorker, extensionId, shots} = await launchExtension(testInfo, "user-data-instant-success");
     try {
       await seedLocalStorage(context, extensionId, {
         baseUrl: "https://oss.pwpush.com",
@@ -386,7 +370,7 @@ test.describe("Context menu right-click push", () => {
         expect(result.badgeText).toBe("1");
       }
       await popup.screenshot({
-        path: path.join(ARTIFACTS_DIR, "context-menu-instant-push-result.png"),
+        path: path.join(shots, "context-menu-instant-push-result.png"),
         fullPage: true
       });
 
@@ -411,7 +395,7 @@ test.describe("Context menu right-click push", () => {
         shareUrl: result.stash.shareUrl
       });
       await badgePage.screenshot({
-        path: path.join(ARTIFACTS_DIR, "context-menu-instant-push-success.png"),
+        path: path.join(shots, "context-menu-instant-push-success.png"),
         fullPage: true
       });
       await badgePage.close();
@@ -422,7 +406,7 @@ test.describe("Context menu right-click push", () => {
   });
 
   test("instant-push copied stash shows Copied to clipboard", async ({}, testInfo) => {
-    const {context, extensionId} = await launchExtension(testInfo, "user-data-instant-copied-stash");
+    const {context, extensionId, shots} = await launchExtension(testInfo, "user-data-instant-copied-stash");
     try {
       await seedLocalStorage(context, extensionId, {
         baseUrl: "https://oss.pwpush.com",
@@ -455,7 +439,7 @@ test.describe("Context menu right-click push", () => {
       await expect(popup.locator("#statusMessage")).toContainText("Copied to clipboard");
       await expect(popup.locator("#copyLinkButton")).toBeVisible();
       await popup.screenshot({
-        path: path.join(ARTIFACTS_DIR, "context-menu-instant-push-copied.png"),
+        path: path.join(shots, "context-menu-instant-push-copied.png"),
         fullPage: true
       });
       await popup.close();
@@ -465,7 +449,7 @@ test.describe("Context menu right-click push", () => {
   });
 
   test("badge fallback state after openPopup failure", async ({}, testInfo) => {
-    const {context, serviceWorker, extensionId} = await launchExtension(testInfo, "user-data-badge-fallback");
+    const {context, serviceWorker, extensionId, shots} = await launchExtension(testInfo, "user-data-badge-fallback");
     try {
       await seedLocalStorage(context, extensionId, {
         baseUrl: "https://oss.pwpush.com",
@@ -498,7 +482,7 @@ test.describe("Context menu right-click push", () => {
         kind: result.stash.kind
       });
       await badgePage.screenshot({
-        path: path.join(ARTIFACTS_DIR, "context-menu-badge-fallback.png"),
+        path: path.join(shots, "context-menu-badge-fallback.png"),
         fullPage: true
       });
       await badgePage.close();
@@ -508,7 +492,7 @@ test.describe("Context menu right-click push", () => {
   });
 
   test("no server configured opens Settings and surfaces an error in the popup", async ({}, testInfo) => {
-    const {context, serviceWorker, extensionId} = await launchExtension(testInfo, "user-data-no-server");
+    const {context, serviceWorker, extensionId, shots} = await launchExtension(testInfo, "user-data-no-server");
     try {
       await seedLocalStorage(context, extensionId, {
         baseUrl: "",
@@ -526,7 +510,7 @@ test.describe("Context menu right-click push", () => {
       const options = await openOptions(context, extensionId);
       await expect(options.locator("h2").first()).toBeVisible();
       await options.screenshot({
-        path: path.join(ARTIFACTS_DIR, "context-menu-no-server-settings.png"),
+        path: path.join(shots, "context-menu-no-server-settings.png"),
         fullPage: true
       });
       await options.close();
@@ -534,7 +518,7 @@ test.describe("Context menu right-click push", () => {
       const popup = await openPopup(context, extensionId);
       await expect(popup.locator("#statusMessage")).toContainText("Settings");
       await popup.screenshot({
-        path: path.join(ARTIFACTS_DIR, "context-menu-no-server-popup.png"),
+        path: path.join(shots, "context-menu-no-server-popup.png"),
         fullPage: true
       });
       await popup.close();

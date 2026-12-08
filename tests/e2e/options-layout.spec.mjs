@@ -1,41 +1,31 @@
 import {test, expect, chromium} from "@playwright/test";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
+import {artifactsDir, openOptionsPage, readyExtension} from "./fixtures.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const extensionPath = path.resolve(__dirname, "../..");
-const ARTIFACTS_DIR = "/opt/cursor/artifacts";
 
-async function waitForExtension(context) {
-  let serviceWorker = context.serviceWorkers()[0];
-  if (!serviceWorker) {
-    serviceWorker = await context.waitForEvent("serviceworker", {timeout: 5000});
-  }
-  return serviceWorker;
+async function launchExtension(testInfo, dirName, viewport = {width: 1280, height: 800}) {
+  const context = await chromium.launchPersistentContext(testInfo.outputPath(dirName), {
+    channel: "chromium",
+    headless: true,
+    viewport,
+    args: [
+      `--disable-extensions-except=${extensionPath}`,
+      `--load-extension=${extensionPath}`,
+      "--headless=new"
+    ]
+  });
+  const {extensionId} = await readyExtension(context);
+  return {context, extensionId, shots: artifactsDir(testInfo)};
 }
 
 test.describe("Options page two-column layout", () => {
   test("Wide viewport (1280x800): two columns with right-side blocks", async ({}, testInfo) => {
-    const userDataDir = testInfo.outputPath("user-data-wide");
-    const context = await chromium.launchPersistentContext(userDataDir, {
-      channel: "chromium",
-      headless: true,
-      viewport: {width: 1280, height: 800},
-      args: [
-        `--disable-extensions-except=${extensionPath}`,
-        `--load-extension=${extensionPath}`,
-        "--headless=new"
-      ]
-    });
-
-    const serviceWorker = await waitForExtension(context);
-    const extensionId = serviceWorker.url().match(/chrome-extension:\/\/([^\/]+)/)?.[1];
-    
-    const page = await context.newPage();
-    const optionsUrl = `chrome-extension://${extensionId}/src/options/options.html`;
-    await page.goto(optionsUrl);
-    await page.waitForLoadState("networkidle");
+    const {context, extensionId, shots} = await launchExtension(testInfo, "user-data-wide", {width: 1280, height: 800});
+    const page = await openOptionsPage(context, extensionId);
 
     // Check container uses grid
     const containerDisplay = await page.evaluate(() => {
@@ -130,31 +120,14 @@ test.describe("Options page two-column layout", () => {
 
     console.log("Wide layout metrics:", layoutMetrics);
 
-    await page.screenshot({path: path.join(ARTIFACTS_DIR, "options-wide-1280.png"), fullPage: true});
-    await page.screenshot({path: path.join(ARTIFACTS_DIR, "options_settings_after_wide_1280.png"), fullPage: true});
+    await page.screenshot({path: path.join(shots, "options-wide-1280.png"), fullPage: true});
+    await page.screenshot({path: path.join(shots, "options_settings_after_wide_1280.png"), fullPage: true});
     await context.close();
   });
 
   test("Narrow viewport (600px): single column stacked", async ({}, testInfo) => {
-    const userDataDir = testInfo.outputPath("user-data-narrow");
-    const context = await chromium.launchPersistentContext(userDataDir, {
-      channel: "chromium",
-      headless: true,
-      viewport: {width: 600, height: 800},
-      args: [
-        `--disable-extensions-except=${extensionPath}`,
-        `--load-extension=${extensionPath}`,
-        "--headless=new"
-      ]
-    });
-
-    const serviceWorker = await waitForExtension(context);
-    const extensionId = serviceWorker.url().match(/chrome-extension:\/\/([^\/]+)/)?.[1];
-    
-    const page = await context.newPage();
-    const optionsUrl = `chrome-extension://${extensionId}/src/options/options.html`;
-    await page.goto(optionsUrl);
-    await page.waitForLoadState("networkidle");
+    const {context, extensionId, shots} = await launchExtension(testInfo, "user-data-narrow", {width: 600, height: 800});
+    const page = await openOptionsPage(context, extensionId);
 
     // Check container is single column
     const containerDisplay = await page.evaluate(() => {
@@ -240,31 +213,14 @@ test.describe("Options page two-column layout", () => {
 
     console.log("Narrow layout metrics:", layoutMetrics);
 
-    await page.screenshot({path: path.join(ARTIFACTS_DIR, "options-narrow-600.png"), fullPage: true});
-    await page.screenshot({path: path.join(ARTIFACTS_DIR, "options_settings_after_narrow_600.png"), fullPage: true});
+    await page.screenshot({path: path.join(shots, "options-narrow-600.png"), fullPage: true});
+    await page.screenshot({path: path.join(shots, "options_settings_after_narrow_600.png"), fullPage: true});
     await context.close();
   });
 
   test("Keyboard tab order: left column first, then right column", async ({}, testInfo) => {
-    const userDataDir = testInfo.outputPath("user-data-taborder");
-    const context = await chromium.launchPersistentContext(userDataDir, {
-      channel: "chromium",
-      headless: true,
-      viewport: {width: 1280, height: 800},
-      args: [
-        `--disable-extensions-except=${extensionPath}`,
-        `--load-extension=${extensionPath}`,
-        "--headless=new"
-      ]
-    });
-
-    const serviceWorker = await waitForExtension(context);
-    const extensionId = serviceWorker.url().match(/chrome-extension:\/\/([^\/]+)/)?.[1];
-    
-    const page = await context.newPage();
-    const optionsUrl = `chrome-extension://${extensionId}/src/options/options.html`;
-    await page.goto(optionsUrl);
-    await page.waitForLoadState("networkidle");
+    const {context, extensionId} = await launchExtension(testInfo, "user-data-taborder");
+    const page = await openOptionsPage(context, extensionId);
 
     // Get focusable elements in DOM order
     const focusableElements = await page.evaluate(() => {
@@ -326,25 +282,8 @@ test.describe("Options page two-column layout", () => {
   });
 
   test("Server tabs: Hosted by Apnotic is left; no saved server opens Hosted with no region selected", async ({}, testInfo) => {
-    const userDataDir = testInfo.outputPath("user-data-server-tabs");
-    const context = await chromium.launchPersistentContext(userDataDir, {
-      channel: "chromium",
-      headless: true,
-      viewport: {width: 1280, height: 800},
-      args: [
-        `--disable-extensions-except=${extensionPath}`,
-        `--load-extension=${extensionPath}`,
-        "--headless=new"
-      ]
-    });
-
-    const serviceWorker = await waitForExtension(context);
-    const extensionId = serviceWorker.url().match(/chrome-extension:\/\/([^\/]+)/)?.[1];
-
-    const page = await context.newPage();
-    const optionsUrl = `chrome-extension://${extensionId}/src/options/options.html`;
-    await page.goto(optionsUrl);
-    await page.waitForLoadState("networkidle");
+    const {context, extensionId, shots} = await launchExtension(testInfo, "user-data-server-tabs");
+    const page = await openOptionsPage(context, extensionId);
 
     const tabState = await page.evaluate(() => {
       const tabs = Array.from(document.querySelectorAll(".server-tabs .tab-button"));
@@ -387,7 +326,7 @@ test.describe("Options page two-column layout", () => {
     expect(storedSettings?.baseUrl || "").toBe("");
 
     await page.screenshot({
-      path: path.join(ARTIFACTS_DIR, "settings_fresh_install_hosted_tab_active.png"),
+      path: path.join(shots, "settings_fresh_install_hosted_tab_active.png"),
       fullPage: true
     });
 
@@ -401,20 +340,7 @@ test.describe("Options page two-column layout", () => {
   });
 
   test("Saved hosted preset still opens the Hosted by Apnotic tab", async ({}, testInfo) => {
-    const userDataDir = testInfo.outputPath("user-data-saved-hosted");
-    const context = await chromium.launchPersistentContext(userDataDir, {
-      channel: "chromium",
-      headless: true,
-      viewport: {width: 1280, height: 800},
-      args: [
-        `--disable-extensions-except=${extensionPath}`,
-        `--load-extension=${extensionPath}`,
-        "--headless=new"
-      ]
-    });
-
-    const serviceWorker = await waitForExtension(context);
-    const extensionId = serviceWorker.url().match(/chrome-extension:\/\/([^\/]+)/)?.[1];
+    const {context, extensionId} = await launchExtension(testInfo, "user-data-saved-hosted");
 
     const seedPage = await context.newPage();
     await seedPage.goto(`chrome-extension://${extensionId}/manifest.json`);
@@ -432,9 +358,7 @@ test.describe("Options page two-column layout", () => {
     });
     await seedPage.close();
 
-    const page = await context.newPage();
-    await page.goto(`chrome-extension://${extensionId}/src/options/options.html`);
-    await page.waitForLoadState("networkidle");
+    const page = await openOptionsPage(context, extensionId);
 
     await expect(page.locator("#hostedTabButton")).toHaveClass(/active/);
     await expect(page.locator("#selfHostedTabButton")).not.toHaveClass(/active/);
@@ -450,20 +374,7 @@ test.describe("Options page two-column layout", () => {
   });
 
   test("Saved self-hosted URL still opens the Self-Hosted tab", async ({}, testInfo) => {
-    const userDataDir = testInfo.outputPath("user-data-saved-self-hosted");
-    const context = await chromium.launchPersistentContext(userDataDir, {
-      channel: "chromium",
-      headless: true,
-      viewport: {width: 1280, height: 800},
-      args: [
-        `--disable-extensions-except=${extensionPath}`,
-        `--load-extension=${extensionPath}`,
-        "--headless=new"
-      ]
-    });
-
-    const serviceWorker = await waitForExtension(context);
-    const extensionId = serviceWorker.url().match(/chrome-extension:\/\/([^\/]+)/)?.[1];
+    const {context, extensionId, shots} = await launchExtension(testInfo, "user-data-saved-self-hosted");
     const dummySelfHostedUrl = "https://pwpush.example.invalid";
 
     const seedPage = await context.newPage();
@@ -482,9 +393,7 @@ test.describe("Options page two-column layout", () => {
     }, dummySelfHostedUrl);
     await seedPage.close();
 
-    const page = await context.newPage();
-    await page.goto(`chrome-extension://${extensionId}/src/options/options.html`);
-    await page.waitForLoadState("networkidle");
+    const page = await openOptionsPage(context, extensionId);
 
     await expect(page.locator("#selfHostedTabButton")).toHaveClass(/active/);
     await expect(page.locator("#hostedTabButton")).not.toHaveClass(/active/);
@@ -494,7 +403,7 @@ test.describe("Options page two-column layout", () => {
     await expect(page.locator("#customUrl")).toHaveValue(dummySelfHostedUrl);
 
     await page.screenshot({
-      path: path.join(ARTIFACTS_DIR, "settings_saved_self_hosted_tab_active.png"),
+      path: path.join(shots, "settings_saved_self_hosted_tab_active.png"),
       fullPage: true
     });
 
@@ -502,24 +411,8 @@ test.describe("Options page two-column layout", () => {
   });
 
   test("About section renders the packaged Apnotic logo and links to apnotic.com", async ({}, testInfo) => {
-    const userDataDir = testInfo.outputPath("user-data-apnotic-logo");
-    const context = await chromium.launchPersistentContext(userDataDir, {
-      channel: "chromium",
-      headless: true,
-      viewport: {width: 1280, height: 800},
-      args: [
-        `--disable-extensions-except=${extensionPath}`,
-        `--load-extension=${extensionPath}`,
-        "--headless=new"
-      ]
-    });
-
-    const serviceWorker = await waitForExtension(context);
-    const extensionId = serviceWorker.url().match(/chrome-extension:\/\/([^\/]+)/)?.[1];
-
-    const page = await context.newPage();
-    await page.goto(`chrome-extension://${extensionId}/src/options/options.html`);
-    await page.waitForLoadState("networkidle");
+    const {context, extensionId, shots} = await launchExtension(testInfo, "user-data-apnotic-logo");
+    const page = await openOptionsPage(context, extensionId);
 
     const logoLink = page.locator("#apnoticLogoLink");
     const logo = page.locator("#apnoticLogo");
@@ -534,12 +427,12 @@ test.describe("Options page two-column layout", () => {
     expect(naturalWidth).toBeGreaterThan(0);
 
     const aboutSection = page.locator("section").filter({has: logo});
-    await aboutSection.screenshot({path: path.join(ARTIFACTS_DIR, "settings_about_apnotic_logo.png")});
-    await page.screenshot({path: path.join(ARTIFACTS_DIR, "settings_page_with_apnotic_logo.png"), fullPage: true});
+    await aboutSection.screenshot({path: path.join(shots, "settings_about_apnotic_logo.png")});
+    await page.screenshot({path: path.join(shots, "settings_page_with_apnotic_logo.png"), fullPage: true});
 
     await page.emulateMedia({colorScheme: "dark"});
-    await aboutSection.screenshot({path: path.join(ARTIFACTS_DIR, "settings_about_apnotic_logo_dark.png")});
-    await page.screenshot({path: path.join(ARTIFACTS_DIR, "settings_page_with_apnotic_logo_dark.png"), fullPage: true});
+    await aboutSection.screenshot({path: path.join(shots, "settings_about_apnotic_logo_dark.png")});
+    await page.screenshot({path: path.join(shots, "settings_page_with_apnotic_logo_dark.png"), fullPage: true});
 
     await context.close();
   });

@@ -1,15 +1,11 @@
 import {test, expect, chromium} from "@playwright/test";
-import {promises as fs} from "fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
+import {artifactsDir} from "./fixtures.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const extensionPath = path.resolve(__dirname, "../..");
-const ARTIFACTS_DIR = "/opt/cursor/artifacts";
-
-// Ensure artifacts directory exists
-await fs.mkdir(ARTIFACTS_DIR, {recursive: true});
 
 // Real API version responses
 const OSS_VERSION = {
@@ -226,7 +222,7 @@ test.describe("UI Verification - Empty states, file gating, accessibility", () =
     });
     expect(pushOptionsBorderTop).toBe("0px");
 
-    await page.screenshot({path: path.join(ARTIFACTS_DIR, "push-consolidated-notice.png"), fullPage: true});
+    await page.screenshot({path: path.join(artifactsDir(testInfo), "push-consolidated-notice.png"), fullPage: true});
     await context.close();
   });
 
@@ -272,7 +268,7 @@ test.describe("UI Verification - Empty states, file gating, accessibility", () =
     const pushFileSection = await checkVisibility(page, "#pushFileSection");
     expect(pushFileSection.isHidden).toBe(false);
 
-    await page.screenshot({path: path.join(ARTIFACTS_DIR, "push-notice-hidden.png"), fullPage: true});
+    await page.screenshot({path: path.join(artifactsDir(testInfo), "push-notice-hidden.png"), fullPage: true});
     await context.close();
   });
 
@@ -316,7 +312,7 @@ test.describe("UI Verification - Empty states, file gating, accessibility", () =
     console.log("Push tab active - borderBottomColor:", tabState.pushTab.borderBottomColor);
     console.log("Request tab inactive - color:", tabState.requestTab.color);
 
-    await page.screenshot({path: path.join(ARTIFACTS_DIR, "push-tab-active.png"), fullPage: true});
+    await page.screenshot({path: path.join(artifactsDir(testInfo), "push-tab-active.png"), fullPage: true});
     await context.close();
   });
 
@@ -386,7 +382,7 @@ test.describe("UI Verification - Empty states, file gating, accessibility", () =
     // Border colors should be identical (solid accent, no pale variants)
     expect(pushActiveBorder).toBe(requestActiveBorder);
 
-    await page.screenshot({path: path.join(ARTIFACTS_DIR, "request-tab-active.png"), fullPage: true});
+    await page.screenshot({path: path.join(artifactsDir(testInfo), "request-tab-active.png"), fullPage: true});
     await context.close();
   });
 
@@ -445,7 +441,7 @@ test.describe("UI Verification - Empty states, file gating, accessibility", () =
     const tabState = await checkActiveTab(page);
     expect(tabState.requestTab.hasActiveClass).toBe(true);
 
-    await page.screenshot({path: path.join(ARTIFACTS_DIR, "request-oss-instance.png"), fullPage: true});
+    await page.screenshot({path: path.join(artifactsDir(testInfo), "request-oss-instance.png"), fullPage: true});
     await context.close();
   });
 
@@ -499,7 +495,7 @@ test.describe("UI Verification - Empty states, file gating, accessibility", () =
     const tabState = await checkActiveTab(page);
     expect(tabState.requestTab.hasActiveClass).toBe(true);
 
-    await page.screenshot({path: path.join(ARTIFACTS_DIR, "request-pro-no-token.png"), fullPage: true});
+    await page.screenshot({path: path.join(artifactsDir(testInfo), "request-pro-no-token.png"), fullPage: true});
     await context.close();
   });
 
@@ -547,7 +543,7 @@ test.describe("UI Verification - Empty states, file gating, accessibility", () =
     const tabState = await checkActiveTab(page);
     expect(tabState.requestTab.hasActiveClass).toBe(true);
 
-    await page.screenshot({path: path.join(ARTIFACTS_DIR, "request-pro-with-token.png"), fullPage: true});
+    await page.screenshot({path: path.join(artifactsDir(testInfo), "request-pro-with-token.png"), fullPage: true});
     await context.close();
   });
 
@@ -588,7 +584,7 @@ test.describe("UI Verification - Empty states, file gating, accessibility", () =
     expect(pushAuthSummaryNotice.isHidden).toBe(false);
     expect(pushFileSection.isHidden).toBe(true);
     expect(pushAuthFields.isHidden).toBe(true);
-    await page.screenshot({path: path.join(ARTIFACTS_DIR, "push-live-before-token.png"), fullPage: true});
+    await page.screenshot({path: path.join(artifactsDir(testInfo), "push-live-before-token.png"), fullPage: true});
 
     // Add token
     await updateStorage(page, {
@@ -603,7 +599,7 @@ test.describe("UI Verification - Empty states, file gating, accessibility", () =
     expect(pushAuthSummaryNotice.isHidden).toBe(true);
     expect(pushFileSection.isHidden).toBe(false);
     expect(pushAuthFields.isHidden).toBe(false);
-    await page.screenshot({path: path.join(ARTIFACTS_DIR, "push-live-after-token.png"), fullPage: true});
+    await page.screenshot({path: path.join(artifactsDir(testInfo), "push-live-after-token.png"), fullPage: true});
 
     await context.close();
   });
@@ -645,7 +641,7 @@ test.describe("UI Verification - Empty states, file gating, accessibility", () =
     let formContainer = await checkVisibility(page, "#requestFormContainer");
     expect(needsToken.isHidden).toBe(false);
     expect(formContainer.isHidden).toBe(true);
-    await page.screenshot({path: path.join(ARTIFACTS_DIR, "request-live-before-token.png"), fullPage: true});
+    await page.screenshot({path: path.join(artifactsDir(testInfo), "request-live-before-token.png"), fullPage: true});
 
     // Add token
     await updateStorage(page, {
@@ -658,7 +654,7 @@ test.describe("UI Verification - Empty states, file gating, accessibility", () =
     formContainer = await checkVisibility(page, "#requestFormContainer");
     expect(needsToken.isHidden).toBe(true);
     expect(formContainer.isHidden).toBe(false);
-    await page.screenshot({path: path.join(ARTIFACTS_DIR, "request-live-after-token.png"), fullPage: true});
+    await page.screenshot({path: path.join(artifactsDir(testInfo), "request-live-after-token.png"), fullPage: true});
 
     await context.close();
   });
