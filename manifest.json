@@ -4,6 +4,7 @@
   "description": "__MSG_extDescription__",
   "default_locale": "en",
   "version": "0.7.0",
+  "minimum_chrome_version": "109",
   "permissions": [
     "storage",
     "activeTab",

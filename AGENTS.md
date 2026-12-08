@@ -58,7 +58,7 @@ Keep all documentation and code comments limited to public information. When inf
 ## Browser Support
 
 Target modern Chrome and Chromium-based browsers. This extension uses Manifest V3 and assumes:
-- Chrome/Edge 90+
+- Chrome/Edge 109+
 - Modern JavaScript (ES2020+)
 - No polyfills for Baseline Widely Available features
 

@@ -12,6 +12,8 @@ This document tracks all information needed for Chrome Web Store submission and 
 
 **Version**: 0.7.0
 
+**Minimum Chrome version**: 109 (`minimum_chrome_version` in the manifest; required for the `offscreen` API used to copy share URLs)
+
 **Single Purpose Statement**: 
 Create secure, expiring Password Pusher links and requests directly from the browser without navigating away from the current page.
 
@@ -53,7 +55,7 @@ The Password Pusher Chrome Extension connects your browser to Password Pusher AP
 - **File attachments**: attach files to pushes and requests (Pro paid tier)
 - **Instance-aware**: automatically detects edition (OSS vs commercial), API capabilities, and authentication requirements
 - **Real-time updates**: UI adapts instantly when you change server or add an API token
-- **Self-hosted friendly**: request runtime host permissions for custom domains
+- **Self-hosted friendly**: request runtime host permissions for custom domains and the Australia hosted region
 
 Password Pusher is an open source tool for sharing sensitive content with automatic expiration. Learn more at https://pwpush.com and https://docs.pwpush.com
 
@@ -91,7 +93,7 @@ The extension does not persist a history of past pushes or push payloads. Settin
 ### Host Permissions
 
 #### `https://oss.pwpush.com/*`, `https://eu.pwpush.com/*`, `https://us.pwpush.com/*`
-**Why needed**: Make API requests to the official Password Pusher hosted services when the user selects one of these servers in settings. These are the preset server options that do not require additional runtime permission prompts. The Australia hosted region (`https://au.pwpush.com`) is requested at runtime through optional host permissions, the same way a custom server URL is.
+**Why needed**: Make API requests to the official Password Pusher hosted services when the user selects one of these servers in settings. These are the preset server options declared in the manifest; they do not require additional runtime permission prompts.
 
 API calls include:
 - `GET /api/v2/version` to detect server capabilities and edition (OSS vs Pro)
@@ -100,10 +102,13 @@ API calls include:
 - Workspace enumeration for hosted Pro instances when the user provides an API token
 - QR preview page fetch for QR code generation
 
+#### `https://au.pwpush.com` (requested at runtime)
+**Why needed**: The Australia hosted region (`au.pwpush.com`) is a Settings option under **Hosted by Apnotic**, next to US, EU, and OSS. It is not listed in required `host_permissions`. When the user selects Australia and clicks **Test connection** or **Save configuration**, the extension requests host permission for that origin through the optional `https://*/*` permission, and only after the user approves. API calls are the same as for the required hosted regions.
+
 ### Optional Host Permissions
 
 #### `https://*/*`
-**Why needed**: Allow users to connect to self-hosted Password Pusher instances on custom domains, and to the Australia hosted region (`au.pwpush.com`) which is not included in required host permissions. The extension requests host permission at runtime through Chrome's optional permissions UI only when the user selects that region or enters a custom server URL in settings and clicks Save or Test connection. Permission is scoped to the specific domain, not all domains.
+**Why needed**: Allow users to connect to self-hosted Password Pusher instances on custom domains, and to the Australia hosted region (`au.pwpush.com`) which is not included in required host permissions. The extension requests host permission at runtime through Chrome's optional permissions UI only when the user selects that region or enters a custom server URL in settings and clicks **Test connection** or **Save configuration**. Permission is scoped to the specific domain, not all domains.
 
 ---
 
@@ -196,6 +201,7 @@ All icon files exist and are correctly sized.
 ## Version History
 
 ### Unreleased
+- Manifest declares `minimum_chrome_version` 109 (offscreen clipboard copy)
 - Settings About section includes the Apnotic company logo, linking to https://www.apnotic.com
 - Japanese (`ja`) locale catalog
 - de/es/fr/it/ja/nl locale catalogs now match the English key set (Request tab, file attachments, notify emails, hosted descriptions, About links)
@@ -287,7 +293,7 @@ This extension is the official browser companion for Password Pusher, an open so
 4. Stores all configuration data locally in Chrome extension storage
 5. Makes API calls only to Password Pusher instances (official hosted services or user-configured self-hosted instances)
 6. Does not embed analytics, tracking, or third-party services
-7. Uses runtime host permissions for self-hosted instances to minimize default permissions
+7. Uses runtime host permissions for `au.pwpush.com` and self-hosted instances to minimize default permissions
 8. **v0.6.0** added Requests and file attachments with no new manifest permissions
 9. **v0.7.0** adds `contextMenus` and `offscreen`:
    - Right-click menus appear only for selected text and links
@@ -295,7 +301,7 @@ This extension is the official browser companion for Password Pusher, an open so
    - Instant selected-text push is off by default and never sends a passphrase
    - Instant-push clipboard copy uses `chrome.offscreen` with reason `CLIPBOARD`, then closes that document. `clipboardWrite` is not requested. `"offscreen"` has no install warning on [Chrome's permission list](https://developer.chrome.com/docs/extensions/reference/permissions-list)
 
-The optional `https://*/*` host permission is requested at runtime only when users configure a custom server URL, and Chrome's permission UI scopes it to the specific domain entered.
+The optional `https://*/*` host permission is requested at runtime only when the user selects the Australia hosted region (`au.pwpush.com`) or configures a custom server URL, and Chrome's permission UI scopes it to the specific domain entered.
 
 ---
 
