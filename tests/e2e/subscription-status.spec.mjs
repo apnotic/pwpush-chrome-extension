@@ -2,6 +2,7 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {mkdirSync} from "node:fs";
 import {chromium, expect, test} from "@playwright/test";
+import {openOptionsPage, readyExtension} from "./fixtures.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -91,14 +92,6 @@ const COMMERCIAL_NO_SUBSCRIPTION_KEY = {
   }
 };
 
-async function waitForExtension(context) {
-  let worker = context.serviceWorkers()[0];
-  if (!worker) {
-    worker = await context.waitForEvent("serviceworker", {timeout: 5000});
-  }
-  return worker;
-}
-
 async function seedStorage(context, extensionId, settings, instanceStatus) {
   const page = await context.newPage();
   await page.goto(`chrome-extension://${extensionId}/manifest.json`);
@@ -133,8 +126,7 @@ test.describe("Subscription status", () => {
         `--load-extension=${extensionPath}`
       ]
     });
-    const worker = await waitForExtension(context);
-    extensionId = worker.url().match(/chrome-extension:\/\/([^/]+)/)?.[1];
+    ({extensionId} = await readyExtension(context));
   });
 
   test.afterEach(async () => {
@@ -282,11 +274,9 @@ test.describe("Subscription status", () => {
       versionData: COMMERCIAL_SUBSCRIBED
     });
 
-    const page = await context.newPage();
+    const page = await openOptionsPage(context, extensionId);
     await page.emulateMedia({colorScheme: "light"});
     await page.setViewportSize({width: 1100, height: 900});
-    await page.goto(`chrome-extension://${extensionId}/src/options/options.html`);
-    await page.waitForLoadState("networkidle");
     await expect(page.locator("#workspaceSectionHelp")).toContainText("no longer available");
     await page.locator("#workspaceSection").screenshot({
       path: path.join(screenshotsDir, "options-stale-workspace-light.png")
@@ -375,10 +365,8 @@ test.describe("Subscription status", () => {
       features: {supportsWorkspacesApi: "unknown", supportsRequestsApi: "unknown"}
     });
 
-    const page = await context.newPage();
+    const page = await openOptionsPage(context, extensionId);
     await page.emulateMedia({colorScheme: "light"});
-    await page.goto(`chrome-extension://${extensionId}/src/options/options.html`);
-    await page.waitForLoadState("networkidle");
     await page.click("#testConnectionButton");
     await expect(page.locator("#workspaceSectionHelp")).toContainText("no longer available", {timeout: 8000});
 

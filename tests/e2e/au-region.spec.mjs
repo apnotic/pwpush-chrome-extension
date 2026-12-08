@@ -1,14 +1,11 @@
-import {promises as fs} from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {chromium, expect, test} from "@playwright/test";
+import {artifactsDir, openOptionsPage, readyExtension} from "./fixtures.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const extensionPath = path.resolve(__dirname, "../..");
-const ARTIFACTS_DIR = "/opt/cursor/artifacts";
-
-await fs.mkdir(ARTIFACTS_DIR, {recursive: true});
 
 const COMMERCIAL_VERSION = {
   edition: "commercial",
@@ -20,14 +17,6 @@ const COMMERCIAL_VERSION = {
     workspaces: {enabled: true}
   }
 };
-
-async function waitForExtension(context) {
-  let serviceWorker = context.serviceWorkers()[0];
-  if (!serviceWorker) {
-    serviceWorker = await context.waitForEvent("serviceworker", {timeout: 5000});
-  }
-  return serviceWorker;
-}
 
 async function seedStorage(context, extensionId, settings, instanceStatus) {
   const bgPage = await context.newPage();
@@ -113,8 +102,7 @@ test.describe("AU hosted region", () => {
         "--headless=new"
       ]
     });
-    const serviceWorker = await waitForExtension(context);
-    extensionId = serviceWorker.url().match(/chrome-extension:\/\/([^/]+)/)?.[1];
+    ({extensionId} = await readyExtension(context));
     await stubHostedApis(context);
   });
 
@@ -122,11 +110,10 @@ test.describe("AU hosted region", () => {
     await context?.close();
   });
 
-  test("settings lists AU with US and EU, saves it, and popup push uses the AU host", async () => {
-    const optionsPage = await context.newPage();
+  test("settings lists AU with US and EU, saves it, and popup push uses the AU host", async ({}, testInfo) => {
+    const shots = artifactsDir(testInfo);
+    const optionsPage = await openOptionsPage(context, extensionId);
     await optionsPage.emulateMedia({colorScheme: "light"});
-    await optionsPage.goto(`chrome-extension://${extensionId}/src/options/options.html`);
-    await optionsPage.waitForLoadState("networkidle");
     await optionsPage.click("#hostedTabButton");
 
     const hostedValues = await optionsPage.locator('#hostedPanel input[name="serverChoice"]').evaluateAll(
@@ -162,13 +149,13 @@ test.describe("AU hosted region", () => {
     );
 
     await optionsPage.screenshot({
-      path: path.join(ARTIFACTS_DIR, "options-region-selector-showing-au.png"),
+      path: path.join(shots, "options-region-selector-showing-au.png"),
       fullPage: true
     });
 
     await optionsPage.check('input[name="serverChoice"][value="au"]');
     await optionsPage.screenshot({
-      path: path.join(ARTIFACTS_DIR, "options-au-selected-before-save.png"),
+      path: path.join(shots, "options-au-selected-before-save.png"),
       fullPage: true
     });
     // Headless Chrome leaves chrome.permissions.request pending on the optional-host
@@ -203,7 +190,7 @@ test.describe("AU hosted region", () => {
     expect(savedAu.baseUrl).toBe("https://au.pwpush.com");
 
     await optionsPage.screenshot({
-      path: path.join(ARTIFACTS_DIR, "options-au-selected-and-saved.png"),
+      path: path.join(shots, "options-au-selected-and-saved.png"),
       fullPage: true
     });
 
@@ -220,7 +207,7 @@ test.describe("AU hosted region", () => {
     await expect(popupPage.locator("#resultLink")).toContainText("https://au.pwpush.com/p/", {timeout: 8000});
 
     await popupPage.locator(".popup").screenshot({
-      path: path.join(ARTIFACTS_DIR, "popup-au-push-flow.png")
+      path: path.join(shots, "popup-au-push-flow.png")
     });
     await popupPage.close();
 
@@ -230,7 +217,7 @@ test.describe("AU hosted region", () => {
     await expect(optionsPage.locator("#detectedServer")).toHaveText("https://us.pwpush.com", {timeout: 8000});
     expect((await readSavedSettings(optionsPage)).presetKey).toBe("us");
     await optionsPage.screenshot({
-      path: path.join(ARTIFACTS_DIR, "options-us-region-still-works.png"),
+      path: path.join(shots, "options-us-region-still-works.png"),
       fullPage: true
     });
 
@@ -239,7 +226,7 @@ test.describe("AU hosted region", () => {
     await expect(optionsPage.locator("#detectedServer")).toHaveText("https://eu.pwpush.com", {timeout: 8000});
     expect((await readSavedSettings(optionsPage)).presetKey).toBe("eu");
     await optionsPage.screenshot({
-      path: path.join(ARTIFACTS_DIR, "options-eu-region-still-works.png"),
+      path: path.join(shots, "options-eu-region-still-works.png"),
       fullPage: true
     });
 
@@ -259,9 +246,7 @@ test.describe("AU hosted region", () => {
         versionData: COMMERCIAL_VERSION
       });
 
-      const page = await context.newPage();
-      await page.goto(`chrome-extension://${extensionId}/src/options/options.html`);
-      await page.waitForLoadState("networkidle");
+      const page = await openOptionsPage(context, extensionId);
       await expect(page.locator('input[name="serverChoice"][value="' + region + '"]')).toBeChecked();
       await expect(page.locator("#hostedPanel")).toBeVisible();
       await expect(page.locator("#detectedServer")).toHaveText(host);
