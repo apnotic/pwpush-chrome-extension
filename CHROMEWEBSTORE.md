@@ -1,6 +1,6 @@
 # Chrome Web Store Listing Information
 
-**Last Updated**: December 2, 2026
+**Last Updated**: December 8, 2026
 
 This document tracks all information needed for Chrome Web Store submission and review. It serves as the single source of truth for store listing metadata, permission justifications, and compliance documentation.
 
@@ -195,6 +195,8 @@ All icon files exist and are correctly sized.
 ## Version History
 
 ### Unreleased
+- Japanese (`ja`) locale catalog
+- Request tab **Notify emails** label and help text now follow the browser language instead of staying in English
 - Settings page: **Right-click menus** card is now at the top of the right column on wide screens (left-column order unchanged; stacked on narrow widths)
 - Hosted Pro region **Australia** (`au.pwpush.com`) added next to the United States and European Union. Existing users keep their current region. Choosing Australia requests host permission at runtime; US, EU, and OSS remain required hosts.
 - Hosted region descriptions name the United States, European Union, and Australia (Sydney) instead of US/EU/AU codes.
@@ -253,9 +255,9 @@ Review before submission:
 
 **Primary Language**: English (US)
 
-**Supported Locales**: English (en)
+**Supported Locales**: English (en), German (de), Spanish (es), French (fr), Italian (it), Japanese (ja), Dutch (nl)
 
-The extension includes i18n infrastructure (`_locales/en/messages.json`) and can support additional locales in future versions.
+Locale catalogs live under `_locales/<code>/messages.json`. Chrome falls back to English for keys a locale has not translated yet.
 
 ---
 

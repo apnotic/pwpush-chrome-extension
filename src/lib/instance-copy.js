@@ -1,3 +1,5 @@
+import {t} from "./i18n.js";
+
 /**
  * Generate instance-aware copy for no-token notices and subscription gating.
  * OSS never mentions subscriptions. Commercial subscription wording is produced
@@ -74,9 +76,15 @@ export function shouldShowPushAuthNotice({ hasToken, apiTokenAuthEnabled = true 
  * or when an older server omits `subscription` entirely.
  */
 export function getNotifyEmailsCopy({ edition, subscription = null }) {
+  const optionalLabel = t(
+    "popupRequestNotifyEmailsLabel",
+    [],
+    "Notify emails (optional)"
+  );
+
   if (isOssEdition(edition)) {
     return {
-      label: "Notify emails (optional)",
+      label: optionalLabel,
       hint: ""
     };
   }
@@ -84,21 +92,33 @@ export function getNotifyEmailsCopy({ edition, subscription = null }) {
   if (subscription && subscription.subscribed === false) {
     const workspaceName = workspaceLabel(subscription);
     return {
-      label: "Notify emails (optional)",
-      hint: `Email notifications require a paid plan for workspace "${workspaceName}".`
+      label: optionalLabel,
+      hint: t(
+        "popupRequestNotifyEmailsHintUnsubscribed",
+        [workspaceName],
+        `Email notifications require a paid plan for workspace "${workspaceName}".`
+      )
     };
   }
 
   if (subscription && subscription.subscribed === true) {
     return {
-      label: "Notify emails (optional)",
+      label: optionalLabel,
       hint: ""
     };
   }
 
   return {
-    label: "Notify emails (optional, paid subscription required)",
-    hint: "Email notifications require a paid subscription. The server will reject this request if your account doesn't have access."
+    label: t(
+      "popupRequestNotifyEmailsLabelPaid",
+      [],
+      "Notify emails (optional, paid subscription required)"
+    ),
+    hint: t(
+      "popupRequestNotifyEmailsHintPaid",
+      [],
+      "Email notifications require a paid subscription. The server will reject this request if your account doesn't have access."
+    )
   };
 }
 
@@ -198,7 +218,7 @@ export function resolveBillingUrl(baseUrl) {
 
 function workspaceLabel(subscription) {
   const name = String(subscription?.workspace_name || "").trim();
-  return name || "this workspace";
+  return name || t("instanceCopyThisWorkspace", [], "this workspace");
 }
 
 function unavailablePaidFeatures(features) {

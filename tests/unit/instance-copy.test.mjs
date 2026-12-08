@@ -1,4 +1,4 @@
-import {describe, it, expect} from "vitest";
+import {afterEach, describe, expect, it} from "vitest";
 import {
   getNotifyEmailsCopy,
   getPushNoTokenNotice,
@@ -492,6 +492,95 @@ describe("instance-copy", () => {
         subscription: {subscribed: false, workspace_name: "Acme"}
       });
       expect(copy.hint).toBe("Email notifications require a paid plan for workspace \"Acme\".");
+    });
+  });
+
+  describe("notify emails copy uses chrome.i18n", () => {
+    afterEach(() => {
+      delete globalThis.chrome;
+    });
+
+    function mockI18n(messages) {
+      globalThis.chrome = {
+        i18n: {
+          getMessage(key, substitutions = []) {
+            const template = messages[key];
+            if (template == null) {
+              return "";
+            }
+            const subs = Array.isArray(substitutions) ? substitutions : [substitutions];
+            return String(template).replace(/\$(\d+)/g, (_, index) => {
+              const value = subs[Number(index) - 1];
+              return value == null ? "" : String(value);
+            });
+          }
+        }
+      };
+    }
+
+    it("uses the translated notify emails label instead of English", () => {
+      mockI18n({
+        popupRequestNotifyEmailsLabel: "通知先のメールアドレス（任意）"
+      });
+
+      const copy = getNotifyEmailsCopy({edition: "oss"});
+      expect(copy.label).toBe("通知先のメールアドレス（任意）");
+      expect(copy.label).not.toMatch(/Notify emails/i);
+      expect(`${copy.label} ${copy.hint}`).not.toMatch(/paid|subscription/i);
+    });
+
+    it("reuses the translated optional label for a subscribed commercial workspace", () => {
+      mockI18n({
+        popupRequestNotifyEmailsLabel: "通知先のメールアドレス（任意）"
+      });
+
+      const copy = getNotifyEmailsCopy({
+        edition: "commercial",
+        subscription: {subscribed: true, workspace_name: "Acme"}
+      });
+      expect(copy.label).toBe("通知先のメールアドレス（任意）");
+      expect(copy.hint).toBe("");
+    });
+
+    it("substitutes the workspace name into the unsubscribed hint", () => {
+      mockI18n({
+        popupRequestNotifyEmailsLabel: "通知先のメールアドレス（任意）",
+        popupRequestNotifyEmailsHintUnsubscribed: "ワークスペース「$1」では有料プランが必要です。"
+      });
+
+      const copy = getNotifyEmailsCopy({
+        edition: "commercial",
+        subscription: {subscribed: false, workspace_name: "Acme"}
+      });
+      expect(copy.label).toBe("通知先のメールアドレス（任意）");
+      expect(copy.hint).toBe("ワークスペース「Acme」では有料プランが必要です。");
+    });
+
+    it("keeps untrusted workspace names as text for the caller to assign with textContent", () => {
+      mockI18n({
+        popupRequestNotifyEmailsLabel: "Notify emails (optional)",
+        popupRequestNotifyEmailsHintUnsubscribed: "Email notifications require a paid plan for workspace \"$1\"."
+      });
+
+      const copy = getNotifyEmailsCopy({
+        edition: "commercial",
+        subscription: {subscribed: false, workspace_name: "<b>Acme</b>"}
+      });
+      expect(copy.hint).toBe(
+        "Email notifications require a paid plan for workspace \"<b>Acme</b>\"."
+      );
+    });
+
+    it("uses the paid-subscription keys when the commercial payload omits subscription", () => {
+      mockI18n({
+        popupRequestNotifyEmailsLabelPaid: "Notify emails (optional, paid subscription required)",
+        popupRequestNotifyEmailsHintPaid:
+          "Email notifications require a paid subscription. The server will reject this request if your account doesn't have access."
+      });
+
+      const copy = getNotifyEmailsCopy({edition: "commercial", subscription: null});
+      expect(copy.label).toBe("Notify emails (optional, paid subscription required)");
+      expect(copy.hint).toContain("paid subscription");
     });
   });
 
