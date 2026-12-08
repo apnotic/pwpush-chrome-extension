@@ -224,8 +224,8 @@ Locale catalogs live in `_locales/<code>/messages.json`. A parity test (`tests/u
   - `scripting` - when the popup opens, ask only whether the page has a selection. Read that text only when you click **Add selected text**.
   - `contextMenus` - add **Push selected text…** and **Push this link…** to the browser right-click menu.
   - `offscreen` - after **Push selected text immediately**, write the created share URL to the clipboard from a short-lived offscreen document, then close it. This permission has no Chrome install warning ([permissions list](https://developer.chrome.com/docs/extensions/reference/permissions-list)). `clipboardWrite` is not requested.
-- Host permissions for `oss.pwpush.com`, `us.pwpush.com`, and `eu.pwpush.com` are declared in the manifest and granted at install.
-- `au.pwpush.com` and self-hosted hosts are requested at runtime through the optional host permission (`https://*/*`), only after the user approves.
+- Host permissions for `oss.pwpush.com`, `us.pwpush.com`, `eu.pwpush.com`, and `au.pwpush.com` are declared in the manifest and granted at install.
+- Self-hosted hosts are requested at runtime through the optional host permission (`https://*/*`), only after the user approves.
 - Selected-text capture is on-demand only (no persistent all-pages content script). Right-click payloads are held briefly in session storage until the popup reads them or they expire; they are never written to local storage and are not logged.
 - Created share URLs may be written to the system clipboard after a successful push. Clipboard contents are not stored by the extension and are not sent anywhere else.
 - Push/Request payloads and selected text are not persisted by the extension.

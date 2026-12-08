@@ -15,7 +15,8 @@
   "host_permissions": [
     "https://oss.pwpush.com/*",
     "https://eu.pwpush.com/*",
-    "https://us.pwpush.com/*"
+    "https://us.pwpush.com/*",
+    "https://au.pwpush.com/*"
   ],
   "optional_host_permissions": [
     "https://*/*"

@@ -23,11 +23,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Complete locale catalogs**: `de`, `es`, `fr`, `it`, `ja`, and `nl` now include every English message key (Request tab, file attachments, notify emails, hosted descriptions, logo alt text). Unused `options*HostedHelp` keys were removed, and About blurbs restore the same `<a href>` targets as English. Translations are machine-written; a native-speaker review is welcome.
 - **Apnotic logo on Settings**: The About section now shows the Apnotic company logo as a packaged image. It links to https://www.apnotic.com in a new tab.
 - **Japanese translation**: Japanese (`ja`) locale catalog from [#18](https://github.com/apnotic/pwpush-chrome-extension/pull/18).
-- **Australia hosted region**: Settings now includes `au.pwpush.com` next to the existing United States and European Union hosted Pro regions. Existing saved region selections are unchanged. Choosing Australia requests host permission at runtime through the optional `https://*/*` permission; US, EU, and OSS stay as required hosts.
+- **Australia hosted region**: Settings now includes `au.pwpush.com` next to the existing United States and European Union hosted Pro regions. Existing saved region selections are unchanged. `au.pwpush.com` is a required host permission like US, EU, and OSS (not requested at runtime). Existing users may be asked by Chrome to approve the added host when the extension updates.
 
 ### Changed
 
-- **Docs**: README, AGENTS.md, and CHROMEWEBSTORE.md refreshed to match current Settings tabs, host permissions (including Australia at runtime), locales, build outputs, and the Chrome 109 minimum.
+- **Docs**: README, AGENTS.md, and CHROMEWEBSTORE.md refreshed to match current Settings tabs, host permissions (Australia is a required host like US and EU), locales, build outputs, and the Chrome 109 minimum.
 - **Settings server tabs**: On the Settings page, **Hosted by Apnotic** is now the left tab and **Self-Hosted** is the right tab.
 - **Settings default tab**: Fresh installs and cleared settings open the **Hosted by Apnotic** tab. No hosted region is selected or saved until the user picks one and saves. A saved self-hosted URL still opens Self-Hosted; a saved hosted region still opens Hosted with that region selected.
 - **Hosted instance list copy**: The Hosted by Apnotic list uses hostnames only (`us.pwpush.com`, `eu.pwpush.com`, `au.pwpush.com`, `oss.pwpush.com`) without `(Pro)` or `(OSS)` suffixes. Descriptions now say the US, EU, and Australia regions are free to use anonymously or with an account, with Pro features available; `oss.pwpush.com` is the open source edition run by Apnotic, and free.

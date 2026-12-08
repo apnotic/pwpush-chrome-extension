@@ -55,7 +55,7 @@ The Password Pusher Chrome Extension connects your browser to Password Pusher AP
 - **File attachments**: attach files to pushes and requests (Pro paid tier)
 - **Instance-aware**: automatically detects edition (OSS vs commercial), API capabilities, and authentication requirements
 - **Real-time updates**: UI adapts instantly when you change server or add an API token
-- **Self-hosted friendly**: request runtime host permissions for custom domains and the Australia hosted region
+- **Self-hosted friendly**: request runtime host permissions for custom domains
 
 Password Pusher is an open source tool for sharing sensitive content with automatic expiration. Learn more at https://pwpush.com and https://docs.pwpush.com
 
@@ -92,8 +92,8 @@ The extension does not persist a history of past pushes or push payloads. Settin
 
 ### Host Permissions
 
-#### `https://oss.pwpush.com/*`, `https://eu.pwpush.com/*`, `https://us.pwpush.com/*`
-**Why needed**: Make API requests to the official Password Pusher hosted services when the user selects one of these servers in settings. These are the preset server options declared in the manifest; they do not require additional runtime permission prompts.
+#### `https://oss.pwpush.com/*`, `https://eu.pwpush.com/*`, `https://us.pwpush.com/*`, `https://au.pwpush.com/*`
+**Why needed**: Make API requests to the official Password Pusher hosted services when the user selects one of these servers in settings. These are the preset server options declared in the manifest (OSS, EU, US, and Australia); they do not require additional runtime permission prompts.
 
 API calls include:
 - `GET /api/v2/version` to detect server capabilities and edition (OSS vs Pro)
@@ -102,13 +102,10 @@ API calls include:
 - Workspace enumeration for hosted Pro instances when the user provides an API token
 - QR preview page fetch for QR code generation
 
-#### `https://au.pwpush.com` (requested at runtime)
-**Why needed**: The Australia hosted region (`au.pwpush.com`) is a Settings option under **Hosted by Apnotic**, next to US, EU, and OSS. It is not listed in required `host_permissions`. When the user selects Australia and clicks **Test connection** or **Save configuration**, the extension requests host permission for that origin through the optional `https://*/*` permission, and only after the user approves. API calls are the same as for the required hosted regions.
-
 ### Optional Host Permissions
 
 #### `https://*/*`
-**Why needed**: Allow users to connect to self-hosted Password Pusher instances on custom domains, and to the Australia hosted region (`au.pwpush.com`) which is not included in required host permissions. The extension requests host permission at runtime through Chrome's optional permissions UI only when the user selects that region or enters a custom server URL in settings and clicks **Test connection** or **Save configuration**. Permission is scoped to the specific domain, not all domains.
+**Why needed**: Allow users to connect to self-hosted Password Pusher instances on custom domains. The extension requests host permission at runtime through Chrome's optional permissions UI only when the user enters a custom server URL in settings and clicks **Test connection** or **Save configuration**. Permission is scoped to the specific domain, not all domains.
 
 ---
 
@@ -210,7 +207,7 @@ All icon files exist and are correctly sized.
 - Settings page: **Hosted by Apnotic** is the left server-selection tab and **Self-Hosted** is the right tab.
 - Settings page: fresh installs and cleared settings open the **Hosted by Apnotic** tab. No hosted region is saved until the user selects one. Saved self-hosted URLs and hosted regions keep their previous tab.
 - Settings page: **Right-click menus** card is now at the top of the right column on wide screens (left-column order unchanged; stacked on narrow widths)
-- Hosted Pro region **Australia** (`au.pwpush.com`) added next to the United States and European Union. Existing users keep their current region. Choosing Australia requests host permission at runtime; US, EU, and OSS remain required hosts.
+- Hosted Pro region **Australia** (`au.pwpush.com`) added next to the United States and European Union. Existing users keep their current region. `au.pwpush.com` is a required host permission like US, EU, and OSS. Existing users may be asked by Chrome to approve the added host when the extension updates.
 - Hosted instance list uses hostnames only (no `(Pro)` / `(OSS)` suffix). Descriptions say US, EU, and Australia regions are free to use anonymously or with an account, with Pro features available; `oss.pwpush.com` is the open source edition run by Apnotic, and free. US, EU, and Australia entries show a small bundled flag; OSS does not.
 - Share links from authenticated accounts with a custom domain use the URL returned by the API instead of the regional host, when the URL token matches the created push.
 - Right-click **Push selected text…** reads the page selection so multi-line secrets keep their line breaks.
@@ -293,7 +290,7 @@ This extension is the official browser companion for Password Pusher, an open so
 4. Stores all configuration data locally in Chrome extension storage
 5. Makes API calls only to Password Pusher instances (official hosted services or user-configured self-hosted instances)
 6. Does not embed analytics, tracking, or third-party services
-7. Uses runtime host permissions for `au.pwpush.com` and self-hosted instances to minimize default permissions
+7. Uses runtime host permissions for self-hosted instances to minimize default permissions
 8. **v0.6.0** added Requests and file attachments with no new manifest permissions
 9. **v0.7.0** adds `contextMenus` and `offscreen`:
    - Right-click menus appear only for selected text and links
@@ -301,7 +298,7 @@ This extension is the official browser companion for Password Pusher, an open so
    - Instant selected-text push is off by default and never sends a passphrase
    - Instant-push clipboard copy uses `chrome.offscreen` with reason `CLIPBOARD`, then closes that document. `clipboardWrite` is not requested. `"offscreen"` has no install warning on [Chrome's permission list](https://developer.chrome.com/docs/extensions/reference/permissions-list)
 
-The optional `https://*/*` host permission is requested at runtime only when the user selects the Australia hosted region (`au.pwpush.com`) or configures a custom server URL, and Chrome's permission UI scopes it to the specific domain entered.
+The optional `https://*/*` host permission is requested at runtime only when users configure a custom server URL, and Chrome's permission UI scopes it to the specific domain entered.
 
 ---
 

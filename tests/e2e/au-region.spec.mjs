@@ -124,9 +124,9 @@ test.describe("AU hosted region", () => {
     expect(manifest.host_permissions).toEqual([
       "https://oss.pwpush.com/*",
       "https://eu.pwpush.com/*",
-      "https://us.pwpush.com/*"
+      "https://us.pwpush.com/*",
+      "https://au.pwpush.com/*"
     ]);
-    expect(manifest.host_permissions).not.toContain("https://au.pwpush.com/*");
     expect(manifest.optional_host_permissions).toContain("https://*/*");
     await expect(optionsPage.locator('input[name="serverChoice"][value="au"]')).toBeVisible();
     await expect(hostedCard(optionsPage, "us").locator("strong")).toHaveText("us.pwpush.com");
@@ -158,22 +158,11 @@ test.describe("AU hosted region", () => {
       path: path.join(shots, "options-au-selected-before-save.png"),
       fullPage: true
     });
-    // Headless Chrome leaves chrome.permissions.request pending on the optional-host
-    // prompt, so the test grants AU the same way a completed prompt would.
     await optionsPage.evaluate(() => {
-      const originPattern = "https://au.pwpush.com/*";
-      const originalContains = chrome.permissions.contains.bind(chrome.permissions);
+      window.__permissionRequestCalls = [];
       const originalRequest = chrome.permissions.request.bind(chrome.permissions);
-      chrome.permissions.contains = async (perms) => {
-        if (Array.isArray(perms?.origins) && perms.origins.includes(originPattern)) {
-          return true;
-        }
-        return originalContains(perms);
-      };
       chrome.permissions.request = async (perms) => {
-        if (Array.isArray(perms?.origins) && perms.origins.includes(originPattern)) {
-          return true;
-        }
+        window.__permissionRequestCalls.push(perms);
         return originalRequest(perms);
       };
     });
@@ -184,6 +173,7 @@ test.describe("AU hosted region", () => {
     expect(await optionsPage.evaluate(async () => {
       return chrome.permissions.contains({origins: ["https://au.pwpush.com/*"]});
     })).toBe(true);
+    expect(await optionsPage.evaluate(() => window.__permissionRequestCalls)).toEqual([]);
 
     const savedAu = await readSavedSettings(optionsPage);
     expect(savedAu.presetKey).toBe("au");
@@ -233,8 +223,8 @@ test.describe("AU hosted region", () => {
     await optionsPage.close();
   });
 
-  test("existing US and EU presets stay selected after reload", async () => {
-    for (const region of ["us", "eu"]) {
+  test("existing US, EU, and AU presets stay selected after reload", async () => {
+    for (const region of ["us", "eu", "au"]) {
       const host = `https://${region}.pwpush.com`;
       await seedStorage(context, extensionId, {
         baseUrl: host,
