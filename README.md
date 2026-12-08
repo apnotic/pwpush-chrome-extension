@@ -17,10 +17,10 @@ The **Password Pusher Chrome Extension** connects your browser to Password Pushe
 
 Use it with:
 
-- `https://oss.pwpush.com` (OSS public service)
-- `https://eu.pwpush.com` (Pro hosted, European Union)
-- `https://us.pwpush.com` (Pro hosted, United States)
-- `https://au.pwpush.com` (Pro hosted, Australia)
+- `https://oss.pwpush.com` (open source edition, run by Apnotic. Free.)
+- `https://eu.pwpush.com` (European Union. Free to use anonymously or with an account. Pro features available.)
+- `https://us.pwpush.com` (United States. Free to use anonymously or with an account. Pro features available.)
+- `https://au.pwpush.com` (Australia. Free to use anonymously or with an account. Pro features available.)
 - any private/self-hosted `https://` Password Pusher instance
 
 ---

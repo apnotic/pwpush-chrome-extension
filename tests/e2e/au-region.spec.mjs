@@ -94,6 +94,10 @@ async function readSavedSettings(page) {
   });
 }
 
+function hostedCard(page, presetKey) {
+  return page.locator(`#hostedPanel label.choice-card:has(input[value="${presetKey}"])`);
+}
+
 test.describe("AU hosted region", () => {
   let context;
   let extensionId;
@@ -138,12 +142,24 @@ test.describe("AU hosted region", () => {
     expect(manifest.host_permissions).not.toContain("https://au.pwpush.com/*");
     expect(manifest.optional_host_permissions).toContain("https://*/*");
     await expect(optionsPage.locator('input[name="serverChoice"][value="au"]')).toBeVisible();
-    await expect(optionsPage.getByText("au.pwpush.com (Pro)")).toBeVisible();
-    await expect(optionsPage.getByText("us.pwpush.com (Pro)")).toBeVisible();
-    await expect(optionsPage.getByText("eu.pwpush.com (Pro)")).toBeVisible();
-    await expect(optionsPage.getByText("Hosted in the United States with Password Pusher Pro features.")).toBeVisible();
-    await expect(optionsPage.getByText("Hosted in the European Union with Password Pusher Pro features.")).toBeVisible();
-    await expect(optionsPage.getByText("Hosted in Australia (Sydney) with Password Pusher Pro features.")).toBeVisible();
+    await expect(hostedCard(optionsPage, "us").locator("strong")).toHaveText("us.pwpush.com");
+    await expect(hostedCard(optionsPage, "eu").locator("strong")).toHaveText("eu.pwpush.com");
+    await expect(hostedCard(optionsPage, "au").locator("strong")).toHaveText("au.pwpush.com");
+    await expect(hostedCard(optionsPage, "oss").locator("strong")).toHaveText("oss.pwpush.com");
+    await expect(optionsPage.locator("#hostedPanel")).not.toContainText("(Pro)");
+    await expect(optionsPage.locator("#hostedPanel")).not.toContainText("(OSS)");
+    await expect(hostedCard(optionsPage, "us").locator("small")).toHaveText(
+      "United States. Free to use anonymously or with an account. Pro features available."
+    );
+    await expect(hostedCard(optionsPage, "eu").locator("small")).toHaveText(
+      "European Union. Free to use anonymously or with an account. Pro features available."
+    );
+    await expect(hostedCard(optionsPage, "au").locator("small")).toHaveText(
+      "Australia (Sydney). Free to use anonymously or with an account. Pro features available."
+    );
+    await expect(hostedCard(optionsPage, "oss").locator("small")).toHaveText(
+      "The open source edition, run by Apnotic. Free."
+    );
 
     await optionsPage.screenshot({
       path: path.join(ARTIFACTS_DIR, "options-region-selector-showing-au.png"),

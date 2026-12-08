@@ -217,6 +217,27 @@ a:hover {
   margin-top: 3px;
 }
 
+.hosted-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hosted-flag {
+  display: block;
+  width: 16px;
+  height: 12px;
+  object-fit: cover;
+  flex: none;
+  border: 1px solid var(--hosted-flag-border);
+  border-radius: 2px;
+  background: #fff;
+  /* Keep intrinsic flag colors in dark mode; do not invert. */
+  color-scheme: light;
+  forced-color-adjust: none;
+  pointer-events: none;
+}
+
 .choice-card input {
   accent-color: var(--accent);
   margin-top: 2px;

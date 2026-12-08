@@ -42,8 +42,8 @@ The Password Pusher Chrome Extension connects your browser to Password Pusher AP
 - **Connect to official hosted services** (oss.pwpush.com, us.pwpush.com, eu.pwpush.com, au.pwpush.com) or any self-hosted Password Pusher instance
 
 **Works with:**
-- Official open source service: https://oss.pwpush.com
-- Hosted Pro regions: United States (https://us.pwpush.com), European Union (https://eu.pwpush.com), and Australia (https://au.pwpush.com)
+- Official open source service: https://oss.pwpush.com (free)
+- Hosted regions: United States (https://us.pwpush.com), European Union (https://eu.pwpush.com), and Australia (https://au.pwpush.com). Free to use anonymously or with an account. Pro features available.
 - Any private/self-hosted Password Pusher instance running APIv2
 
 **Key features:**
@@ -165,7 +165,7 @@ TODO: [Peter to provide public privacy policy URL for Chrome Web Store listing]
 ### Required Screenshots
 1. Popup interface showing push creation form with text input, expiry options, and "Push" button
 2. Popup showing a created push with "Copy Link", "Open Link", and "Show QR" actions
-3. Settings page showing server selection (Hosted by Apnotic on the left, Self-Hosted on the right) and configuration options
+3. Settings page showing server selection (Hosted by Apnotic on the left, Self-Hosted on the right) and configuration options. Hosted titles are hostnames only (`us.pwpush.com`, `eu.pwpush.com`, `au.pwpush.com`, `oss.pwpush.com`) with no `(Pro)` / `(OSS)` suffix. US, EU, and Australia show a small flag; OSS does not. Refresh this screenshot when preparing the next store listing.
 4. Settings page showing detected instance metadata (server type, API version, capabilities)
 5. Settings page showing the right-click "Push selected text immediately" toggle in the top-right card (off by default)
 6. Popup prefilled from a right-clicked selection or link
@@ -203,7 +203,7 @@ All icon files exist and are correctly sized.
 - Settings page: fresh installs and cleared settings open the **Hosted by Apnotic** tab. No hosted region is saved until the user selects one. Saved self-hosted URLs and hosted regions keep their previous tab.
 - Settings page: **Right-click menus** card is now at the top of the right column on wide screens (left-column order unchanged; stacked on narrow widths)
 - Hosted Pro region **Australia** (`au.pwpush.com`) added next to the United States and European Union. Existing users keep their current region. Choosing Australia requests host permission at runtime; US, EU, and OSS remain required hosts.
-- Hosted region descriptions name the United States, European Union, and Australia (Sydney) instead of US/EU/AU codes.
+- Hosted instance list uses hostnames only (no `(Pro)` / `(OSS)` suffix). Descriptions say US, EU, and Australia regions are free to use anonymously or with an account, with Pro features available; `oss.pwpush.com` is the open source edition run by Apnotic, and free. US, EU, and Australia entries show a small bundled flag; OSS does not.
 - Share links from authenticated accounts with a custom domain use the URL returned by the API instead of the regional host, when the URL token matches the created push.
 - Right-click **Push selected text…** reads the page selection so multi-line secrets keep their line breaks.
 - Authenticated API requests do not follow redirects.
