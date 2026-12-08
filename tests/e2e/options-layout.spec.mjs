@@ -325,7 +325,7 @@ test.describe("Options page two-column layout", () => {
     await context.close();
   });
 
-  test("Server tabs: Hosted by Apnotic is left, Self-Hosted is right, default stays Self-Hosted", async ({}, testInfo) => {
+  test("Server tabs: Hosted by Apnotic is left; no saved server opens Hosted with no region selected", async ({}, testInfo) => {
     const userDataDir = testInfo.outputPath("user-data-server-tabs");
     const context = await chromium.launchPersistentContext(userDataDir, {
       channel: "chromium",
@@ -351,6 +351,7 @@ test.describe("Options page two-column layout", () => {
       const panels = Array.from(document.querySelectorAll(".server-panel"));
       const hostedRect = document.querySelector("#hostedTabButton").getBoundingClientRect();
       const selfHostedRect = document.querySelector("#selfHostedTabButton").getBoundingClientRect();
+      const checkedChoice = document.querySelector('input[name="serverChoice"]:checked');
       return {
         tabIds: tabs.map((tab) => tab.id),
         tabLabels: tabs.map((tab) => tab.textContent.trim()),
@@ -361,7 +362,8 @@ test.describe("Options page two-column layout", () => {
         selfHostedActive: document.querySelector("#selfHostedTabButton").classList.contains("active"),
         hostedActive: document.querySelector("#hostedTabButton").classList.contains("active"),
         selfHostedPanelHidden: document.querySelector("#selfHostedPanel").classList.contains("hidden"),
-        hostedPanelHidden: document.querySelector("#hostedPanel").classList.contains("hidden")
+        hostedPanelHidden: document.querySelector("#hostedPanel").classList.contains("hidden"),
+        checkedServerChoice: checkedChoice ? checkedChoice.value : null
       };
     });
 
@@ -370,35 +372,30 @@ test.describe("Options page two-column layout", () => {
     expect(tabState.tabAriaControls).toEqual(["hostedPanel", "selfHostedPanel"]);
     expect(tabState.panelIds).toEqual(["hostedPanel", "selfHostedPanel"]);
     expect(tabState.hostedX).toBeLessThan(tabState.selfHostedX);
-    expect(tabState.selfHostedActive).toBe(true);
-    expect(tabState.hostedActive).toBe(false);
-    expect(tabState.selfHostedPanelHidden).toBe(false);
-    expect(tabState.hostedPanelHidden).toBe(true);
+    expect(tabState.hostedActive).toBe(true);
+    expect(tabState.selfHostedActive).toBe(false);
+    expect(tabState.hostedPanelHidden).toBe(false);
+    expect(tabState.selfHostedPanelHidden).toBe(true);
+    expect(tabState.checkedServerChoice).toBeNull();
+
+    const storedSettings = await page.evaluate(() => {
+      return new Promise((resolve) => {
+        chrome.storage.local.get(["settings"], (result) => resolve(result.settings || null));
+      });
+    });
+    expect(storedSettings?.presetKey || "").toBe("");
+    expect(storedSettings?.baseUrl || "").toBe("");
 
     await page.screenshot({
-      path: path.join(ARTIFACTS_DIR, "settings_self_hosted_tab_active.png"),
+      path: path.join(ARTIFACTS_DIR, "settings_fresh_install_hosted_tab_active.png"),
       fullPage: true
     });
 
-    await page.click("#hostedTabButton");
-    await expect(page.locator("#hostedTabButton")).toHaveClass(/active/);
-    await expect(page.locator("#hostedPanel")).toBeVisible();
-    await expect(page.locator("#selfHostedPanel")).toBeHidden();
-
-    const hostedActiveState = await page.evaluate(() => ({
-      hostedActive: document.querySelector("#hostedTabButton").classList.contains("active"),
-      selfHostedActive: document.querySelector("#selfHostedTabButton").classList.contains("active"),
-      hostedX: document.querySelector("#hostedTabButton").getBoundingClientRect().x,
-      selfHostedX: document.querySelector("#selfHostedTabButton").getBoundingClientRect().x
-    }));
-    expect(hostedActiveState.hostedActive).toBe(true);
-    expect(hostedActiveState.selfHostedActive).toBe(false);
-    expect(hostedActiveState.hostedX).toBeLessThan(hostedActiveState.selfHostedX);
-
-    await page.screenshot({
-      path: path.join(ARTIFACTS_DIR, "settings_hosted_by_apnotic_tab_active.png"),
-      fullPage: true
-    });
+    await page.click("#selfHostedTabButton");
+    await expect(page.locator("#selfHostedTabButton")).toHaveClass(/active/);
+    await expect(page.locator("#selfHostedPanel")).toBeVisible();
+    await expect(page.locator("#hostedPanel")).toBeHidden();
+    await expect(page.locator('input[name="serverChoice"][value="custom"]')).toBeChecked();
 
     await context.close();
   });
@@ -448,6 +445,58 @@ test.describe("Options page two-column layout", () => {
     const hostedX = await page.locator("#hostedTabButton").evaluate((el) => el.getBoundingClientRect().x);
     const selfHostedX = await page.locator("#selfHostedTabButton").evaluate((el) => el.getBoundingClientRect().x);
     expect(hostedX).toBeLessThan(selfHostedX);
+
+    await context.close();
+  });
+
+  test("Saved self-hosted URL still opens the Self-Hosted tab", async ({}, testInfo) => {
+    const userDataDir = testInfo.outputPath("user-data-saved-self-hosted");
+    const context = await chromium.launchPersistentContext(userDataDir, {
+      channel: "chromium",
+      headless: true,
+      viewport: {width: 1280, height: 800},
+      args: [
+        `--disable-extensions-except=${extensionPath}`,
+        `--load-extension=${extensionPath}`,
+        "--headless=new"
+      ]
+    });
+
+    const serviceWorker = await waitForExtension(context);
+    const extensionId = serviceWorker.url().match(/chrome-extension:\/\/([^\/]+)/)?.[1];
+    const dummySelfHostedUrl = "https://pwpush.example.invalid";
+
+    const seedPage = await context.newPage();
+    await seedPage.goto(`chrome-extension://${extensionId}/manifest.json`);
+    await seedPage.evaluate((baseUrl) => {
+      return new Promise((resolve) => {
+        chrome.storage.local.set({
+          settings: {
+            baseUrl,
+            presetKey: "custom",
+            apiToken: "",
+            rememberApiToken: true
+          }
+        }, () => resolve());
+      });
+    }, dummySelfHostedUrl);
+    await seedPage.close();
+
+    const page = await context.newPage();
+    await page.goto(`chrome-extension://${extensionId}/src/options/options.html`);
+    await page.waitForLoadState("networkidle");
+
+    await expect(page.locator("#selfHostedTabButton")).toHaveClass(/active/);
+    await expect(page.locator("#hostedTabButton")).not.toHaveClass(/active/);
+    await expect(page.locator("#selfHostedPanel")).toBeVisible();
+    await expect(page.locator("#hostedPanel")).toBeHidden();
+    await expect(page.locator('input[name="serverChoice"][value="custom"]')).toBeChecked();
+    await expect(page.locator("#customUrl")).toHaveValue(dummySelfHostedUrl);
+
+    await page.screenshot({
+      path: path.join(ARTIFACTS_DIR, "settings_saved_self_hosted_tab_active.png"),
+      fullPage: true
+    });
 
     await context.close();
   });
