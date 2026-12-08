@@ -6,7 +6,7 @@ on:
       - "**"
       - ".github/workflows/chrome-extension-tests.yml"
   push:
-    branches: [main]
+    branches: [master]
     paths:
       - "**"
       - ".github/workflows/chrome-extension-tests.yml"

@@ -27,28 +27,11 @@
         <p class="section-intro" data-i18n-html="optionsServerSelectionDescription">Self-hosted supports both <a href="https://github.com/pglombardo/PasswordPusher" target="_blank" rel="noreferrer">OSS</a> and <a href="https://pwpush.com/self-hosted-pricing" target="_blank" rel="noreferrer">Pro</a> deployments. Hosted options are managed by <a href="https://apnotic.com" target="_blank" rel="noreferrer">Apnotic</a> (creators of Password Pusher).</p>
 
         <div class="server-tabs" role="tablist" aria-label="Server type" data-i18n-aria-label="optionsServerTypeAriaLabel">
-          <button id="selfHostedTabButton" type="button" class="tab-button active" aria-controls="selfHostedPanel" data-i18n="optionsSelfHostedTab">Self-Hosted</button>
-          <button id="hostedTabButton" type="button" class="tab-button" aria-controls="hostedPanel" data-i18n="optionsHostedTab">Hosted by Apnotic</button>
+          <button id="hostedTabButton" type="button" class="tab-button active" aria-controls="hostedPanel" data-i18n="optionsHostedTab">Hosted by Apnotic</button>
+          <button id="selfHostedTabButton" type="button" class="tab-button" aria-controls="selfHostedPanel" data-i18n="optionsSelfHostedTab">Self-Hosted</button>
         </div>
 
-        <div id="selfHostedPanel" class="server-panel">
-          <fieldset class="choices">
-            <legend class="group-label" data-i18n="optionsSelfHostedLegend">Self-Hosted (OSS &amp; Pro)</legend>
-            <label class="choice-card">
-              <input type="radio" name="serverChoice" value="custom">
-              <span>
-                <strong data-i18n="optionsUseSelfHostedLabel">Use a self-hosted instance</strong>
-                <small data-i18n="optionsUseSelfHostedHelp">Connect your own Password Pusher domain and deployment.</small>
-              </span>
-            </label>
-          </fieldset>
-
-          <label for="customUrl" data-i18n="optionsCustomUrlLabel">Custom URL</label>
-          <input id="customUrl" name="customUrl" type="url" placeholder="https://pwpush.your-company.com" data-i18n-placeholder="optionsCustomUrlPlaceholder">
-          <p id="selfHostedPolicyNote" class="field-help hidden" data-i18n="optionsSelfHostedPolicyNote">Enter the URL of your self-hosted Password Pusher instance.</p>
-        </div>
-
-        <div id="hostedPanel" class="server-panel hidden">
+        <div id="hostedPanel" class="server-panel">
           <fieldset class="choices">
             <legend class="group-label" data-i18n="optionsHostedLegend">Hosted by Apnotic, LLC</legend>
 
@@ -93,6 +76,23 @@
             <span>•</span>
             <a href="https://docs.pwpush.com/docs/regions/" target="_blank" rel="noreferrer" data-i18n="optionsDataRegions">Data Regions</a>
           </div>
+        </div>
+
+        <div id="selfHostedPanel" class="server-panel hidden">
+          <fieldset class="choices">
+            <legend class="group-label" data-i18n="optionsSelfHostedLegend">Self-Hosted (OSS &amp; Pro)</legend>
+            <label class="choice-card">
+              <input type="radio" name="serverChoice" value="custom">
+              <span>
+                <strong data-i18n="optionsUseSelfHostedLabel">Use a self-hosted instance</strong>
+                <small data-i18n="optionsUseSelfHostedHelp">Connect your own Password Pusher domain and deployment.</small>
+              </span>
+            </label>
+          </fieldset>
+
+          <label for="customUrl" data-i18n="optionsCustomUrlLabel">Custom URL</label>
+          <input id="customUrl" name="customUrl" type="url" placeholder="https://pwpush.your-company.com" data-i18n-placeholder="optionsCustomUrlPlaceholder">
+          <p id="selfHostedPolicyNote" class="field-help hidden" data-i18n="optionsSelfHostedPolicyNote">Enter the URL of your self-hosted Password Pusher instance.</p>
         </div>
 
         <div class="token-options-panel">
