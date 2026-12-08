@@ -24,7 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Settings server tabs**: On the Settings page, **Hosted by Apnotic** is now the left tab and **Self-Hosted** is the right tab.
 - **Settings default tab**: Fresh installs and cleared settings open the **Hosted by Apnotic** tab. No hosted region is selected or saved until the user picks one and saves. A saved self-hosted URL still opens Self-Hosted; a saved hosted region still opens Hosted with that region selected.
-- **Hosted region descriptions**: Settings help text now names the United States, European Union, and Australia (Sydney) instead of US/EU/AU codes.
+- **Hosted instance list copy**: The Hosted by Apnotic list uses hostnames only (`us.pwpush.com`, `eu.pwpush.com`, `au.pwpush.com`, `oss.pwpush.com`) without `(Pro)` or `(OSS)` suffixes. Descriptions now say the US, EU, and Australia regions are free to use anonymously or with an account, with Pro features available; `oss.pwpush.com` is the open source edition run by Apnotic, and free.
 - **Settings page**: Moved the **Right-click menus** card to the top of the right column on wide viewports. Left column order is unchanged (brand header, then server selection). On narrow viewports the page still stacks left column then right column.
 
 ## [0.7.0] - 2026-11-28
