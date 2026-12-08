@@ -86,12 +86,27 @@ async function expectHostedCopy(page) {
   }
 }
 
+async function expectHostedFlags(page) {
+  for (const region of ["us", "eu", "au"]) {
+    const flag = hostedCard(page, region).locator("img.hosted-flag");
+    await expect(flag).toBeVisible();
+    await expect(flag).toHaveAttribute("alt", "");
+    await expect(flag).toHaveAttribute("aria-hidden", "true");
+    await expect(flag).toHaveAttribute("src", new RegExp(`/assets/flags/${region}\\.svg$`));
+    const box = await flag.boundingBox();
+    expect(box?.width, `${region} flag width`).toBeGreaterThan(12);
+    expect(box?.width, `${region} flag width`).toBeLessThan(22);
+  }
+  await expect(hostedCard(page, "oss").locator("img.hosted-flag")).toHaveCount(0);
+}
+
 test.describe("Hosted instance list copy", () => {
   test("English Settings Hosted tab uses hostname titles and free-to-use descriptions", async ({}, testInfo) => {
     const {context, extensionId} = await launchExtension(testInfo);
     const page = await openHostedSettings(context, extensionId);
 
     await expectHostedCopy(page);
+    await expectHostedFlags(page);
     await expect(page.locator("#hostedTabButton")).toHaveText("Hosted by Apnotic");
     await expect(page.locator("#hostedPanel legend")).toHaveText("Hosted by Apnotic, LLC");
 
@@ -101,6 +116,24 @@ test.describe("Hosted instance list copy", () => {
     });
     await page.locator("#hostedPanel").screenshot({
       path: path.join(ARTIFACTS_DIR, "settings-hosted-list-en.png")
+    });
+
+    await context.close();
+  });
+
+  test("English Settings Hosted tab flags remain readable in dark mode", async ({}, testInfo) => {
+    const {context, extensionId} = await launchExtension(testInfo);
+    const page = await openHostedSettings(context, extensionId);
+    await page.emulateMedia({colorScheme: "dark"});
+    await expectHostedCopy(page);
+    await expectHostedFlags(page);
+
+    await page.screenshot({
+      path: path.join(ARTIFACTS_DIR, "settings-hosted-tab-en-dark.png"),
+      fullPage: true
+    });
+    await page.locator("#hostedPanel").screenshot({
+      path: path.join(ARTIFACTS_DIR, "settings-hosted-list-en-dark.png")
     });
 
     await context.close();
@@ -117,6 +150,7 @@ test.describe("Hosted instance list copy", () => {
     await expect(page.locator("#hostedTabButton")).toHaveText("Apnoticのホスティング");
     await expect(page.locator("#hostedPanel legend")).toHaveText("Apnotic, LLCのホスティング");
     await expectHostedCopy(page);
+    await expectHostedFlags(page);
 
     await page.screenshot({
       path: path.join(ARTIFACTS_DIR, "settings-hosted-tab-ja-fallback.png"),

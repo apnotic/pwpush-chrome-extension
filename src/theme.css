@@ -79,6 +79,7 @@
   --scrollbar-thumb: #d1d5db;
   --scrollbar-track: #f3f4f6;
   --focus-ring: 0 0 0 3px oklch(48.8% .243 264.376 / .2);
+  --hosted-flag-border: #d1d5db;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -144,5 +145,6 @@
     --scrollbar-thumb: #334155;
     --scrollbar-track: #1e293b;
     --focus-ring: 0 0 0 3px oklch(68% .18 264 / .3);
+    --hosted-flag-border: #94a3b8;
   }
 }
