@@ -1,4 +1,5 @@
 import {listWorkspaces, normalizeBaseUrl} from "../lib/api-client.js";
+import {rememberCustomUrl} from "../lib/custom-url-memory.js";
 import {detectInstance} from "../lib/instance-detection.js";
 import {
   clearAllExtensionState,
@@ -8,6 +9,8 @@ import {
   saveSettings
 } from "../lib/storage.js";
 import {applyDocumentI18n, t} from "../lib/i18n.js";
+
+let lastCustomUrl = "";
 
 const PRESET_URLS = {
   oss: "https://oss.pwpush.com",
@@ -147,7 +150,9 @@ function hydrateForm(settings) {
     }
   }
 
-  elements.customUrl.value = hasSavedSelfHostedServer(settings) ? settings.baseUrl : "";
+  const savedCustomUrl = hasSavedSelfHostedServer(settings) ? (settings.baseUrl || "") : "";
+  elements.customUrl.value = savedCustomUrl;
+  lastCustomUrl = rememberCustomUrl(savedCustomUrl, "");
   elements.apiToken.value = settings.apiToken || "";
   elements.rememberApiToken.checked = settings.rememberApiToken !== false;
   elements.instantPushSelectedText.checked = settings.instantPushSelectedText === true;
@@ -162,10 +167,9 @@ function updateServerSelectionUi() {
 
   switchServerTab(isSelfHosted ? "selfHosted" : "hosted", false);
 
+  lastCustomUrl = rememberCustomUrl(elements.customUrl.value, lastCustomUrl);
   elements.customUrl.disabled = !isSelfHosted;
-  if (!isSelfHosted) {
-    elements.customUrl.value = "";
-  }
+  elements.customUrl.value = isSelfHosted ? lastCustomUrl : "";
 
   elements.hostedLegalLinks.classList.toggle("hidden", !isHosted);
   elements.selfHostedPolicyNote.classList.toggle("hidden", !isSelfHosted);
