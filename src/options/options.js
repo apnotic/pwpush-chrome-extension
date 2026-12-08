@@ -118,14 +118,36 @@ async function initialize() {
   });
 }
 
-function hydrateForm(settings) {
-  const presetKey = settings.presetKey && PRESET_URLS[settings.presetKey] ? settings.presetKey : "custom";
-  const selected = document.querySelector(`input[name="serverChoice"][value="${presetKey}"]`);
-  if (selected) {
-    selected.checked = true;
+function hasSavedHostedPreset(settings) {
+  return Boolean(settings.presetKey && PRESET_URLS[settings.presetKey]);
+}
+
+function hasSavedSelfHostedServer(settings) {
+  if (hasSavedHostedPreset(settings)) {
+    return false;
   }
 
-  elements.customUrl.value = presetKey === "custom" ? settings.baseUrl : "";
+  return settings.presetKey === "custom" || Boolean(settings.baseUrl);
+}
+
+function hydrateForm(settings) {
+  elements.serverChoices.forEach((choice) => {
+    choice.checked = false;
+  });
+
+  if (hasSavedHostedPreset(settings)) {
+    const selected = document.querySelector(`input[name="serverChoice"][value="${settings.presetKey}"]`);
+    if (selected) {
+      selected.checked = true;
+    }
+  } else if (hasSavedSelfHostedServer(settings)) {
+    const customChoice = document.querySelector('input[name="serverChoice"][value="custom"]');
+    if (customChoice) {
+      customChoice.checked = true;
+    }
+  }
+
+  elements.customUrl.value = hasSavedSelfHostedServer(settings) ? settings.baseUrl : "";
   elements.apiToken.value = settings.apiToken || "";
   elements.rememberApiToken.checked = settings.rememberApiToken !== false;
   elements.instantPushSelectedText.checked = settings.instantPushSelectedText === true;
@@ -134,19 +156,19 @@ function hydrateForm(settings) {
 
 function updateServerSelectionUi() {
   const selectedChoice = document.querySelector('input[name="serverChoice"]:checked');
-  const presetKey = selectedChoice ? selectedChoice.value : "custom";
+  const presetKey = selectedChoice ? selectedChoice.value : "";
   const isHosted = Boolean(PRESET_URLS[presetKey]);
   const isSelfHosted = presetKey === "custom";
 
   switchServerTab(isSelfHosted ? "selfHosted" : "hosted", false);
 
-  elements.customUrl.disabled = presetKey !== "custom";
-  if (presetKey !== "custom") {
+  elements.customUrl.disabled = !isSelfHosted;
+  if (!isSelfHosted) {
     elements.customUrl.value = "";
   }
 
   elements.hostedLegalLinks.classList.toggle("hidden", !isHosted);
-  elements.selfHostedPolicyNote.classList.toggle("hidden", isHosted);
+  elements.selfHostedPolicyNote.classList.toggle("hidden", !isSelfHosted);
   elements.workspaceSection.classList.toggle("hidden", !isHostedProPreset(presetKey));
 
   if (isHosted) {

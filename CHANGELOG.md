@@ -20,7 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Settings server tabs**: On the Settings page, **Hosted by Apnotic** is now the left tab and **Self-Hosted** is the right tab. Default selection is unchanged (Self-Hosted until a hosted region is saved).
+- **Settings server tabs**: On the Settings page, **Hosted by Apnotic** is now the left tab and **Self-Hosted** is the right tab.
+- **Settings default tab**: Fresh installs and cleared settings open the **Hosted by Apnotic** tab. No hosted region is selected or saved until the user picks one and saves. A saved self-hosted URL still opens Self-Hosted; a saved hosted region still opens Hosted with that region selected.
 - **Hosted region descriptions**: Settings help text now names the United States, European Union, and Australia (Sydney) instead of US/EU/AU codes.
 - **Settings page**: Moved the **Right-click menus** card to the top of the right column on wide viewports. Left column order is unchanged (brand header, then server selection). On narrow viewports the page still stacks left column then right column.
 

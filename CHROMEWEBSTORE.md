@@ -195,7 +195,8 @@ All icon files exist and are correctly sized.
 ## Version History
 
 ### Unreleased
-- Settings page: **Hosted by Apnotic** is the left server-selection tab and **Self-Hosted** is the right tab. Default selection is unchanged.
+- Settings page: **Hosted by Apnotic** is the left server-selection tab and **Self-Hosted** is the right tab.
+- Settings page: fresh installs and cleared settings open the **Hosted by Apnotic** tab. No hosted region is saved until the user selects one. Saved self-hosted URLs and hosted regions keep their previous tab.
 - Settings page: **Right-click menus** card is now at the top of the right column on wide screens (left-column order unchanged; stacked on narrow widths)
 - Hosted Pro region **Australia** (`au.pwpush.com`) added next to the United States and European Union. Existing users keep their current region. Choosing Australia requests host permission at runtime; US, EU, and OSS remain required hosts.
 - Hosted region descriptions name the United States, European Union, and Australia (Sydney) instead of US/EU/AU codes.
