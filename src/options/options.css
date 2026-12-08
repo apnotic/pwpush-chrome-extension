@@ -90,6 +90,52 @@ a:hover {
   display: block;
 }
 
+.about-apnotic-logo-link {
+  display: inline-block;
+  margin: 4px 0 14px;
+  line-height: 0;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 10px;
+  transition: box-shadow 150ms ease-out, scale 150ms ease-out;
+}
+
+.about-apnotic-logo-link:hover {
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--text) 18%, transparent);
+}
+
+.about-apnotic-logo-link:active {
+  scale: 0.97;
+}
+
+.about-apnotic-logo-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .about-apnotic-logo-link:focus-visible {
+    outline: 2px solid CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-apnotic-logo-link {
+    transition: none;
+  }
+
+  .about-apnotic-logo-link:active {
+    scale: none;
+  }
+}
+
+.about-apnotic-logo {
+  display: block;
+  width: 100px;
+  height: auto;
+  border-radius: 10px;
+}
+
 .badge {
   border: 1px solid var(--badge-border);
   color: var(--badge-text);

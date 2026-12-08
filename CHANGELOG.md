@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Apnotic logo on Settings**: The About section now shows the Apnotic company logo as a packaged image. It links to https://www.apnotic.com in a new tab.
 - **Japanese translation**: Japanese (`ja`) locale catalog from [#18](https://github.com/apnotic/pwpush-chrome-extension/pull/18).
 - **Australia hosted region**: Settings now includes `au.pwpush.com` next to the existing United States and European Union hosted Pro regions. Existing saved region selections are unchanged. Choosing Australia requests host permission at runtime through the optional `https://*/*` permission; US, EU, and OSS stay as required hosts.
 

@@ -125,6 +125,7 @@
   "optionsAboutIntro3": {"message": "<strong>Apnotic</strong> is the company behind Password Pusher and the managed hosted regions used by this extension. Learn more at <a href=\"https://apnotic.com\" target=\"_blank\" rel=\"noreferrer\">apnotic.com</a>."},
   "optionsAboutIntro4": {"message": "<strong>This extension</strong> is the official browser companion for Password Pusher. See project updates and source at <a href=\"https://github.com/apnotic/pwpush-chrome-extension\" target=\"_blank\" rel=\"noreferrer\">github.com/apnotic/pwpush-chrome-extension</a>."},
   "optionsAboutTip": {"message": "<strong>Tip:</strong> Add an API token (available under User &rarr; API Tokens) to enable additional features such as Audit Logging, Auto-Dispatch, File Uploads, and more."},
+  "optionsApnoticLogoAlt": {"message": "Apnotic logo"},
   "optionsErrorInitialize": {"message": "Unable to initialize settings page."},
   "optionsConfirmClearConfig": {"message": "Clear this configuration and reset detected instance data?"},
   "optionsStatusConfigurationCleared": {"message": "Configuration cleared."},

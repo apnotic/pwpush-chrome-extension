@@ -169,6 +169,7 @@ TODO: [Peter to provide public privacy policy URL for Chrome Web Store listing]
 4. Settings page showing detected instance metadata (server type, API version, capabilities)
 5. Settings page showing the right-click "Push selected text immediately" toggle in the top-right card (off by default)
 6. Popup prefilled from a right-clicked selection or link
+7. Settings About section showing the Apnotic company logo (refresh if an existing Settings screenshot omits it)
 
 **Recommended dimensions**: 1280×800 or 640×400
 
@@ -195,6 +196,7 @@ All icon files exist and are correctly sized.
 ## Version History
 
 ### Unreleased
+- Settings About section includes the Apnotic company logo, linking to https://www.apnotic.com
 - Japanese (`ja`) locale catalog
 - Request tab **Notify emails** label and help text now follow the browser language instead of staying in English
 - Settings page: **Hosted by Apnotic** is the left server-selection tab and **Self-Hosted** is the right tab.

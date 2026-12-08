@@ -500,4 +500,47 @@ test.describe("Options page two-column layout", () => {
 
     await context.close();
   });
+
+  test("About section renders the packaged Apnotic logo and links to apnotic.com", async ({}, testInfo) => {
+    const userDataDir = testInfo.outputPath("user-data-apnotic-logo");
+    const context = await chromium.launchPersistentContext(userDataDir, {
+      channel: "chromium",
+      headless: true,
+      viewport: {width: 1280, height: 800},
+      args: [
+        `--disable-extensions-except=${extensionPath}`,
+        `--load-extension=${extensionPath}`,
+        "--headless=new"
+      ]
+    });
+
+    const serviceWorker = await waitForExtension(context);
+    const extensionId = serviceWorker.url().match(/chrome-extension:\/\/([^\/]+)/)?.[1];
+
+    const page = await context.newPage();
+    await page.goto(`chrome-extension://${extensionId}/src/options/options.html`);
+    await page.waitForLoadState("networkidle");
+
+    const logoLink = page.locator("#apnoticLogoLink");
+    const logo = page.locator("#apnoticLogo");
+
+    await expect(logoLink).toHaveAttribute("href", "https://www.apnotic.com");
+    await expect(logoLink).toHaveAttribute("target", "_blank");
+    await expect(logoLink).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(logo).toHaveAttribute("alt", "Apnotic logo");
+    await expect(logo).toBeVisible();
+
+    const naturalWidth = await logo.evaluate((img) => img.naturalWidth);
+    expect(naturalWidth).toBeGreaterThan(0);
+
+    const aboutSection = page.locator("section").filter({has: logo});
+    await aboutSection.screenshot({path: path.join(ARTIFACTS_DIR, "settings_about_apnotic_logo.png")});
+    await page.screenshot({path: path.join(ARTIFACTS_DIR, "settings_page_with_apnotic_logo.png"), fullPage: true});
+
+    await page.emulateMedia({colorScheme: "dark"});
+    await aboutSection.screenshot({path: path.join(ARTIFACTS_DIR, "settings_about_apnotic_logo_dark.png")});
+    await page.screenshot({path: path.join(ARTIFACTS_DIR, "settings_page_with_apnotic_logo_dark.png"), fullPage: true});
+
+    await context.close();
+  });
 });
