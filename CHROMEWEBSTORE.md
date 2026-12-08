@@ -1,6 +1,6 @@
 # Chrome Web Store Listing Information
 
-**Last Updated**: December 2, 2026
+**Last Updated**: December 8, 2026
 
 This document tracks all information needed for Chrome Web Store submission and review. It serves as the single source of truth for store listing metadata, permission justifications, and compliance documentation.
 
@@ -165,7 +165,7 @@ TODO: [Peter to provide public privacy policy URL for Chrome Web Store listing]
 ### Required Screenshots
 1. Popup interface showing push creation form with text input, expiry options, and "Push" button
 2. Popup showing a created push with "Copy Link", "Open Link", and "Show QR" actions
-3. Settings page showing server selection (hosted vs self-hosted) and configuration options
+3. Settings page showing server selection (Hosted by Apnotic on the left, Self-Hosted on the right) and configuration options
 4. Settings page showing detected instance metadata (server type, API version, capabilities)
 5. Settings page showing the right-click "Push selected text immediately" toggle in the top-right card (off by default)
 6. Popup prefilled from a right-clicked selection or link
@@ -195,6 +195,7 @@ All icon files exist and are correctly sized.
 ## Version History
 
 ### Unreleased
+- Settings page: **Hosted by Apnotic** is the left server-selection tab and **Self-Hosted** is the right tab. Default selection is unchanged.
 - Settings page: **Right-click menus** card is now at the top of the right column on wide screens (left-column order unchanged; stacked on narrow widths)
 - Hosted Pro region **Australia** (`au.pwpush.com`) added next to the United States and European Union. Existing users keep their current region. Choosing Australia requests host permission at runtime; US, EU, and OSS remain required hosts.
 - Hosted region descriptions name the United States, European Union, and Australia (Sydney) instead of US/EU/AU codes.

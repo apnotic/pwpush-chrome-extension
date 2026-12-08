@@ -18,10 +18,10 @@ const PRESET_URLS = {
 const HOSTED_PRO_PRESETS = ["us", "eu", "au"];
 
 const elements = {
-  selfHostedTabButton: document.querySelector("#selfHostedTabButton"),
   hostedTabButton: document.querySelector("#hostedTabButton"),
-  selfHostedPanel: document.querySelector("#selfHostedPanel"),
+  selfHostedTabButton: document.querySelector("#selfHostedTabButton"),
   hostedPanel: document.querySelector("#hostedPanel"),
+  selfHostedPanel: document.querySelector("#selfHostedPanel"),
   configuredBadge: document.querySelector("#configuredBadge"),
   customUrl: document.querySelector("#customUrl"),
   apiToken: document.querySelector("#apiToken"),
@@ -95,12 +95,12 @@ async function initialize() {
     });
   });
 
-  elements.selfHostedTabButton.addEventListener("click", () => {
-    switchServerTab("selfHosted", true);
-  });
-
   elements.hostedTabButton.addEventListener("click", () => {
     switchServerTab("hosted", true);
+  });
+
+  elements.selfHostedTabButton.addEventListener("click", () => {
+    switchServerTab("selfHosted", true);
   });
 
   elements.workspaceSelect.addEventListener("change", () => {
@@ -162,10 +162,10 @@ function updateServerSelectionUi() {
 function switchServerTab(tabName, syncSelection) {
   const isSelfHosted = tabName === "selfHosted";
 
-  elements.selfHostedTabButton.classList.toggle("active", isSelfHosted);
   elements.hostedTabButton.classList.toggle("active", !isSelfHosted);
-  elements.selfHostedPanel.classList.toggle("hidden", !isSelfHosted);
+  elements.selfHostedTabButton.classList.toggle("active", isSelfHosted);
   elements.hostedPanel.classList.toggle("hidden", isSelfHosted);
+  elements.selfHostedPanel.classList.toggle("hidden", !isSelfHosted);
 
   if (!syncSelection) {
     return;
