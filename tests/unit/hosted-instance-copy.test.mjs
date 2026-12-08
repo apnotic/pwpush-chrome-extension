@@ -62,14 +62,14 @@ describe("hosted instance copy", () => {
     }
   });
 
-  it("leaves other locales without the new keys so Chrome falls back to English", () => {
+  it("translates the new description keys in other locales and drops stale help keys", () => {
     for (const locale of OTHER_LOCALES) {
       const messages = readMessages(locale);
       for (const key of Object.keys(NEW_DESCRIPTION_KEYS)) {
-        expect(messages[key], `${locale} ${key}`).toBeUndefined();
+        expect(messages[key]?.message, `${locale} ${key}`).toBeTruthy();
       }
       for (const key of OLD_HELP_KEYS) {
-        expect(messages[key]?.message, `${locale} ${key}`).toBeTruthy();
+        expect(messages[key], `${locale} ${key}`).toBeUndefined();
       }
     }
   });
